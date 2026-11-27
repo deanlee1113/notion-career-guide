@@ -218,6 +218,22 @@ LEARN = {
  ]),
 }
 
+# 먼저 알고 가기에 붙이는 사진: (교시, 용어) -> 사진
+LEARN_IMG = {
+ ("d1-1","사이드바"):"d1-1_01_화면구조", ("d1-1","아이콘"):"d1-1_07_아이콘_적용",
+ ("d1-2","/ 메뉴"):"d1-2_01_슬래시_메뉴", ("d1-2","할 일 목록"):"d1-2_04_할일목록_완성", ("d1-2","콜아웃"):"d1-2_06_콜아웃_입력",
+ ("d1-2","토글"):"d1-2_09_토글_내용입력", ("d1-2","하위 페이지"):"d1-2_11_하위페이지_링크",
+ ("d1-3","빠른 입력"):"d1-3_04_마크다운_완성", ("d1-3","열 나누기"):"d1-3_06_다단_완성", ("d1-3","커버"):"d1-3_08_아이콘_커버_완성",
+ ("d1-4","데이터베이스"):"d1-5_06_표_전체", ("d1-4","속성"):"d1-4_04_속성추가_유형목록", ("d1-4","선택 유형"):"d1-5_03_선택_옵션만들기",
+ ("d1-4","상태 유형"):"d1-5_07_상태_선택창", ("d1-4","날짜 유형"):"d1-5_08_날짜_선택창",
+ ("d1-5","표 보기"):"d1-5_06_표_전체", ("d1-5","보드 보기"):"d1-5_13_보드_보기", ("d1-5","캘린더 보기"):"d1-5_15_캘린더_12월", ("d1-5","상태 옵션"):"d1-5_05_상태_속성편집",
+ ("d2-1","필터"):"d2-1_04_필터_결과", ("d2-1","정렬"):"d2-1_07_필터정렬_결과", ("d2-1","그룹화"):"d2-1_10_그룹화_결과",
+ ("d2-2","관계형"):"d2-2_09_준비업무_연결완성", ("d2-2","양방향"):"d2-2_10_지원현황_준비업무열",
+ ("d2-3","데이터베이스 템플릿"):"d2-3_04_템플릿_목록", ("d2-3","템플릿 편집 화면"):"d2-3_02_템플릿_편집창", ("d2-3","적용"):"d2-3_06_템플릿_적용됨",
+ ("d2-4","연결된 보기"):"d2-4_04_연결된_보기_완성", ("d2-4","보기별 필터"):"d2-5_03_완성본_대시보드_위",
+ ("d2-5","잠금"):"d2-5_02_페이지_메뉴", ("d2-5","공유"):"d2-5_01_공유_메뉴",
+}
+
 API_URL = os.environ.get("GUIDE_API_URL", "https://dhfesrdqegolxxjmtnek.supabase.co")
 API_KEY = os.environ.get("GUIDE_API_KEY", "sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD")
 
@@ -230,7 +246,10 @@ def section(s):
     out.append(f'<p class="goal"><b>이번 시간 목표</b>{esc(s["goal"])}</p>')
     why, terms = LEARN[s["id"]]
     out.append(f'<div class="learn"><h3>먼저 알고 가기</h3><p class="why">{esc(why)}</p><dl>')
-    for t, d in terms: out.append(f'<div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div>')
+    for t, d in terms:
+        pic = LEARN_IMG.get((s["id"], t))
+        shot = f'<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/{esc(pic)}.jpg" alt="{esc(t)} 화면"></button>' if pic else ''
+        out.append(f'<div><dt>{esc(t)}</dt><dd>{esc(d)}{shot}</dd></div>')
     out.append('</dl></div><h3 class="follow">따라 하기</h3>')
     out.append('<ol class="steps">')
     for i, (txt, img, warn) in enumerate(s["steps"], 1):
@@ -277,7 +296,7 @@ CSS = """
 .learn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 30px}
 .learn .why{margin:0 0 14px;max-width:70ch}
 .learn dl{margin:0;display:grid;gap:0}.learn dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line)}
-.learn dt{font-weight:700}.learn dd{margin:0;color:#3d3a35}
+.learn dd .shot{margin:10px 0 2px;max-width:520px}.learn dt{font-weight:700}.learn dd{margin:0;color:#3d3a35}
 h3.follow{margin:0;font-size:20px}
 .box{border:0;border-radius:16px;padding:26px;background:#fff;color:var(--ink);width:min(92vw,400px)}
 .box h2{font-size:22px;margin:0 0 6px}.box p{margin:0 0 16px;color:var(--sub);font-size:15px}
