@@ -411,8 +411,7 @@ page = f"""<!doctype html>
 <nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">따라 하기 가이드 · 2일 10교시</p><div class="links">{''.join(nav)}</div></nav>
 <main>
 <header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>
-<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p>
-<div class="how"><div><b>노트북이나 패드로 만들고</b>노션은 둘 다에서 쓸 수 있습니다. 사진은 노트북 화면 기준입니다.</div><div><b>가이드는 옆에 띄워 두고</b>다른 기기나 옆 창에 이 페이지를 열어 두면 편합니다.</div><div><b>교시 끝에 확인합니다</b>체크 목록으로 빠진 곳을 찾습니다.</div></div></header>
+<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p></header>
 {''.join(section(s) for s in S)}
 </main></div>
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
