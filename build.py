@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""수강생용 따라 하기 가이드(index.html)를 만든다. 실행: python3 build.py"""
+import html, os, json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# (글, 사진 이름 또는 None, 주의 문구 또는 None)
+S = [
+ dict(id="d1-1", day=1, no=1, title="노션 시작하기", goal="내 취업 준비 페이지를 하나 만들어요.",
+  steps=[
+   ("노션 화면은 두 부분이에요. 왼쪽은 페이지 목록(사이드바), 오른쪽은 글을 쓰는 곳이에요.", "d1-1_01_화면구조", None),
+   ("사이드바에서 '새 페이지'를 눌러요.", "d1-1_02_새페이지_버튼", None),
+   ("빈 페이지가 열려요. 커서는 제목 자리에 있어요.", "d1-1_03_빈페이지", None),
+   ("제목을 입력해요. 예: 김부산의 취업 준비", "d1-1_04_제목입력", None),
+   ("제목 위에 마우스를 올리면 '아이콘 추가'가 나타나요. 눌러요.", "d1-1_05_아이콘추가_버튼", "마우스를 올려야만 보여요. 안 보이면 제목 바로 위로 마우스를 옮겨 보세요."),
+   ("이모지를 골라요. 검색 칸에 단어를 입력해 찾을 수도 있어요.", "d1-1_06_아이콘_선택창", None),
+   ("아이콘이 붙으면 사이드바 목록에도 같은 아이콘이 보여요.", "d1-1_07_아이콘_적용", None),
+  ],
+  check=["새 페이지를 만들었어요", "제목을 입력했어요", "아이콘을 넣었어요"]),
+
+ dict(id="d1-2", day=1, no=2, title="페이지와 블록", goal="블록 다섯 가지로 취업 준비 기본 페이지를 채워요.",
+  steps=[
+   ("빈 줄에서 / 를 입력하면 블록 메뉴가 열려요. 노션의 모든 내용은 이 '블록'으로 만들어요.", "d1-2_01_슬래시_메뉴", None),
+   ("/ 뒤에 '제목2'를 입력하고 엔터를 눌러요. 그다음 '이번 주 할 일'을 입력해요.", "d1-2_02_제목2_검색", None),
+   ("다음 줄에서 /할 까지 입력하고 '할 일 목록'을 골라요.", "d1-2_03_할일목록_검색", "'/할 일'처럼 띄어 쓰면 메뉴가 닫히고 글자가 그대로 입력돼요. '/할'까지만 입력하고 목록에서 고르세요."),
+   ("할 일을 세 개 입력해요. 엔터를 누르면 다음 체크박스가 생기고, 빈 줄에서 엔터를 한 번 더 누르면 목록이 끝나요.", "d1-2_04_할일목록_완성", None),
+   ("/콜아웃 을 골라요. 눈에 띄어야 하는 내용을 넣는 상자예요.", "d1-2_05_콜아웃_검색", None),
+   ("콜아웃 안에 취업 목표를 입력해요.", "d1-2_06_콜아웃_입력", "콜아웃에서 빠져나오려면 상자 아래 빈 곳을 눌러요."),
+   ("/토글 을 입력하고 '토글 목록'을 골라요. 제목은 '준비 서류 체크'로 해요.", "d1-2_07_토글_검색", None),
+   ("왼쪽 ▶ 를 눌러 토글을 펼쳐요.", "d1-2_08_토글_펼치기", "닫힌 상태에서 엔터를 누르면 안쪽이 아니라 토글이 하나 더 생겨요. 꼭 먼저 펼치세요."),
+   ("펼쳐진 안쪽을 눌러 내용을 입력해요.", "d1-2_09_토글_내용입력", None),
+   ("/페이지 를 골라요. 지금 페이지 안에 새 페이지(하위 페이지)가 만들어져요.", "d1-2_10_하위페이지_검색", "'페이지 링크'가 아니라 '페이지'를 골라요."),
+   ("원래 페이지로 돌아오면 하위 페이지가 링크로 보여요.", "d1-2_11_하위페이지_링크", None),
+  ],
+  check=["제목2를 넣었어요", "할 일 목록 3개를 만들었어요", "콜아웃에 목표를 입력했어요", "토글 안에 내용을 넣었어요", "하위 페이지를 만들었어요"]),
+
+ dict(id="d1-3", day=1, no=3, title="나만의 노션 페이지 만들기", goal="자기소개·목표 관리 페이지를 꾸며요.",
+  steps=[
+   ("하위 페이지의 제목을 '자기소개·목표 관리'로 입력해요.", "d1-3_01_하위페이지_제목", None),
+   ("이번에는 메뉴 없이 만들어요. 빈 줄에 ## 를 입력해요.", "d1-3_02_마크다운_샵입력", None),
+   ("스페이스를 누르는 순간 제목2로 바뀌어요. '나는 이런 사람'을 입력해요.", "d1-3_03_마크다운_제목변환", None),
+   ("같은 방법으로 - 와 스페이스는 글머리 기호, [] 와 스페이스는 체크박스가 돼요.", "d1-3_04_마크다운_완성", None),
+   ("/열 을 입력하고 '2개의 열'을 골라요. 화면이 좌우로 나뉘어요.", "d1-3_05_다단_검색", None),
+   ("왼쪽 칸에 '강점', 오른쪽 칸에 '보완할 점'을 입력해요. 오른쪽 칸은 마우스로 눌러서 옮겨 가요.", "d1-3_06_다단_완성", None),
+   ("제목 위에 마우스를 올려 '커버 추가'를 눌러요. 그림이 자동으로 들어가고, 그림 위에서 '커버 변경'으로 바꿀 수 있어요.", "d1-3_07_커버_추가", None),
+   ("아이콘까지 넣으면 완성이에요.", "d1-3_08_아이콘_커버_완성", None),
+  ],
+  table=dict(title="자주 쓰는 빠른 입력", head=["입력", "결과"], rows=[
+   ["# 스페이스", "제목1"], ["## 스페이스", "제목2"], ["### 스페이스", "제목3"], ["- 스페이스", "글머리 기호 목록"],
+   ["1. 스페이스", "번호 매기기 목록"], ["[] 스페이스", "할 일 목록"], ["> 스페이스", "토글 목록"], ["---", "구분선"]]),
+  check=["## 로 제목을 만들었어요", "글머리 기호와 체크박스를 넣었어요", "2개의 열로 나눴어요", "커버와 아이콘을 넣었어요"]),
+
+ dict(id="d1-4", day=1, no=4, title="데이터베이스 기초", goal="'입사 지원 현황' 데이터베이스의 틀을 만들어요.",
+  intro="일반 표는 글자를 칸에 넣는 것으로 끝나요. 데이터베이스는 줄 하나하나가 페이지이고, 칸마다 유형(날짜, 선택, 상태)이 있어서 걸러 보고 정렬하고 달력으로도 볼 수 있어요.",
+  steps=[
+   ("취업 준비 페이지 맨 아래 빈 줄에서 /표 를 입력하고 '표 보기'를 골라요.", "d1-4_01_표보기_검색", "맨 위의 '표'는 단순한 표예요. '표 보기 · 데이터베이스'라고 쓰인 것을 고르세요."),
+   ("새 데이터베이스가 생겨요.", "d1-4_02_새데이터베이스", None),
+   ("'새 데이터베이스' 글자를 눌러 이름을 '입사 지원 현황'으로 입력해요.", "d1-4_03_데이터베이스_이름", None),
+   ("'속성 추가'를 누르면 유형 목록이 나와요. 속성은 표의 열이에요.", "d1-4_04_속성추가_유형목록", None),
+   ("이름 칸에 '지원 직무'를 입력하고 유형은 '텍스트'를 골라요.", "d1-4_05_속성_텍스트", None),
+   ("열 오른쪽 + 를 눌러 '산업'을 입력하고 '선택'을 골라요. 정해진 보기 중 하나를 고르는 유형이에요.", "d1-4_06_속성_선택", None),
+   ("'진행 상태'를 입력하고 '상태'를 골라요. 할 일, 진행 중, 완료 세 묶음으로 단계를 관리해요.", "d1-4_07_속성_상태", None),
+   ("'마감일'을 입력하고 '날짜'를 골라요.", "d1-4_08_속성_날짜", None),
+   ("첫 열의 '이름'을 누르면 메뉴가 열려요. 맨 위 칸에서 '기업명'으로 바꿔요.", "d1-4_09_열이름_메뉴", None),
+   ("기업명, 지원 직무, 산업, 진행 상태, 마감일 다섯 열이 준비됐어요.", "d1-4_10_속성_완성", "표가 화면보다 넓으면 좌우로 밀려요. 오른쪽 위 ··· 메뉴의 '테마와 레이아웃'에서 페이지 너비를 넓힐 수 있어요."),
+  ],
+  check=["'표 보기'로 데이터베이스를 만들었어요", "이름을 '입사 지원 현황'으로 했어요", "속성 네 개를 추가했어요", "첫 열을 '기업명'으로 바꿨어요"]),
+
+ dict(id="d1-5", day=1, no=5, title="취업 지원 관리 시스템", goal="지원할 기업을 입력하고 보드와 캘린더로 봐요.",
+  steps=[
+   ("표 아래 '+ 새 페이지'를 눌러 기업명을 입력해요.", "d1-5_01_첫행_기업명", None),
+   ("지원 직무 칸을 눌러 입력해요.", "d1-5_02_텍스트_입력", None),
+   ("산업 칸을 눌러 'IT'를 입력하면 아래에 '생성'이 나와요. 엔터를 누르면 보기가 새로 만들어져요.", "d1-5_03_선택_옵션만들기", None),
+   ("진행 상태 칸을 눌러 '속성 편집'으로 들어가요. 기본 보기를 취업 단계로 바꿔요: 관심 기업 / 서류 준비, 지원 완료, 면접 / 합격, 불합격", "d1-5_05_상태_속성편집", None),
+   ("이제 진행 상태 칸을 누르면 취업 단계가 나와요. 하나를 골라요.", "d1-5_07_상태_선택창", None),
+   ("마감일 칸을 누르면 달력이 열려요. 날짜를 골라요.", "d1-5_08_날짜_선택창", None),
+   ("첫 줄이 완성됐어요.", "d1-5_09_첫행_완성", None),
+   ("같은 방법으로 관심 있는 기업을 5곳 이상 입력해요.", "d1-5_06_표_전체", None),
+   ("오른쪽 위 설정 아이콘을 누르면 보기 설정이 열려요.", "d1-5_10_보기설정_메뉴", None),
+   ("'레이아웃'에서 같은 자료를 표, 보드, 캘린더 등으로 바꿔 볼 수 있어요.", "d1-5_11_레이아웃_종류", None),
+   ("보기를 여러 개 만들면 이름 아래에 탭으로 나란히 보여요.", "d1-5_12_보기_탭", None),
+   ("보드 보기예요. 진행 상태별로 카드가 나뉘고, 카드를 끌어 옮기면 상태가 바뀌어요.", "d1-5_13_보드_보기", None),
+   ("캘린더 보기예요. 마감일 기준으로 달력에 표시돼요.", "d1-5_14_캘린더_보기", None),
+   ("오른쪽 위 화살표로 다음 달로 넘겨요.", "d1-5_15_캘린더_12월", None),
+  ],
+  check=["기업을 5곳 이상 입력했어요", "진행 상태를 취업 단계로 바꿨어요", "보드 보기를 만들었어요", "캘린더 보기를 만들었어요"]),
+
+ dict(id="d2-1", day=2, no=1, title="데이터베이스 응용", goal="필터, 정렬, 그룹으로 진행 단계별 지원 현황을 정리해요.",
+  steps=[
+   ("표 보기에서 오른쪽 위 필터 아이콘을 눌러요. 무엇을 기준으로 거를지 골라요.", "d2-1_01_필터_속성고르기", None),
+   ("'진행 상태'를 고르면 단계 목록이 나와요.", "d2-1_02_필터_값고르기", None),
+   ("'진행 중' 묶음을 체크해요. 서류 준비, 지원 완료, 면접이 한 번에 선택돼요.", "d2-1_03_필터_진행중_선택", None),
+   ("진행 중인 기업만 남아요. 지워진 게 아니라 잠시 가려진 거예요.", "d2-1_04_필터_결과", "필터를 건 채 새 줄을 추가하면 그 조건이 자동으로 들어가요."),
+   ("정렬 아이콘을 눌러 '마감일'을 골라요.", "d2-1_05_정렬_속성고르기", None),
+   ("오름차순이면 마감이 가까운 기업이 위로 와요.", "d2-1_06_정렬_오름차순", None),
+   ("표 위에 지금 걸린 정렬과 필터가 표시돼요.", "d2-1_07_필터정렬_결과", None),
+   ("설정 아이콘에서 '그룹화'를 누르고 '진행 상태'를 골라요.", "d2-1_08_그룹화_속성고르기", None),
+   ("그룹 설정 화면이에요.", "d2-1_09_그룹화_설정", None),
+   ("진행 단계별로 표가 나뉘어요.", "d2-1_10_그룹화_결과", None),
+  ],
+  check=["진행 중인 기업만 걸러 봤어요", "마감일 순으로 정렬했어요", "진행 상태로 그룹을 나눴어요"]),
+
+ dict(id="d2-2", day=2, no=2, title="데이터베이스 연결", goal="'준비 업무' 표를 만들어 지원 기업과 연결해요.",
+  intro="기업마다 준비할 일이 여러 개예요. 할 일을 따로 표로 만들고 기업과 연결하면, 기업을 열었을 때 그 기업의 할 일이 함께 보여요. 이걸 관계형이라고 해요.",
+  steps=[
+   ("취업 준비 페이지에 '준비 업무' 데이터베이스를 하나 더 만들어요. 속성은 할 일, 기한(날짜), 완료(체크박스), 유형(선택)이에요.", "d2-2_01_준비업무_표", None),
+   ("열 오른쪽 + 를 눌러 이름에 '지원 기업'을 입력하고 유형은 '관계형'을 골라요.", "d2-2_02_관계형_유형고르기", None),
+   ("연결할 대상을 골라요. 내 취업 준비 페이지에 있는 '입사 지원 현황'이에요.", "d2-2_03_관계형_표고르기", "이름이 같은 표가 여러 개 보이면 아래에 쓰인 위치를 보고 내 페이지의 것을 고르세요."),
+   ("관계형 설정 화면이 나와요.", "d2-2_04_관계형_양방향설정", None),
+   ("'양방향 관계형'을 켜요. 입사 지원 현황 쪽에도 연결된 할 일이 보이게 돼요.", "d2-2_05_관계형_양방향_켜기", None),
+   ("'관계형 추가'를 누르면 '지원 기업' 열이 생겨요.", "d2-2_06_관계형_열_추가됨", None),
+   ("지원 기업 칸을 누르면 기업 목록이 나와요. 이 할 일이 속한 기업을 골라요.", "d2-2_07_연결할_기업_고르기", None),
+   ("기업이 연결됐어요.", "d2-2_08_기업_연결됨", None),
+   ("나머지 할 일도 기업과 연결해요.", "d2-2_09_준비업무_연결완성", None),
+   ("입사 지원 현황으로 가 보면 '준비 업무' 열이 생겼고 기업별 할 일이 보여요.", "d2-2_10_지원현황_준비업무열", None),
+  ],
+  check=["'준비 업무' 데이터베이스를 만들었어요", "관계형 속성 '지원 기업'을 추가했어요", "양방향을 켰어요", "할 일을 기업과 연결했어요"]),
+
+ dict(id="d2-3", day=2, no=3, title="나만의 노션 템플릿 제작", goal="기업 분석·면접 준비 양식을 한 번 만들어 계속 써요.",
+  steps=[
+   ("입사 지원 현황에서 파란 '새로 만들기' 옆 화살표를 누르고 '새 템플릿'을 골라요.", "d2-3_01_새로만들기_메뉴", None),
+   ("템플릿 편집 화면이 열려요. 위에 노란 띠가 보이면 템플릿을 고치는 중이에요.", "d2-3_02_템플릿_편집창", None),
+   ("제목과 본문을 입력해요. 기업 분석, 지원 동기, 면접 예상 질문 세 부분으로 나눠요.", "d2-3_03_템플릿_본문완성", None),
+   ("바깥을 눌러 닫고 화살표를 다시 누르면 방금 만든 템플릿이 목록에 있어요.", "d2-3_04_템플릿_목록", None),
+   ("기업 이름을 눌러 페이지를 열어요. 본문이 비어 있으면 아래에 템플릿 이름이 보여요.", "d2-3_05_기업페이지_열기", None),
+   ("템플릿 이름을 누르면 양식이 한 번에 들어와요.", "d2-3_06_템플릿_적용됨", None),
+  ],
+  check=["새 템플릿을 만들었어요", "기업 분석·면접 준비 항목을 넣었어요", "기업 페이지에 템플릿을 적용했어요"]),
+
+ dict(id="d2-4", day=2, no=4, title="통합 대시보드 구성", goal="My Career Dashboard의 기본 구조를 완성해요.",
+  intro="대시보드는 새 자료를 만드는 게 아니에요. 이미 만든 데이터베이스를 원하는 모양으로 한 화면에 불러오는 거예요.",
+  steps=[
+   ("대시보드로 쓸 페이지의 빈 줄에서 /데이터베이스 를 입력하고 맨 아래 '데이터 소스 보기 연결'을 골라요.", "d2-4_01_보기연결_검색", None),
+   ("불러올 데이터베이스를 골라요. 여기서는 '준비 업무'예요.", "d2-4_02_연결할_표_고르기", "'비어 있는 새 데이터 소스'를 누르면 새 표가 만들어져요. 아래 '기존 데이터 소스'에서 고르세요."),
+   ("어떤 보기로 불러올지 골라요. '새 표 보기'를 눌러요.", "d2-4_03_보기_선택", None),
+   ("준비 업무가 대시보드에 들어왔어요. 이름 앞 화살표는 원본이 다른 곳에 있다는 표시예요. 여기서 고치면 원본도 같이 바뀌어요.", "d2-4_04_연결된_보기_완성", None),
+   ("같은 방법으로 입사 지원 현황을 보드로 불러오고, 준비 업무에는 '완료 안 된 것만' 필터를 걸어요. 완성하면 이런 모습이에요.", "d2-5_03_완성본_대시보드_위", None),
+   ("아래로 내리면 지원 현황 보드와 남은 준비 업무가 함께 보여요.", "d2-5_04_완성본_대시보드_아래", None),
+  ],
+  check=["준비 업무를 대시보드에 불러왔어요", "입사 지원 현황을 보드로 불러왔어요", "남은 할 일만 보이게 필터를 걸었어요"]),
+
+ dict(id="d2-5", day=2, no=5, title="개인 맞춤형 템플릿 완성", goal="내 희망 직무에 맞게 고치고 최종 대시보드를 완성해요.",
+  steps=[
+   ("샘플 기업을 내가 실제로 지원할 기업으로 바꿔요. 산업 보기도 내 관심 분야로 고쳐요.", "d1-5_06_표_전체", None),
+   ("템플릿의 면접 예상 질문을 내 직무에 맞게 고쳐요.", "d2-3_03_템플릿_본문완성", None),
+   ("오른쪽 위 ··· 메뉴에서 글꼴과 페이지 너비를 바꾸고, 복제나 잠금도 할 수 있어요.", "d2-5_02_페이지_메뉴", None),
+   ("오른쪽 위 '공유'에서 다른 사람을 초대하거나 링크를 만들 수 있어요. 공유 화면은 강사 화면으로 함께 봐요.", None, "링크를 웹에 게시하면 누구나 볼 수 있어요. 개인 정보가 들어 있는지 먼저 확인하세요."),
+   ("최종 완성 모습이에요. 옆 사람과 서로 화면을 보여 주세요.", "d2-5_03_완성본_대시보드_위", None),
+  ],
+  check=["기업을 내 지원 기업으로 바꿨어요", "템플릿을 내 직무에 맞게 고쳤어요", "대시보드를 옆 사람에게 보여 줬어요"]),
+]
+
+# 먼저 알고 가기: 교시마다 (왜 배우는지, [(용어, 설명)])
+LEARN = {
+ "d1-1": ("노션은 메모, 문서, 표, 일정을 한곳에 모으는 도구예요. 취업 준비 자료가 메모 앱, 엑셀, 달력에 흩어져 있으면 찾는 데 시간이 다 가요. 이틀 동안 그걸 한 페이지로 모아요.", [
+   ("워크스페이스", "내 노션 전체 공간이에요. 가입하면 하나가 생겨요."),
+   ("페이지", "노션의 기본 단위예요. 문서 한 장이면서, 다른 페이지를 담는 폴더이기도 해요."),
+   ("사이드바", "왼쪽의 페이지 목록이에요. 내가 만든 페이지가 여기에 쌓여요."),
+   ("아이콘", "페이지 이름 앞에 붙는 그림이에요. 목록에서 페이지를 빨리 찾게 해 줘요."),
+   ("자동 저장", "저장 단추가 없어요. 입력하는 순간 저장돼요."),
+ ]),
+ "d1-2": ("노션에서는 글 한 줄, 체크박스 하나, 상자 하나가 모두 '블록'이에요. 블록을 쌓아서 페이지를 만들어요. 블록 다섯 가지만 알면 웬만한 페이지는 다 만들 수 있어요.", [
+   ("블록", "페이지를 이루는 조각이에요. 줄마다 하나씩이고, 왼쪽 점 여섯 개를 잡아 끌면 순서를 바꿀 수 있어요."),
+   ("/ 메뉴", "빈 줄에서 / 를 입력하면 넣을 수 있는 블록 목록이 나와요. 노션에서 가장 많이 쓰는 키예요."),
+   ("제목 1·2·3", "글의 큰 제목, 중간 제목, 작은 제목이에요. 긴 페이지를 구역으로 나눠요."),
+   ("할 일 목록", "체크박스가 붙은 줄이에요. 이번 주 할 일처럼 끝냈는지 표시할 때 써요."),
+   ("콜아웃", "색 상자예요. 목표나 꼭 봐야 하는 내용을 눈에 띄게 해요."),
+   ("토글", "접었다 펴는 줄이에요. 길지만 가끔만 보는 내용을 숨겨 둬요."),
+   ("하위 페이지", "페이지 안에 들어 있는 페이지예요. 폴더 안에 폴더를 만드는 것과 같아요."),
+ ]),
+ "d1-3": ("메뉴를 고르지 않고 기호만 입력해도 블록이 만들어져요. 손이 키보드를 떠나지 않아서 훨씬 빨라요. 여기에 열 나누기와 커버를 더하면 남에게 보여 줄 수 있는 페이지가 돼요.", [
+   ("빠른 입력", "## 와 스페이스처럼 기호를 입력하면 블록으로 바뀌어요. 마크다운이라고도 불러요."),
+   ("열 나누기", "화면을 좌우로 나눠요. 강점과 보완할 점처럼 나란히 비교할 때 써요."),
+   ("커버", "페이지 맨 위의 긴 그림이에요. 페이지의 분위기를 정해요."),
+ ]),
+ "d1-4": ("일반 표는 글자를 칸에 넣는 것으로 끝나요. 데이터베이스는 줄 하나하나가 페이지이고, 열마다 유형(날짜, 선택, 상태)이 있어서 걸러 보고 정렬하고 달력으로도 볼 수 있어요. 지원 현황처럼 계속 늘어나고 상태가 바뀌는 자료는 데이터베이스로 만들어요.", [
+   ("데이터베이스", "같은 종류의 자료를 모아 둔 표예요. 여기서는 지원할 기업 목록이에요."),
+   ("행", "자료 하나예요. 기업 한 곳이 한 줄이고, 그 줄을 열면 페이지가 나와요."),
+   ("속성", "표의 열이에요. 자료마다 기록할 항목이에요."),
+   ("텍스트 유형", "자유롭게 입력하는 글자예요. 예: 지원 직무"),
+   ("선택 유형", "정해 둔 보기 중 하나를 골라요. 예: 산업. 오타가 없고 나중에 거르기 쉬워요."),
+   ("상태 유형", "할 일, 진행 중, 완료 세 묶음으로 단계를 관리해요. 예: 진행 상태"),
+   ("날짜 유형", "달력에서 고르는 날짜예요. 예: 마감일. 캘린더 보기에 쓰여요."),
+ ]),
+ "d1-5": ("자료는 한 번만 입력하고, 보는 방법만 바꿔요. 같은 기업 목록을 표로 보면 전체가, 보드로 보면 단계가, 캘린더로 보면 마감이 보여요.", [
+   ("보기", "같은 자료를 보여 주는 방식이에요. 보기를 바꿔도 자료는 그대로예요."),
+   ("표 보기", "모든 항목을 한눈에 봐요. 입력할 때 가장 편해요."),
+   ("보드 보기", "진행 상태별로 카드가 나뉘어요. 카드를 끌어 옮기면 상태가 바뀌어요."),
+   ("캘린더 보기", "날짜 속성을 기준으로 달력에 표시해요. 마감일을 놓치지 않게 해 줘요."),
+   ("상태 옵션", "상태 속성의 단계 이름이에요. 기본값 대신 취업 단계로 바꿔서 써요."),
+ ]),
+ "d2-1": ("기업이 스무 곳을 넘으면 표만으로는 한눈에 안 들어와요. 지금 필요한 것만 골라 보고, 급한 순서로 세우고, 단계별로 묶으면 오늘 무엇을 할지가 보여요.", [
+   ("필터", "조건에 맞는 줄만 보여 줘요. 나머지는 지워진 게 아니라 가려진 거예요."),
+   ("정렬", "줄의 순서를 정해요. 마감일 오름차순이면 급한 기업이 위로 와요."),
+   ("그룹화", "같은 값끼리 묶어서 보여 줘요. 진행 상태로 묶으면 단계별 표가 돼요."),
+   ("보기마다 따로", "필터, 정렬, 그룹은 그 보기에만 적용돼요. 다른 보기는 그대로예요."),
+ ]),
+ "d2-2": ("기업마다 준비할 일이 여러 개예요. 할 일을 기업 표의 한 칸에 몰아 넣으면 관리가 안 돼요. 할 일을 따로 표로 만들고 기업과 연결하면, 기업을 열었을 때 그 기업의 할 일이 함께 보여요.", [
+   ("관계형", "두 데이터베이스의 줄끼리 잇는 속성이에요. 할 일 하나를 기업 하나에 연결해요."),
+   ("양방향", "한쪽에서 연결하면 반대쪽 표에도 열이 생겨요. 기업 쪽에서도 할 일이 보여요."),
+   ("나눠 담기", "기업 정보는 기업 표에, 할 일은 할 일 표에 한 번씩만 입력해요. 같은 내용을 두 번 입력하지 않아요."),
+ ]),
+ "d2-3": ("기업을 분석할 때마다 같은 항목을 처음부터 만들면 시간이 아까워요. 양식을 한 번 만들어 두면 기업 페이지를 열 때 한 번 눌러서 불러와요.", [
+   ("데이터베이스 템플릿", "새 줄(페이지)을 만들 때 미리 채워지는 양식이에요."),
+   ("템플릿 편집 화면", "위에 노란 띠가 보이면 실제 자료가 아니라 양식을 고치는 중이에요."),
+   ("적용", "본문이 비어 있는 페이지를 열면 템플릿 이름이 보여요. 누르면 양식이 들어와요."),
+ ]),
+ "d2-4": ("대시보드는 새 자료를 만드는 게 아니에요. 이미 만든 데이터베이스를 원하는 모양으로 한 화면에 불러오는 거예요. 아침에 이 페이지 하나만 열면 오늘 할 일이 보이게 해요.", [
+   ("원본", "자료가 실제로 들어 있는 데이터베이스예요."),
+   ("연결된 보기", "원본을 다른 페이지에서 보여 주는 창이에요. 이름 앞에 화살표가 붙어요."),
+   ("함께 바뀜", "연결된 보기에서 고치면 원본도 바뀌어요. 복사본이 아니에요."),
+   ("보기별 필터", "대시보드에서는 '완료 안 된 것만'처럼 따로 필터를 걸 수 있어요. 원본의 보기는 그대로예요."),
+ ]),
+ "d2-5": ("새로 배우는 기능은 없어요. 샘플을 내 것으로 바꾸는 시간이에요. 내일부터 실제로 쓸 수 있게 내 기업, 내 직무로 고쳐요.", [
+   ("복제", "페이지를 통째로 하나 더 만들어요. 고치기 전에 원래 것을 남겨 둘 때 써요."),
+   ("잠금", "실수로 구조가 바뀌지 않게 막아요."),
+   ("공유", "다른 사람을 초대하거나 링크를 만들어요. 웹에 게시하면 누구나 볼 수 있으니 개인 정보를 먼저 확인해요."),
+ ]),
+}
+
+API_URL = os.environ.get("GUIDE_API_URL", "https://dhfesrdqegolxxjmtnek.supabase.co")
+API_KEY = os.environ.get("GUIDE_API_KEY", "sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD")
+
+def esc(s): return html.escape(s, quote=True)
+
+missing = []
+def section(s):
+    out = [f'<section class="lesson" id="{s["id"]}">']
+    out.append(f'<p class="eyebrow">{s["day"]}일차 · {s["no"]}교시</p><h2>{esc(s["title"])}</h2>')
+    out.append(f'<p class="goal"><b>이번 시간 목표</b>{esc(s["goal"])}</p>')
+    why, terms = LEARN[s["id"]]
+    out.append(f'<div class="learn"><h3>먼저 알고 가기</h3><p class="why">{esc(why)}</p><dl>')
+    for t, d in terms: out.append(f'<div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div>')
+    out.append('</dl></div><h3 class="follow">따라 하기</h3>')
+    out.append('<ol class="steps">')
+    for i, (txt, img, warn) in enumerate(s["steps"], 1):
+        out.append(f'<li class="step"><div class="txt"><span class="num">{i}</span><p>{esc(txt)}</p></div>')
+        if warn: out.append(f'<p class="warn"><b>주의</b>{esc(warn)}</p>')
+        if img:
+            if not os.path.exists(os.path.join(HERE, "img", img + ".jpg")): missing.append(img)
+            out.append(f'<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/{esc(img)}.jpg" alt="{esc(txt)}"></button>')
+        out.append('</li>')
+    out.append('</ol>')
+    if s.get("table"):
+        t = s["table"]
+        out.append(f'<div class="tablewrap"><h3>{esc(t["title"])}</h3><table><thead><tr>' + "".join(f"<th>{esc(h)}</th>" for h in t["head"]) + '</tr></thead><tbody>')
+        for r in t["rows"]: out.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>")
+        out.append('</tbody></table></div>')
+    out.append('<div class="check"><h3>여기까지 됐나요?</h3>')
+    for j, c in enumerate(s["check"]):
+        k = f'{s["id"]}-{j}'
+        out.append(f'<label><input type="checkbox" data-k="{k}"><span>{esc(c)}</span></label>')
+    out.append('<p class="rescue">다 했으면 모두 체크해 주세요. 위쪽 띠에 반영돼요. 다 못 했어도 괜찮아요. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있어요.</p></div>')
+    out.append('</section>')
+    return "\n".join(out)
+
+LESSONS = [dict(id=x["id"], n=len(x["check"]), label=f'{x["day"]}일차 {x["no"]}교시', short=f'{x["day"]}-{x["no"]}') for x in S]
+nav = []
+for d in (1, 2):
+    nav.append(f'<p class="navday">{d}일차</p>')
+    for s in S:
+        if s["day"] == d:
+            nav.append(f'<a href="#{s["id"]}"><span>{s["no"]}</span>{esc(s["title"])}</a>')
+
+CSS = """
+:root{--bg:#fbfaf7;--ink:#1f1d1a;--sub:#6b665e;--line:#e6e2da;--card:#fff;--acc:#d9480f;--accbg:#fff1e8;--warn:#8a5a00;--warnbg:#fff7df}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+:root{--bar:0px}body.live{--bar:48px}
+.bar{display:none}body.live .bar{display:flex;position:sticky;top:0;z-index:5;height:48px;align-items:center;gap:14px;padding:0 18px;background:var(--ink);color:#fff;font-size:15px}
+.bar .dot{width:9px;height:9px;border-radius:50%;background:#51cf66;flex:none}
+.bar b{font-weight:700}.bar .now{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.bar .now span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .meter{flex:1;max-width:220px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar .meter i{display:block;height:100%;width:0;background:#ffa94d;transition:width .4s}
+.bar button{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.bar button:hover{background:rgba(255,255,255,.26)}.bar .me{white-space:nowrap;opacity:.85}
+.learn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 30px}
+.learn .why{margin:0 0 14px;max-width:70ch}
+.learn dl{margin:0;display:grid;gap:0}.learn dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.learn dt{font-weight:700}.learn dd{margin:0;color:#3d3a35}
+h3.follow{margin:0;font-size:20px}
+.box{border:0;border-radius:16px;padding:26px;background:#fff;color:var(--ink);width:min(92vw,400px)}
+.box h2{font-size:22px;margin:0 0 6px}.box p{margin:0 0 16px;color:var(--sub);font-size:15px}
+.box label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+.box input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #cfc9be;border-radius:10px}
+.box .go{width:100%;margin-top:18px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--acc);border:0;border-radius:10px;padding:12px;cursor:pointer}
+.box .err{color:#c92a2a;font-size:14.5px;min-height:1.4em;margin:10px 0 0}
+.board{width:min(96vw,980px);max-height:90vh;overflow:auto}
+.board .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.board .x{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.board table{width:100%;min-width:640px;font-size:14.5px}.board th,.board td{text-align:center;padding:7px 6px}
+.board td:first-child,.board th:first-child{text-align:left;font-family:inherit;font-weight:700;white-space:nowrap}
+.board td.ok{background:#d3f9d8;color:#2b8a3e;font-weight:700}.board td.mid{background:#fff3bf}.board td.no{color:#b5afa5}.board tr.mine td:first-child{color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;word-break:keep-all}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
+nav h1{font-size:19px;line-height:1.35;margin:0 0 4px}nav .sub{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+.navday{font-size:12.5px;color:var(--sub);font-weight:700;letter-spacing:.04em;margin:18px 0 6px}
+nav a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+nav a:hover,nav a.on{background:var(--accbg)}nav a.on span{background:var(--acc);color:#fff}
+main{padding:36px 40px 120px;min-width:0}
+.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:8px}
+.hero h1{font-size:34px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}.hero p{margin:0;color:var(--sub);max-width:60ch}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.how b{display:block;margin-bottom:2px}
+.lesson{padding:52px 0 8px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:0;color:var(--acc);font-weight:700;font-size:14px}
+h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
+.goal{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:0 0 14px}.goal b{display:block;font-size:13px;color:var(--acc)}
+.steps{list-style:none;padding:0;margin:26px 0 0}
+.step{margin:0 0 34px}
+.txt{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+.txt p{margin:0;font-size:18px;max-width:64ch}
+.warn{margin:10px 0 0 42px;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:15.5px;max-width:64ch}
+.warn b{margin-right:8px}
+.shot{display:block;margin:14px 0 0 42px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;max-width:calc(100% - 42px)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.shot:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tablewrap{margin:8px 0 28px 42px;overflow-x:auto}h3{font-size:17px;margin:0 0 10px}
+table{border-collapse:collapse;font-size:16px;min-width:340px}th,td{border:1px solid var(--line);padding:8px 14px;text-align:left;background:#fff}th{background:#f3f0ea}
+td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:8px 0 40px}
+.check label{display:flex;gap:12px;align-items:center;padding:7px 0;font-size:17px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.check input:checked+span{color:var(--sub);text-decoration:line-through}
+.rescue{margin:10px 0 0;color:var(--sub);font-size:15px}
+#zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(20,18,15,.82)}
+#zoom img{display:block;max-width:96vw;max-height:92vh;border-radius:10px;cursor:zoom-out}
+@media (max-width:860px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}
+ nav .links{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}nav a{flex:none;white-space:nowrap;border:1px solid var(--line)}.navday{flex:none;align-self:center;margin:0 4px 0 8px}
+ main{padding:22px 16px 90px}.hero h1{font-size:26px}.how{grid-template-columns:1fr}h2{font-size:23px}
+ .shot,.warn,.tablewrap{margin-left:0;max-width:100%}.learn dl div{grid-template-columns:1fr;gap:2px}.bar .me,.bar .meter{display:none}.txt p{font-size:17px}}
+"""
+
+JS = """
+const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
+dlg.addEventListener('click',()=>dlg.close());
+const K='notion-guide-check';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const boxes=[...document.querySelectorAll('.check input')];
+function paint(){boxes.forEach(i=>i.checked=!!st[i.dataset.k]);}
+function keep(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+paint();
+const links=[...document.querySelectorAll('nav a')];let cur=LESSONS[0].id;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));draw();}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.lesson').forEach(s=>io.observe(s));
+
+/* 함께 보는 접속 현황 */
+const LIVE=!!API,MK='notion-guide-me';let me=null,people=[];
+try{me=JSON.parse(localStorage.getItem(MK)||'null')}catch(e){}
+const $=id=>document.getElementById(id);
+async function rpc(fn,body){
+  const h={'Content-Type':'application/json',apikey:KEY};if(!KEY.startsWith('sb_'))h.Authorization='Bearer '+KEY;
+  const r=await fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'error');return j;
+}
+function doneOf(p,id){return (p.done&&p.done[id])||0;}
+function draw(){
+  if(!LIVE)return;const L=LESSONS.find(l=>l.id===cur)||LESSONS[0];
+  const n=people.length,ok=people.filter(p=>doneOf(p,L.id)>=L.n).length;
+  $('cnt').textContent=n;$('nowtxt').textContent=L.label+' 다 한 사람 '+ok+' / '+n+'명';
+  $('fill').style.width=(n?Math.round(ok/n*100):0)+'%';$('me').textContent=me?me.nick+' 님':'';
+  if($('board').open)table();
+}
+function table(){
+  const t=$('grid');t.textContent='';const hr=t.insertRow();
+  ['닉네임'].concat(LESSONS.map(l=>l.short)).forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th);});
+  people.forEach(p=>{const r=t.insertRow();if(me&&p.nick===me.nick)r.className='mine';r.insertCell().textContent=p.nick;
+    LESSONS.forEach(l=>{const c=r.insertCell(),d=doneOf(p,l.id);c.textContent=d>=l.n?'완료':(d?d+'/'+l.n:'·');c.className=d>=l.n?'ok':(d?'mid':'no');});});
+  $('sum').textContent='들어온 사람 '+people.length+'명';
+}
+async function pull(){
+  if(!LIVE||document.hidden)return;
+  try{const s=await rpc('nc_state',{p_token:me?me.token:null});people=s.people||[];
+    if(me&&s.mine){st={};s.mine.forEach(k=>st[k]=true);keep();paint();}
+    if(me&&s.mine===null){me=null;localStorage.removeItem(MK);ask();}
+    draw();}catch(e){}
+}
+function ask(){if(!$('login').open)$('login').showModal();}
+if(LIVE){
+  document.body.classList.add('live');
+  $('form').addEventListener('submit',async ev=>{ev.preventDefault();
+    const nick=$('nick').value.trim(),pin=$('pin').value.trim();
+    if(nick.length<1||nick.length>12){$('err').textContent='닉네임은 1~12자로 입력해 주세요.';return;}
+    if(!/^[0-9]{4}$/.test(pin)){$('err').textContent='비밀번호는 숫자 4자리예요.';return;}
+    $('err').textContent='';
+    try{const r=await rpc('nc_join',{p_nick:nick,p_pin:pin});me={nick:r.nick,token:r.token};localStorage.setItem(MK,JSON.stringify(me));$('login').close();$('pin').value='';pull();}
+    catch(e){$('err').textContent=e.message==='wrong_pin'?'이미 있는 닉네임이에요. 비밀번호가 다르면 다른 닉네임을 써 주세요.':'연결이 안 돼요. 잠시 뒤 다시 눌러 주세요.';}
+  });
+  $('login').addEventListener('cancel',e=>e.preventDefault());
+  $('open').addEventListener('click',()=>{table();$('board').showModal();});
+  $('close').addEventListener('click',()=>$('board').close());
+  $('out').addEventListener('click',()=>{me=null;localStorage.removeItem(MK);$('board').close();ask();});
+  if(!me)ask();pull();setInterval(pull,5000);document.addEventListener('visibilitychange',pull);
+}
+boxes.forEach(i=>i.addEventListener('change',async()=>{st[i.dataset.k]=i.checked;keep();
+  if(LIVE&&me){try{await rpc('nc_check',{p_token:me.token,p_key:i.dataset.k,p_on:i.checked});pull();}catch(e){}}}));
+"""
+
+page = f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노션으로 완성하는 취업 준비 시스템 · 따라 하기 가이드</title><style>{CSS}</style></head>
+<body>
+<div class="bar" role="status"><span class="dot"></span><span>접속 <b id="cnt">0</b>명</span>
+<div class="now"><span id="nowtxt"></span><div class="meter"><i id="fill"></i></div></div>
+<span class="me" id="me"></span><button type="button" id="open">전체 현황</button></div>
+<div class="wrap">
+<nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">따라 하기 가이드 · 2일 10교시</p><div class="links">{''.join(nav)}</div></nav>
+<main>
+<header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>
+<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 가세요. 사진을 누르면 크게 보여요.</p>
+<div class="how"><div><b>노트북으로 만들고</b>노션은 노트북 브라우저에서 열어요.</div><div><b>패드로 가이드를 보고</b>이 페이지를 패드에 띄워 두면 편해요.</div><div><b>교시 끝에 확인해요</b>체크 목록으로 빠진 곳을 찾아요.</div></div></header>
+{''.join(section(s) for s in S)}
+</main></div>
+<dialog id="zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
+<dialog id="login" class="box"><form id="form"><h2>수업 들어가기</h2><p>닉네임과 숫자 4자리를 정해 주세요. 다른 기기에서 같은 값으로 들어오면 체크한 내용이 이어져요. 닉네임은 모두에게 보여요.</p>
+<label for="nick">닉네임</label><input id="nick" maxlength="12" autocomplete="off" required>
+<label for="pin">비밀번호 (숫자 4자리)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required>
+<p class="err" id="err" role="alert"></p><button class="go">들어가기</button></form></dialog>
+<dialog id="board" class="box board"><div class="top"><h2>전체 현황</h2><span id="sum"></span><span><button type="button" class="x" id="out">닉네임 바꾸기</button> <button type="button" class="x" id="close">닫기</button></span></div>
+<div style="overflow-x:auto"><table id="grid"></table></div></dialog>
+<script>const API={json.dumps(API_URL)},KEY={json.dumps(API_KEY)},LESSONS={json.dumps(LESSONS, ensure_ascii=False)};{JS}</script></body></html>"""
+
+with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f: f.write(page)
+print("steps", sum(len(s["steps"]) for s in S), "missing", missing)
