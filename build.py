@@ -300,6 +300,52 @@ API_KEY = os.environ.get("GUIDE_API_KEY", "sb_publishable_peNjBBKUfWJEfqjA0aQiKg
 
 def esc(s): return html.escape(s, quote=True)
 
+# 따라 하기 글에서 밑줄로 표시하고, 마우스를 올리거나 누르면 설명이 뜨는 낱말
+GLOSS = {
+ "워크스페이스": "내 노션 전체 공간. 가입하면 하나가 만들어집니다.",
+ "사이드바": "화면 왼쪽의 페이지 목록.",
+ "블록": "페이지를 이루는 조각. 한 줄이 블록 하나입니다.",
+ "콜아웃": "색이 들어간 상자. 꼭 봐야 하는 내용을 눈에 띄게 할 때 씁니다.",
+ "토글": "접었다 펼 수 있는 줄. 왼쪽 세모를 눌러 펼칩니다.",
+ "하위 페이지": "페이지 안에 들어 있는 페이지. 폴더 안의 폴더와 같습니다.",
+ "글머리 기호": "줄 앞에 점이 붙는 목록. - 와 스페이스로 만듭니다.",
+ "체크박스": "누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.",
+ "구분선": "내용을 나누는 가로줄. --- 를 입력하면 만들어집니다.",
+ "웹 북마크": "인터넷 주소를 카드 모양으로 보여 주는 블록.",
+ "목차": "페이지 안의 제목을 자동으로 모아 주는 블록.",
+ "커버": "페이지 맨 위에 들어가는 긴 그림.",
+ "데이터베이스": "같은 종류의 자료를 모아 둔 표. 줄 하나하나가 페이지입니다.",
+ "데이터 소스": "자료가 실제로 들어 있는 데이터베이스(원본).",
+ "속성": "표의 열. 자료마다 기록할 항목입니다.",
+ "보드 보기": "진행 상태별로 카드가 나뉘는 보기.",
+ "캘린더 보기": "날짜를 기준으로 달력에 표시하는 보기.",
+ "필터": "조건에 맞는 줄만 보여 주는 기능. 나머지는 지워지지 않고 가려집니다.",
+ "정렬": "줄의 순서를 정하는 기능.",
+ "그룹화": "값이 같은 줄끼리 묶어서 보여 주는 기능.",
+ "레이아웃": "지금 보고 있는 보기의 모양(표, 보드, 캘린더 등).",
+ "관계형": "두 데이터베이스의 줄을 서로 잇는 속성.",
+ "양방향": "한쪽에서 연결하면 반대쪽 표에도 열이 생기는 방식.",
+ "템플릿": "새 페이지를 만들 때 미리 채워지는 양식.",
+ "페이지 링크": "다른 페이지로 가는 바로가기.",
+ "즐겨찾기": "자주 쓰는 페이지를 사이드바 위쪽에 고정하는 기능.",
+}
+_GTERMS = sorted(GLOSS, key=len, reverse=True)
+
+def gloss(text, seen):
+    """글을 안전한 HTML로 바꾸면서, 이 교시에서 처음 나온 낱말에만 설명을 붙인다."""
+    out, i = [], 0
+    while i < len(text):
+        for t in _GTERMS:
+            if text.startswith(t, i):
+                if t in seen: out.append(esc(t))
+                else:
+                    seen.add(t)
+                    out.append(f'<span class="term" tabindex="0" role="button" data-tip="{esc(GLOSS[t])}">{esc(t)}</span>')
+                i += len(t); break
+        else:
+            out.append(esc(text[i])); i += 1
+    return "".join(out)
+
 missing = []
 def section(s):
     out = [f'<section class="lesson" id="{s["id"]}">']
@@ -317,9 +363,10 @@ def section(s):
         out.append(f'<div><dt>{esc(t)}</dt><dd>{esc(d)}{shot}</dd></div>')
     out.append('</dl></div><h3 class="follow">따라 하기</h3>')
     out.append('<ol class="steps">')
+    seen = set()
     for i, (txt, img, warn) in enumerate(s["steps"], 1):
-        out.append(f'<li class="step"><div class="txt"><span class="num">{i}</span><p>{esc(txt)}</p></div>')
-        if warn: out.append(f'<p class="warn"><b>주의</b>{esc(warn)}</p>')
+        out.append(f'<li class="step"><div class="txt"><span class="num">{i}</span><p>{gloss(txt, seen)}</p></div>')
+        if warn: out.append(f'<p class="warn"><b>주의</b>{gloss(warn, seen)}</p>')
         if img:
             if not os.path.exists(os.path.join(HERE, "img", img + ".jpg")): missing.append(img)
             out.append(f'<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/{esc(img)}.jpg" alt="{esc(txt)}"></button>')
@@ -402,6 +449,9 @@ h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
 .warn b{margin-right:8px}
 .shot{display:block;margin:14px 0 0 42px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;max-width:calc(100% - 42px)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.term{border-bottom:2px dotted var(--acc);cursor:help;border-radius:2px}.term:hover,.term:focus,.term.on{background:var(--accbg);outline:0}
+#tip{position:fixed;z-index:60;display:none;max-width:min(340px,calc(100vw - 24px));background:#22201c;color:#fff;font-size:15px;line-height:1.55;padding:10px 13px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);pointer-events:none}
+#tip b{display:block;font-size:13px;color:#ffb38a;margin-bottom:2px}
 .shot:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tablewrap{margin:8px 0 28px 42px;overflow-x:auto}h3{font-size:17px;margin:0 0 10px}
 table{border-collapse:collapse;font-size:16px;min-width:340px}th,td{border:1px solid var(--line);padding:8px 14px;text-align:left;background:#fff}th{background:#f3f0ea}
@@ -420,6 +470,11 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 """
 
 JS = """
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);let tipOn=null;
+let tipAt=0;function tipShow(el){if(tipOn!==el)tipAt=Date.now();tipOn=el;document.querySelectorAll('.term.on').forEach(e=>e.classList.remove('on'));el.classList.add('on');tip.textContent='';const b=document.createElement('b');b.textContent=el.textContent;tip.append(b,el.dataset.tip);tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';}
+function tipHide(){if(tipOn)tipOn.classList.remove('on');tipOn=null;tip.style.display='none';}
+document.querySelectorAll('.term').forEach(el=>{el.addEventListener('mouseenter',()=>tipShow(el));el.addEventListener('mouseleave',tipHide);el.addEventListener('focus',()=>tipShow(el));el.addEventListener('blur',tipHide);el.addEventListener('click',e=>{e.stopPropagation();(tipOn===el&&Date.now()-tipAt>400)?tipHide():tipShow(el);});});
+document.addEventListener('click',tipHide);addEventListener('scroll',tipHide,{passive:true});
 const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
 dlg.addEventListener('click',()=>dlg.close());
