@@ -451,7 +451,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <p class="goal"><b>이번 시간 목표</b>필터, 정렬, 그룹으로 진행 단계별 지원 현황을 정리합니다.</p>
 <div class="learn"><h3>먼저 알고 가기</h3><p class="why">기업이 스무 곳을 넘으면 표만으로는 한눈에 안 들어옵니다. 지금 필요한 것만 골라 보고, 급한 순서로 세우고, 단계별로 묶으면 오늘 무엇을 할지가 보입니다.</p><dl>
 <div><dt>필터</dt><dd>조건에 맞는 줄만 보여 주는 기능입니다. 나머지 줄은 지워진 것이 아니라 가려진 것입니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="371" src="img/k_17.jpg" alt="필터 화면"></button></dd></div>
-<div><dt>정렬</dt><dd>줄의 순서를 정하는 기능입니다. 마감일을 오름차순으로 정렬하면 급한 기업이 위로 올라옵니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="371" src="img/k_18.jpg" alt="정렬 화면"></button></dd></div>
+<div><dt>정렬</dt><dd>줄의 순서를 정하는 기능입니다. 마감일을 오래된 날짜부터 정렬하면 급한 기업이 위로 올라옵니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="371" src="img/k_18.jpg" alt="정렬 화면"></button></dd></div>
 <div><dt>그룹화</dt><dd>값이 같은 줄끼리 묶어서 보여 주는 기능입니다. 진행 상태로 묶으면 단계별 표가 됩니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="732" src="img/k_19.jpg" alt="그룹화 화면"></button></dd></div>
 <div><dt>보기마다 따로</dt><dd>필터, 정렬, 그룹은 설정한 보기에만 적용됩니다. 다른 보기는 바뀌지 않습니다.</dd></div>
 </dl></div><h3 class="follow">따라 하기</h3>
@@ -472,8 +472,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <li class="step"><div class="txt"><span class="num">5</span><p>정렬 아이콘을 눌러 &#x27;마감일&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_05_정렬_속성고르기.jpg" alt="정렬 아이콘을 눌러 &#x27;마감일&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>오름차순이면 마감이 가까운 기업이 위로 옵니다.</p></div>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_06_정렬_오름차순.jpg" alt="오름차순이면 마감이 가까운 기업이 위로 옵니다."></button>
+<li class="step"><div class="txt"><span class="num">6</span><p>표 위에 &#x27;마감일&#x27; 정렬 표시가 생깁니다. 누르면 순서가 &#x27;오래된 항목 → 새로운 항목&#x27;으로 되어 있습니다. 마감이 가까운 기업이 위로 옵니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_06_정렬_오름차순.jpg" alt="표 위에 &#x27;마감일&#x27; 정렬 표시가 생깁니다. 누르면 순서가 &#x27;오래된 항목 → 새로운 항목&#x27;으로 되어 있습니다. 마감이 가까운 기업이 위로 옵니다."></button>
 </li>
 <li class="step"><div class="txt"><span class="num">7</span><p>표 위에 지금 걸린 정렬과 필터가 표시됩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_07_필터정렬_결과.jpg" alt="표 위에 지금 걸린 정렬과 필터가 표시됩니다."></button>
@@ -502,37 +502,39 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>나눠 담기</dt><dd>기업 정보는 기업 표에, 할 일은 할 일 표에 한 번씩만 입력합니다. 같은 내용을 두 번 입력하지 않아도 됩니다.</dd></div>
 </dl></div><h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>1일차 1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 입사 지원 현황 표 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고릅니다. 입사 지원 현황을 만들 때와 같은 방법입니다. 이름은 &#x27;준비 업무&#x27;, 속성은 할 일, 기한(날짜), 완료(체크박스), 유형(선택)입니다.</p></div>
-<p class="warn"><b>주의</b>페이지를 새로 만들지 않습니다. 같은 페이지 안에 표가 하나 더 생깁니다. 사진은 준비 업무 표만 크게 연 모습이라 위쪽에 &#x27;취업 준비 / 준비 업무&#x27;라고 보입니다.</p>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_01_준비업무_표.jpg" alt="1일차 1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 입사 지원 현황 표 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고릅니다. 입사 지원 현황을 만들 때와 같은 방법입니다. 이름은 &#x27;준비 업무&#x27;, 속성은 할 일, 기한(날짜), 완료(체크박스), 유형(선택)입니다."></button>
+<li class="step"><div class="txt"><span class="num">1</span><p>1일차 1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 입사 지원 현황 표 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고른 뒤 &#x27;비어 있는 새 데이터 소스&#x27;를 누릅니다. 입사 지원 현황을 만들 때와 같은 방법입니다.</p></div>
+<p class="warn"><b>주의</b>페이지를 새로 만들지 않습니다. 같은 페이지 안에 표가 하나 더 생깁니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>열 오른쪽 + 를 눌러 이름에 &#x27;지원 기업&#x27;을 입력하고 유형은 &#x27;관계형&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num">2</span><p>이름은 &#x27;준비 업무&#x27;로 입력합니다. 속성은 기한(날짜), 완료(체크박스), 유형(선택)을 추가하고, 첫 열 &#x27;이름&#x27;은 &#x27;할 일&#x27;로 바꿉니다. 할 일을 세 개 입력합니다. 한 페이지에 표 두 개가 위아래로 보입니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_01_준비업무_표.jpg" alt="이름은 &#x27;준비 업무&#x27;로 입력합니다. 속성은 기한(날짜), 완료(체크박스), 유형(선택)을 추가하고, 첫 열 &#x27;이름&#x27;은 &#x27;할 일&#x27;로 바꿉니다. 할 일을 세 개 입력합니다. 한 페이지에 표 두 개가 위아래로 보입니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>열 오른쪽 + 를 눌러 이름에 &#x27;지원 기업&#x27;을 입력하고 유형은 &#x27;관계형&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_02_관계형_유형고르기.jpg" alt="열 오른쪽 + 를 눌러 이름에 &#x27;지원 기업&#x27;을 입력하고 유형은 &#x27;관계형&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>연결할 대상을 고릅니다. 같은 페이지에 있는 &#x27;입사 지원 현황&#x27;입니다.</p></div>
-<p class="warn"><b>주의</b>이름이 같은 표가 여러 개 보이면 아래에 쓰인 위치를 보고 내 페이지의 것을 고릅니다.</p>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_03_관계형_표고르기.jpg" alt="연결할 대상을 고릅니다. 같은 페이지에 있는 &#x27;입사 지원 현황&#x27;입니다."></button>
+<li class="step"><div class="txt"><span class="num">4</span><p>&#x27;관계형 대상&#x27; 창이 열립니다. &#x27;입사 지원 현황&#x27;을 고릅니다.</p></div>
+<p class="warn"><b>주의</b>이름 아래에 그 표가 들어 있는 페이지 이름이 작게 쓰여 있습니다. 내 페이지 이름이 쓰인 것을 고릅니다. &#x27;준비 업무&#x27;를 고르지 않도록 주의합니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_03_관계형_표고르기.jpg" alt="&#x27;관계형 대상&#x27; 창이 열립니다. &#x27;입사 지원 현황&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>관계형 설정 화면이 나옵니다.</p></div>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_04_관계형_양방향설정.jpg" alt="관계형 설정 화면이 나옵니다."></button>
+<li class="step"><div class="txt"><span class="num">5</span><p>&#x27;새 관계형&#x27; 창이 나옵니다. 아래쪽에 &#x27;양방향 관계형&#x27; 스위치가 꺼져 있습니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_04_관계형_양방향설정.jpg" alt="&#x27;새 관계형&#x27; 창이 나옵니다. 아래쪽에 &#x27;양방향 관계형&#x27; 스위치가 꺼져 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>&#x27;양방향 관계형&#x27;을 켭니다. 입사 지원 현황 쪽에도 연결된 할 일이 보이게 됩니다.</p></div>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_05_관계형_양방향_켜기.jpg" alt="&#x27;양방향 관계형&#x27;을 켭니다. 입사 지원 현황 쪽에도 연결된 할 일이 보이게 됩니다."></button>
+<li class="step"><div class="txt"><span class="num">6</span><p>&#x27;양방향 관계형&#x27;을 켭니다. 아래에 반대쪽 표에 생길 열 이름(준비 업무)이 나타납니다. 그대로 둡니다.</p></div>
+<p class="warn"><b>주의</b>켜지 않으면 입사 지원 현황 쪽에는 열이 생기지 않아, 기업을 열어도 할 일이 보이지 않습니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_05_관계형_양방향_켜기.jpg" alt="&#x27;양방향 관계형&#x27;을 켭니다. 아래에 반대쪽 표에 생길 열 이름(준비 업무)이 나타납니다. 그대로 둡니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>&#x27;관계형 추가&#x27;를 누르면 &#x27;지원 기업&#x27; 열이 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num">7</span><p>&#x27;관계형 추가&#x27;를 누르면 &#x27;지원 기업&#x27; 열이 생깁니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_06_관계형_열_추가됨.jpg" alt="&#x27;관계형 추가&#x27;를 누르면 &#x27;지원 기업&#x27; 열이 생깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>지원 기업 칸을 누르면 기업 목록이 나옵니다. 이 할 일이 속한 기업을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num">8</span><p>지원 기업 칸을 누르면 기업 목록이 나옵니다. 이 할 일이 속한 기업을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_07_연결할_기업_고르기.jpg" alt="지원 기업 칸을 누르면 기업 목록이 나옵니다. 이 할 일이 속한 기업을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>기업이 연결되었습니다.</p></div>
+<li class="step"><div class="txt"><span class="num">9</span><p>기업이 연결되었습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_08_기업_연결됨.jpg" alt="기업이 연결되었습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>나머지 할 일도 기업과 연결합니다.</p></div>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_09_준비업무_연결완성.jpg" alt="나머지 할 일도 기업과 연결합니다."></button>
+<li class="step"><div class="txt"><span class="num">10</span><p>나머지 할 일도 같은 방법으로 기업과 연결합니다. 할 일 하나에 기업을 두 곳 이상 연결할 수도 있습니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>입사 지원 현황으로 가 보면 &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다.</p></div>
-<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_10_지원현황_준비업무열.jpg" alt="입사 지원 현황으로 가 보면 &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다."></button>
+<li class="step"><div class="txt"><span class="num">11</span><p>위쪽 입사 지원 현황 표를 오른쪽 끝까지 밀어 봅니다. &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_10_지원현황_준비업무열.jpg" alt="위쪽 입사 지원 현황 표를 오른쪽 끝까지 밀어 봅니다. &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다."></button>
 </li>
 </ol>
 <div class="check"><h3>여기까지 되었습니까?</h3>
