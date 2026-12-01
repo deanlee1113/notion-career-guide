@@ -513,6 +513,37 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </li>
 <li class="step"><div class="txt"><span class="num"></span><p>어제 받은 &#x27;자기소개서 양식과 예시&#x27;의 예시 답변이나 내가 쓴 답변을 붙여 넣어 봅니다. 글자 수가 나오고, 긴 문장이 표시되는지 봅니다.</p></div>
 </li>
+<li class="step only-claude"><div class="txt"><span class="num"></span><p>이번에는 이틀 동안 만든 노션 자료를 도구의 재료로 씁니다. 2교시에 만든 &#x27;입사 지원 현황 (AI 연습)&#x27;을 읽어 마감까지 남은 날을 보여 주는 페이지를 만듭니다. 새 채팅을 열고 아래를 보냅니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션의 &#x27;입사 지원 현황 (AI 연습)&#x27; 데이터베이스를 보여 주는 웹페이지를 아티팩트로 만들어 줘. 이름은 &#x27;지원 마감 D-day&#x27;.
+- 기업마다 기업명, 지원 직무, 진행 상태, 마감일, 남은 날(D-7 형식)을 카드로 보여 줘. 마감이 가까운 순서로.
+- 3일 이내면 빨간색으로 표시해 줘.
+- 맨 위에 &#x27;노션에서 다시 불러오기&#x27; 버튼을 넣어 줘. 이 버튼을 누르면 페이지가 내 노션 연결을 통해 그 데이터베이스를 그 자리에서 다시 읽어 와서 화면을 새로 그려야 해.
+- 마지막으로 불러온 시각을 보여 줘.
+연습용이니 요청하지 않은 기능은 넣지 마.</pre></div>
+<p class="warn"><b>주의</b>클로드는 버튼을 누를 때마다 노션을 다시 읽어 오는 페이지를 만들 수 있습니다. 몇 분 걸립니다.</p>
+</li>
+<li class="step only-claude"><div class="txt"><span class="num"></span><p>페이지가 열리면 &#x27;이 아티팩트는 커넥터를 사용합니다&#x27;라는 창이 뜹니다. Notion이 &#x27;읽기만 가능&#x27;으로 되어 있는지 확인하고, &#x27;Notion 허용&#x27; 버튼을 누릅니다. 노션의 기업들이 카드로 나타납니다.</p></div>
+<p class="warn"><b>주의</b>허용하면 이 페이지가 내 노션을 읽을 수 있게 됩니다. 읽기만 되고, 이 페이지에서 노션을 고치지는 못합니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-sync-allow.jpg" alt="페이지가 열리면 &#x27;이 아티팩트는 커넥터를 사용합니다&#x27;라는 창이 뜹니다. Notion이 &#x27;읽기만 가능&#x27;으로 되어 있는지 확인하고, &#x27;Notion 허용&#x27; 버튼을 누릅니다. 노션의 기업들이 카드로 나타납니다."></button>
+</li>
+<li class="step only-claude"><div class="txt"><span class="num"></span><p>실제로 이어져 있는지 확인합니다. 노션에서 &#x27;입사 지원 현황 (AI 연습)&#x27;을 열어 기업 한 곳의 마감일을 사흘 뒤로 바꿉니다. 클로드의 페이지로 돌아와 &#x27;노션에서 다시 불러오기&#x27;를 누릅니다. 그 기업의 남은 날이 바뀌고 빨간색이 됩니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-sync-claude.jpg" alt="실제로 이어져 있는지 확인합니다. 노션에서 &#x27;입사 지원 현황 (AI 연습)&#x27;을 열어 기업 한 곳의 마감일을 사흘 뒤로 바꿉니다. 클로드의 페이지로 돌아와 &#x27;노션에서 다시 불러오기&#x27;를 누릅니다. 그 기업의 남은 날이 바뀌고 빨간색이 됩니다."></button>
+</li>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>이번에는 이틀 동안 만든 노션 자료를 도구의 재료로 씁니다. 2교시에 만든 &#x27;입사 지원 현황 (AI 연습)&#x27;을 읽어 마감까지 남은 날을 보여 주는 페이지를 만듭니다. 새 채팅을 열고 아래를 보냅니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션의 &#x27;입사 지원 현황 (AI 연습)&#x27; 데이터베이스를 읽어서, 그 안의 기업과 마감일로 &#x27;지원 마감 D-day&#x27; 웹페이지를 만들어 줘.
+- 기업마다 기업명, 지원 직무, 진행 상태, 마감일, 남은 날(D-7 형식)을 카드로 보여 줘.
+- 마감이 가까운 순서로 정렬하고, 3일 이내면 빨간색으로 표시해 줘.
+- 진행 상태로 걸러 볼 수 있는 버튼을 위에 넣어 줘.
+- 노션에 없는 내용은 지어내지 마.
+만든 뒤에 바로 써 볼 수 있게 보여 줘.</pre></div>
+</li>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>노션에 있는 기업들이 카드로 나타납니다. 위쪽의 진행 상태 버튼을 눌러 걸러 봅니다. 노션에 없는 기업이 들어 있지 않은지 확인합니다.</p></div>
+<p class="warn"><b>주의</b>이 페이지는 만든 순간의 노션 자료를 담고 있습니다. 노션을 고쳐도 저절로 바뀌지 않습니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-sync-gpt.jpg" alt="노션에 있는 기업들이 카드로 나타납니다. 위쪽의 진행 상태 버튼을 눌러 걸러 봅니다. 노션에 없는 기업이 들어 있지 않은지 확인합니다."></button>
+</li>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>노션에서 &#x27;입사 지원 현황 (AI 연습)&#x27;을 열어 기업 한 곳의 마감일을 사흘 뒤로 바꿉니다. 채팅으로 돌아와 아래를 보냅니다. 바뀐 내용으로 페이지가 다시 만들어집니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션의 &#x27;입사 지원 현황 (AI 연습)&#x27;을 다시 읽어서, 바뀐 내용으로 방금 페이지를 고쳐 줘.</pre></div>
+</li>
 <li class="step"><div class="txt"><span class="num"></span><p>만든 도구를 다시 쓰려면 그 채팅을 다시 열면 됩니다. 다른 사람에게 보여 주고 싶으면 결과 화면의 공유 버튼을 찾아봅니다.</p></div>
 <p class="warn"><b>주의</b>공유하면 링크를 아는 사람이 볼 수 있습니다. 내 이름이나 연락처가 들어간 내용은 넣지 않습니다.</p>
 </li>
@@ -523,6 +554,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <tr><td>눌러 보고 확인합니다</td><td>AI가 &#x27;완성했습니다&#x27;라고 해도 직접 눌러 봐야 압니다. 안 되는 곳은 본 대로 말합니다.</td></tr>
 <tr><td>저장이 안 될 수 있습니다</td><td>이렇게 만든 도구는 창을 닫으면 넣은 내용이 사라질 수 있습니다. 오래 둘 자료는 노션에 둡니다.</td></tr>
 <tr><td>개인 정보를 넣지 않습니다</td><td>연습으로 만든 도구에 주민등록번호, 계좌, 비밀번호를 넣지 않습니다.</td></tr>
+<tr><td>노션과 이은 페이지는 나만 봅니다</td><td>노션을 읽어 오는 페이지를 남에게 공유하면, 그 사람의 노션에는 같은 자료가 없어서 비어 보입니다. 내 화면으로 보여 줍니다.</td></tr>
 </tbody></table></div>
 <div class="mission"><p class="mtag">미션 · 25분</p><h3>내가 쓸 도구 하나 만들기</h3><p class="mask">내 취업 준비나 생활에 실제로 쓸 도구를 하나 정해서 만듭니다. 프롬프트는 직접 씁니다. 만든 뒤 두 번 이상 말로 고칩니다.</p>
 <p class="mh">완성하면 이렇게 보입니다</p><ul><li>도구에 이름이 있고, 무엇을 넣으면 무엇이 나오는지 분명합니다.</li><li>모든 버튼을 눌러 봤고 동작합니다.</li><li>두 번 이상 말로 고쳤습니다.</li></ul>
@@ -532,7 +564,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d3-7-0"><span>프롬프트로 &#x27;면접 D-day&#x27;를 만들고 직접 써 봤다</span></label>
 <label><input type="checkbox" data-k="d3-7-1"><span>말로 시켜서 한 번 이상 고쳤다</span></label>
 <label><input type="checkbox" data-k="d3-7-2"><span>&#x27;자기소개서 글자 수 세기&#x27;를 만들어 내 글을 넣어 봤다</span></label>
-<label><input type="checkbox" data-k="d3-7-3"><span>내가 쓸 도구를 하나 더 만들었다</span></label>
+<label><input type="checkbox" data-k="d3-7-3"><span>노션 자료로 &#x27;지원 마감 D-day&#x27;를 만들고, 노션을 바꾼 뒤 다시 불러와 봤다</span></label>
+<label><input type="checkbox" data-k="d3-7-4"><span>내가 쓸 도구를 하나 더 만들었다</span></label>
 <p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
 </section><section class="lesson" id="d3-8">
 <p class="eyebrow">2일차 · 8교시</p><h2>실전: 기업 한 곳을 끝까지 준비하기</h2>
@@ -625,7 +658,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <p class="err" id="err" role="alert"></p><button class="go">들어가기</button></form></dialog>
 <dialog id="board" class="box board"><div class="top"><h2>전체 현황</h2><span id="sum"></span><span><button type="button" class="x" id="out">닉네임 바꾸기</button> <button type="button" class="x" id="close">닫기</button></span></div>
 <div id="grid"></div></dialog>
-<script>const API="https://dhfesrdqegolxxjmtnek.supabase.co",KEY="sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD",LESSONS=[{"id": "d3-0", "n": 3, "label": "2일차 1교시", "short": "3-1"}, {"id": "d3-1", "n": 5, "label": "2일차 2교시", "short": "3-2"}, {"id": "d3-2", "n": 5, "label": "2일차 3교시", "short": "3-3"}, {"id": "d3-3", "n": 5, "label": "2일차 4교시", "short": "3-4"}, {"id": "d3-4", "n": 4, "label": "2일차 5교시", "short": "3-5"}, {"id": "d3-6", "n": 5, "label": "2일차 6교시", "short": "3-6"}, {"id": "d3-7", "n": 4, "label": "2일차 7교시", "short": "3-7"}, {"id": "d3-8", "n": 5, "label": "2일차 8교시", "short": "3-8"}, {"id": "d3-5", "n": 4, "label": "2일차 9교시", "short": "3-9"}];
+<script>const API="https://dhfesrdqegolxxjmtnek.supabase.co",KEY="sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD",LESSONS=[{"id": "d3-0", "n": 3, "label": "2일차 1교시", "short": "3-1"}, {"id": "d3-1", "n": 5, "label": "2일차 2교시", "short": "3-2"}, {"id": "d3-2", "n": 5, "label": "2일차 3교시", "short": "3-3"}, {"id": "d3-3", "n": 5, "label": "2일차 4교시", "short": "3-4"}, {"id": "d3-4", "n": 4, "label": "2일차 5교시", "short": "3-5"}, {"id": "d3-6", "n": 5, "label": "2일차 6교시", "short": "3-6"}, {"id": "d3-7", "n": 5, "label": "2일차 7교시", "short": "3-7"}, {"id": "d3-8", "n": 5, "label": "2일차 8교시", "short": "3-8"}, {"id": "d3-5", "n": 4, "label": "2일차 9교시", "short": "3-9"}];
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);let tipOn=null;
 let tipAt=0;function tipShow(el){if(tipOn!==el)tipAt=Date.now();tipOn=el;document.querySelectorAll('.term.on').forEach(e=>e.classList.remove('on'));el.classList.add('on');tip.textContent='';const b=document.createElement('b');b.textContent=el.textContent;tip.append(b,el.dataset.tip);tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';}
 function tipHide(){if(tipOn)tipOn.classList.remove('on');tipOn=null;tip.style.display='none';}
