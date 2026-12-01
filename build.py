@@ -447,6 +447,13 @@ main{padding:36px 40px 120px;min-width:0}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
 .how b{display:block;margin-bottom:2px}
+.intro{padding:44px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:var(--bar)}
+.ipart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0 0 14px}
+.ipart h3{display:flex;gap:10px;align-items:center;font-size:19px;margin:0 0 8px}.ipart h3 span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;display:grid;place-items:center}
+.ipart h4{font-size:16px;margin:16px 0 4px}.ipart ul{margin:0;padding-left:20px;max-width:72ch}.ipart li{margin:4px 0}
+.ipart .lead{margin:0 0 12px;font-weight:700;max-width:68ch}.cmpwrap{overflow-x:auto}
+table.cmp{width:100%;min-width:560px;font-size:15.5px}table.cmp td:first-child{font-family:inherit;font-weight:700;white-space:nowrap}table.cmp td:nth-child(2){color:var(--sub);min-width:150px}
+.intro .src{color:var(--sub);font-size:13.5px;margin:6px 0 0}
 .lesson{padding:52px 0 8px;border-bottom:1px solid var(--line)}
 .eyebrow{margin:0;color:var(--acc);font-weight:700;font-size:14px}
 h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
@@ -559,6 +566,63 @@ boxes.forEach(i=>i.addEventListener('change',async()=>{st[i.dataset.k]=i.checked
   if(LIVE&&me){try{await rpc('nc_check',{p_token:me.token,p_key:i.dataset.k,p_on:i.checked});pull();}catch(e){}}}));
 """
 
+
+def _ul(items): return '<ul>'+''.join(f'<li>{esc(x)}</li>' for x in items)+'</ul>'
+INTRO_PARTS = [
+ ("노션은 무엇인가", _ul([
+   "메모, 문서, 표, 일정, 할 일을 한 곳에서 만드는 도구입니다.",
+   "한글·워드(문서), 엑셀(표), 달력 앱, 메모 앱을 따로 쓰던 일을 페이지 하나에서 합니다.",
+   "모든 내용은 '블록'이라는 조각으로 되어 있어, 레고처럼 쌓고 옮겨서 원하는 모양을 만듭니다."])),
+ ("어떻게 만들어졌는가", _ul([
+   "2013년 미국 샌프란시스코에서 이반 자오 등이 시작했습니다.",
+   "출발점은 \"코딩을 몰라도 누구나 자기에게 맞는 도구를 직접 만들 수 있게 하자\"는 생각입니다.",
+   "초기에 자금난을 겪었고, 2016년 8월에 첫 버전(1.0)을 내놓았습니다.",
+   "2018년 3월에 2.0을 내놓았습니다. 이때 직원은 10명이 안 됐습니다."])),
+ ("왜 유명해졌는가", _ul([
+   "2019년 9월 사용자 100만 명에서 2021년 10월 2,000만 명으로, 2년 만에 20배가 됐습니다.",
+   "2020년 5월, 무료 요금제의 블록 수 제한(1,000개)을 없앴습니다. 혼자 쓰는 사람은 사실상 무료가 됐습니다.",
+   "같은 시기에 재택근무와 온라인 수업이 늘면서, 링크 하나로 문서를 같이 보는 도구가 필요해졌습니다.",
+   "사용자가 만든 템플릿을 서로 나누는 문화가 퍼졌습니다. 잘 만든 페이지를 복제해서 바로 쓸 수 있습니다.",
+   "회사 가치는 2020년 1월 20억 달러에서 2021년 10월 100억 달러로 평가받았습니다.",
+   "2023년 2월 노션 AI, 2024년 1월 노션 캘린더를 내놓았습니다."])),
+ ("비슷한 서비스와 무엇이 다른가",
+   '<p class="lead">기록하는 도구는 많지만, 기록과 표(데이터베이스)를 한 페이지에서 같이 다루는 것이 노션의 자리입니다.</p>'
+   '<div class="cmpwrap"><table class="cmp"><tr><th>서비스</th><th>성격</th><th>노션과 다른 점</th></tr>'
+   + ''.join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a,b,c in [
+     ("에버노트","기록을 모아 두는 메모장","모으고 찾는 데 강합니다. 노션은 모은 것을 표·보드·달력으로 정리하고 서로 연결합니다."),
+     ("원노트","공책처럼 자유롭게 쓰는 필기장","손글씨와 자유 배치에 강합니다. 노션은 손글씨는 약하지만 자료를 구조로 관리합니다."),
+     ("옵시디언","내 컴퓨터에 저장하는 개인 지식 노트","인터넷 없이 쓰고 메모끼리 잇는 데 강합니다. 노션은 링크로 공유하고 여럿이 같이 쓰기 쉽습니다."),
+     ("에어테이블","표(데이터베이스) 전문 도구","표 기능은 더 강합니다. 노션은 표 옆에 글과 문서를 함께 씁니다."),
+     ("컨플루언스","회사용 문서 저장소","큰 조직의 문서 관리에 맞습니다. 노션은 개인도 무료로 시작하고 꾸미기 쉽습니다."),
+     ("구글 문서·드라이브","파일과 폴더로 관리","파일 단위로 나뉩니다. 노션은 페이지 안에 페이지가 이어져 한 흐름으로 봅니다.")])
+   + '</table></div><h4>노션이 고른 자리</h4>' + _ul([
+     "문서 도구와 표 도구의 중간입니다. 글도 쓰고 자료도 관리합니다.",
+     "개인이 무료로 시작해서, 그대로 팀과 회사에서도 씁니다.",
+     "꾸미기가 쉬워 포트폴리오처럼 남에게 보여 주는 페이지로도 씁니다."])
+   + '<h4>노션이 약한 곳</h4>' + _ul([
+     "인터넷이 없으면 쓰기 불편합니다. (옵시디언이 강한 부분)",
+     "손글씨 필기는 약합니다. (원노트가 강한 부분)",
+     "자료가 아주 많고 계산이 복잡하면 표 전문 도구나 엑셀이 낫습니다."])),
+ ("왜 쓰는가", _ul([
+   "흩어진 자료가 한 곳에 모입니다. 채용 공고, 자기소개서, 일정, 할 일을 따로 찾지 않습니다.",
+   "같은 자료를 표·보드·달력으로 바꿔 봅니다. 한 번 입력하면 여러 모양으로 봅니다.",
+   "저장 버튼이 없습니다. 입력하면 바로 저장되고, 휴대폰과 노트북에서 같은 내용이 보입니다.",
+   "링크 하나로 다른 사람에게 보여 줍니다. 포트폴리오를 파일로 보내지 않아도 됩니다."])),
+ ("어떻게 활용하는가", _ul([
+   "취업 준비: 지원 현황 관리, 기업 분석, 면접 질문 정리, 포트폴리오 페이지",
+   "공부: 강의 노트, 자격증 일정, 독서 기록",
+   "생활: 가계부, 여행 계획, 습관 기록",
+   "회사: 회의록, 업무 매뉴얼, 프로젝트 일정, 신입 안내 문서",
+   "노션을 업무 도구로 쓰는 회사에 들어가면 이번에 익힌 것이 그대로 이어집니다."])),
+ ("이틀 동안 만드는 것", _ul([
+   "1일차: 페이지와 블록을 익히고, 입사 지원 현황 표를 만듭니다.",
+   "2일차: 표끼리 연결하고, 템플릿을 만들고, My Career Dashboard로 모읍니다."])),
+]
+INTRO = ('<section class="intro" id="intro"><p class="eyebrow">시작하기 전에</p><h2>노션은 어떤 도구인가</h2>'
+  + ''.join(f'<div class="ipart"><h3><span>{i}</span>{esc(t)}</h3>{b}</div>' for i,(t,b) in enumerate(INTRO_PARTS,1))
+  + '<p class="src">연도와 숫자는 2026-12-01에 영문 위키백과와 노션 회사 소개 페이지에서 확인한 값입니다.</p></section>')
+nav.insert(0, '<a href="#intro"><span>0</span>시작하기 전에</a>')
+
 page = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>노션으로 완성하는 취업 준비 시스템 · 따라 하기 가이드</title><style>{CSS}</style></head>
@@ -571,6 +635,7 @@ page = f"""<!doctype html>
 <main>
 <header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>
 <p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p></header>
+{INTRO}
 {''.join(section(s) for s in S)}
 </main></div>
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
