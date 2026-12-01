@@ -112,7 +112,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <p class="eyebrow">2일차 · 1교시</p><h2>AI에 노션 연결하기</h2>
 <p class="goal"><b>이번 시간 목표</b>클로드나 챗GPT가 내 노션에 페이지를 만들고 고칠 수 있게 연결합니다.</p>
 <div class="learn"><h3>먼저 알고 가기</h3><p class="why">어제는 노션을 손으로 만들었습니다. 오늘은 AI에게 말로 시켜서 만듭니다. 그러려면 AI가 내 노션에 들어올 수 있게 한 번 연결해 주어야 합니다. 연결은 브라우저에서 하고, 따로 내려받는 것은 없습니다.</p><dl>
-<div><dt>커넥터</dt><dd>AI와 다른 서비스를 이어 주는 다리입니다. 클로드에서는 사이드바의 &#x27;플러그인&#x27; 안에 있고, 챗GPT에서는 &#x27;설정&#x27;의 &#x27;플러그인&#x27; 안에 있습니다.</dd></div>
+<div><dt>커넥터</dt><dd>AI와 다른 서비스를 이어 주는 다리입니다. 클로드와 챗GPT 모두 왼쪽 메뉴의 &#x27;플러그인&#x27; 안에 있습니다.</dd></div>
 <div><dt>연결</dt><dd>AI에게 내 노션을 읽고 쓸 권한을 주는 일입니다. 노션에 로그인해서 내가 직접 허용해야 이루어집니다.</dd></div>
 <div><dt>허용 범위</dt><dd>연결할 때 고른 페이지와 그 아래 페이지만 AI가 다룰 수 있습니다. 고르지 않은 페이지는 보지 못합니다.</dd></div>
 <div><dt>프롬프트</dt><dd>AI에게 시키는 말입니다. 채팅 칸에 입력하는 문장 전체를 가리킵니다.</dd></div>
@@ -133,14 +133,16 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <p class="warn"><b>주의</b>이 가이드를 만든 계정은 이미 연결되어 있어서, &#x27;추가&#x27;와 &#x27;연결&#x27; 버튼은 다른 커넥터 화면에서 확인했습니다. 버튼 위치가 조금 다를 수 있습니다.</p>
 </li>
 <li class="step only-gpt"><div class="txt"><span class="num"></span><p>브라우저에서 chatgpt.com 에 들어가 로그인합니다. 앱을 내려받지 않아도 됩니다.</p></div>
-<p class="warn"><b>주의</b>챗GPT 쪽 순서는 이 가이드를 만들 때 화면으로 직접 보지 못했습니다. OpenAI 도움말에 나온 순서입니다. 메뉴 이름이 조금 다를 수 있습니다.</p>
 </li>
-<li class="step only-gpt"><div class="txt"><span class="num"></span><p>왼쪽 아래의 내 이름을 누르고 &#x27;설정&#x27;을 누릅니다.</p></div>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>화면 맨 왼쪽의 아이콘 줄에서 &#x27;플러그인&#x27;을 누릅니다. 아이콘에 마우스를 올리면 이름이 나옵니다. 찾기 어려우면 왼쪽 아래 내 이름 → &#x27;설정&#x27; → &#x27;플러그인&#x27; → &#x27;디렉터리 둘러보기&#x27;로 들어가도 같은 화면입니다.</p></div>
 </li>
-<li class="step only-gpt"><div class="txt"><span class="num"></span><p>설정 창에서 &#x27;플러그인&#x27;을 누르고, 목록에서 Notion을 찾아 누릅니다. 오래된 앱에서는 &#x27;플러그인&#x27; 대신 &#x27;앱&#x27;이라고 나옵니다.</p></div>
-<p class="warn"><b>주의</b>Notion이 보이지 않으면 요금제 때문일 수 있습니다. 아래 &#x27;연결이 안 될 때&#x27; 표의 &#x27;연결 없이 쓰는 방법&#x27;으로 따라옵니다.</p>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>오른쪽 위 검색 칸에 Notion 을 입력합니다. 목록에서 맨 위의 &#x27;Notion&#x27;을 누릅니다. 설명에 &#x27;Notion •&#x27;이라고 쓰인 것입니다.</p></div>
+<p class="warn"><b>주의</b>&#x27;Software Notion&#x27;, &#x27;Widgets for Notion&#x27;처럼 이름이 비슷한 다른 플러그인이 함께 나옵니다. 고르지 않습니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-gpt-search.jpg" alt="오른쪽 위 검색 칸에 Notion 을 입력합니다. 목록에서 맨 위의 &#x27;Notion&#x27;을 누릅니다. 설명에 &#x27;Notion •&#x27;이라고 쓰인 것입니다."></button>
 </li>
-<li class="step only-gpt"><div class="txt"><span class="num"></span><p>&#x27;연결&#x27;을 누릅니다. &#x27;플러그인 설치&#x27;라고 나오면 그것을 누릅니다.</p></div>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>Notion 화면이 열립니다. &#x27;Notion 제공&#x27;이라고 쓰여 있는지 확인하고, 오른쪽 위 &#x27;플러그인 설치&#x27;를 누릅니다.</p></div>
+<p class="warn"><b>주의</b>여기까지는 유료(Plus) 계정 화면에서 직접 확인했습니다. 이 버튼을 누른 뒤의 화면은 아직 직접 보지 못했습니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-gpt-notion.jpg" alt="Notion 화면이 열립니다. &#x27;Notion 제공&#x27;이라고 쓰여 있는지 확인하고, 오른쪽 위 &#x27;플러그인 설치&#x27;를 누릅니다."></button>
 </li>
 <li class="step"><div class="txt"><span class="num"></span><p>노션 로그인 창이 뜹니다. 어제 쓴 노션 계정으로 로그인하고, 접근을 허용할지 묻는 화면에서 허용합니다. 페이지를 고르라고 하면 어제 만든 내 취업 준비 페이지를 포함해 고릅니다.</p></div>
 <p class="warn"><b>주의</b>여기서 허용하지 않은 페이지는 AI가 보지도 고치지도 못합니다. 나중에 노션의 설정에서 다시 바꿀 수 있습니다.</p>
@@ -148,9 +150,9 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <li class="step only-claude"><div class="txt"><span class="num"></span><p>연결이 끝나면 Notion 화면 오른쪽 위에 &#x27;추가됨&#x27;, 아래 &#x27;커넥터&#x27; 칸에 &#x27;연결됨&#x27;이 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-claude-notion-detail.jpg" alt="연결이 끝나면 Notion 화면 오른쪽 위에 &#x27;추가됨&#x27;, 아래 &#x27;커넥터&#x27; 칸에 &#x27;연결됨&#x27;이 보입니다."></button>
 </li>
-<li class="step only-gpt"><div class="txt"><span class="num"></span><p>연결이 끝나면 설정의 플러그인 목록에서 Notion이 연결된 것으로 표시됩니다. 설정 창을 닫습니다.</p></div>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>연결이 끝나면 플러그인 화면 왼쪽의 &#x27;설치됨&#x27; 아래에 Notion이 나타납니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num"></span><p>새 채팅을 엽니다. 왼쪽 사이드바 위쪽의 &#x27;새로 만들기&#x27;(챗GPT는 &#x27;새 채팅&#x27;)를 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>새 채팅을 엽니다. 클로드는 왼쪽 사이드바의 &#x27;새로 만들기&#x27;를, 챗GPT는 맨 왼쪽 아이콘 줄의 &#x27;홈&#x27;을 누릅니다.</p></div>
 </li>
 <li class="step"><div class="txt"><span class="num"></span><p>연결이 되었는지 확인합니다. 아래 프롬프트를 복사해 채팅 칸에 붙여 넣고 엔터를 누릅니다. 내 노션의 페이지 이름이 나오면 연결된 것입니다.</p></div>
 <div class="prompt"><button type="button" class="cp">복사</button><pre>내 노션에 어떤 페이지가 있는지 5개만 알려 줘.</pre></div>
