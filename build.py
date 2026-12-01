@@ -482,6 +482,7 @@ h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
 .goal{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:0 0 14px}.goal b{display:block;font-size:13px;color:var(--acc)}
 .steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:stp}.step{counter-increment:stp}.num::before{content:counter(stp)}
 body.ai-claude .only-gpt,body.ai-gpt .only-claude{display:none}
+body.ai-claude td:first-child,body.ai-gpt td:first-child{font-family:inherit;white-space:normal;font-weight:600}
 .aisel{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;font-size:15px;margin-top:14px}.aisel span{color:var(--sub);margin-right:4px}.aisel button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:6px 16px;border-radius:999px;cursor:pointer}.aisel button[aria-pressed="true"]{background:var(--acc);color:#fff}
 .aisel.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.14);margin:0}@media(max-width:700px){.aisel.float span{display:none}.aisel.float{padding:5px}}
 .step{margin:0 0 34px}
