@@ -104,7 +104,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div class="now"><span id="nowtxt"></span><div class="meter"><i id="fill"></i></div></div>
 <span class="me" id="me"></span><button type="button" id="open">전체 현황</button></div>
 <div class="wrap">
-<nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">따라 하기 가이드 · 2일차</p><div class="links"><p class="navday">2일차 · 새로 배우는 것</p><a href="#d3-0"><span>1</span>AI에 노션 연결하기</a><a href="#d3-1"><span>2</span>프롬프트로 어제 만든 것 다시 만들기</a><a href="#d3-2"><span>3</span>AI에게 잘 시키는 법</a><a href="#d3-3"><span>4</span>취업 준비 페이지를 프롬프트로 만들기</a><a href="#d3-4"><span>5</span>AI와 함께하는 취업 준비</a><a href="#d3-6"><span>6</span>휴대폰에서 바로 노션에 넣기</a><a href="#d3-5"><span>7</span>AI 답 확인하기와 발표</a><a href="#agents"><span>읽</span>요즘 AI 에이전트</a><a href="#bank"><span>+</span>도전 과제 모음</a><p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a></div></nav>
+<nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">따라 하기 가이드 · 2일차</p><div class="links"><p class="navday">2일차 · 새로 배우는 것</p><a href="#d3-0"><span>1</span>AI에 노션 연결하기</a><a href="#d3-1"><span>2</span>프롬프트로 어제 만든 것 다시 만들기</a><a href="#d3-2"><span>3</span>AI에게 잘 시키는 법</a><a href="#d3-3"><span>4</span>취업 준비 페이지를 프롬프트로 만들기</a><a href="#d3-4"><span>5</span>AI와 함께하는 취업 준비</a><a href="#d3-6"><span>6</span>휴대폰에서 바로 노션에 넣기</a><a href="#d3-7"><span>7</span>말로 만드는 나만의 도구 (바이브코딩 맛보기)</a><a href="#d3-8"><span>8</span>실전: 기업 한 곳을 끝까지 준비하기</a><a href="#d3-5"><span>9</span>AI 답 확인하기와 발표</a><a href="#agents"><span>읽</span>요즘 AI 에이전트</a><a href="#bank"><span>+</span>도전 과제 모음</a><p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a></div></nav>
 <main>
 <header class="hero"><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 먼저 내가 쓰는 AI를 고릅니다. 고른 AI에 맞는 순서만 보입니다.</p><div class="aisel" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div></header><div class="aisel float" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div>
 
@@ -453,8 +453,115 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d3-6-3"><span>휴대폰에서 메모 세 개를 넣고 컴퓨터에서 확인했다</span></label>
 <label><input type="checkbox" data-k="d3-6-4"><span>AI에게 메모를 정리시켰다</span></label>
 <p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-7">
+<p class="eyebrow">2일차 · 7교시</p><h2>말로 만드는 나만의 도구 (바이브코딩 맛보기)</h2>
+<p class="goal"><b>이번 시간 목표</b>코드를 한 줄도 쓰지 않고, 채팅만으로 내가 쓸 작은 웹 도구를 만듭니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">바이브코딩은 코드를 직접 쓰지 않고, 만들고 싶은 것을 말로 설명해 AI가 코드를 쓰게 하는 방식입니다. 개발자가 되려는 것이 아니어도, 내 일에 필요한 작은 도구를 스스로 만들 수 있게 됩니다. 사무직 채용에서도 이런 경험을 묻는 곳이 늘고 있습니다.</p><dl>
+<div><dt>바이브코딩</dt><dd>원하는 것을 말로 설명하고, 결과를 보고, 다시 말로 고쳐 가며 만드는 방식입니다.</dd></div>
+<div><dt>아티팩트·캔버스</dt><dd>AI가 만든 결과물을 채팅 옆에서 바로 열어 써 볼 수 있는 공간입니다. 클로드는 아티팩트, 챗GPT는 캔버스라고 부릅니다.</dd></div>
+<div><dt>넣는 것과 나오는 것</dt><dd>도구를 설명할 때 가장 중요한 두 가지입니다. 무엇을 넣으면 무엇이 나오는지를 말하면 AI가 나머지를 채웁니다.</dd></div>
+<div><dt>고쳐 가며 만들기</dt><dd>처음부터 완성본이 나오지 않습니다. 써 보고, 본 대로 말하고, 고치는 일을 되풀이합니다.</dd></div>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num"></span><p>새 채팅을 엽니다. 아래 프롬프트를 보냅니다. 면접까지 남은 날을 보여 주는 도구를 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>코딩을 모르는 사람이 쓸 수 있는 웹페이지를 하나 만들어 줘. 이름은 &#x27;면접 D-day&#x27;.
+- 기업 이름과 면접 날짜를 입력하면 목록에 추가되고, 날짜가 가까운 순서로 보여 줘.
+- 줄마다 &#x27;D-7&#x27;처럼 남은 날을 크게 보여 주고, 3일 이내면 빨간색으로 표시해 줘.
+- 지우기 버튼이 있어야 해.
+- 화면은 깔끔하게, 휴대폰에서도 잘 보이게 해 줘.
+만든 뒤에 바로 써 볼 수 있게 보여 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>AI가 코드를 쓰는 동안 기다립니다. 짧으면 1분, 길면 5분쯤 걸립니다. 화면에 코드가 지나가도 읽지 않아도 됩니다.</p></div>
+<p class="warn"><b>주의</b>시간이 오래 걸려도 새로 고치거나 다시 보내지 않습니다. 끝나면 결과가 화면에 나타납니다.</p>
+</li>
+<li class="step only-claude"><div class="txt"><span class="num"></span><p>만들어진 화면이 채팅 옆이나 아래에 열립니다. 클로드에서는 이 결과물을 &#x27;아티팩트&#x27;라고 부릅니다. 열리지 않으면 답 안의 결과 카드를 누릅니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-vibe-dday.jpg" alt="만들어진 화면이 채팅 옆이나 아래에 열립니다. 클로드에서는 이 결과물을 &#x27;아티팩트&#x27;라고 부릅니다. 열리지 않으면 답 안의 결과 카드를 누릅니다."></button>
+</li>
+<li class="step only-gpt"><div class="txt"><span class="num"></span><p>만들어진 화면이 채팅 옆에 열립니다. 챗GPT에서는 이 공간을 &#x27;캔버스&#x27;라고 부릅니다. 코드만 보이면 위쪽의 미리보기 버튼을 누릅니다.</p></div>
+<p class="warn"><b>주의</b>챗GPT 쪽 화면은 이 가이드를 만들 때 직접 보지 못했습니다. 버튼 이름이 다를 수 있습니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>직접 써 봅니다. 기업 이름과 날짜를 세 개 넣습니다. 하나는 모레 날짜로 넣어 빨간색이 되는지 봅니다. 하나를 지워 봅니다.</p></div>
+<p class="warn"><b>주의</b>보기에는 멀쩡해도 눌러 보면 안 되는 곳이 있을 수 있습니다. 모든 버튼을 한 번씩 눌러 봅니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>고치고 싶은 것을 말로 시킵니다. 아래를 보내면 같은 화면이 고쳐집니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>두 가지를 고쳐 줘. 맨 위에 오늘 날짜를 보여 주고, 이미 지난 면접은 회색으로 바꿔서 목록 맨 아래로 내려 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>안 되는 곳이 있으면 본 대로 말합니다. 예: &#x27;추가 버튼을 눌러도 목록에 안 나와&#x27;, &#x27;휴대폰에서 글자가 잘려&#x27;. 무엇을 했고 무엇이 나왔는지를 말하면 AI가 고칩니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>이번에는 자기소개서를 쓸 때 쓰는 도구를 만듭니다. 새 채팅을 열고 아래를 보냅니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>웹페이지를 하나 더 만들어 줘. 이름은 &#x27;자기소개서 글자 수 세기&#x27;.
+- 큰 입력 칸에 글을 붙여 넣으면 글자 수를 바로 보여 줘. 공백 포함과 공백 제외를 따로 보여 줘.
+- 글자 수 제한을 입력하는 칸이 있고, 넘으면 숫자가 빨간색으로 바뀌고 몇 자를 넘었는지 알려 줘.
+- 문장이 80자를 넘으면 그 문장을 노란색으로 표시해 줘.
+만든 뒤에 바로 써 볼 수 있게 보여 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>어제 받은 &#x27;자기소개서 양식과 예시&#x27;의 예시 답변이나 내가 쓴 답변을 붙여 넣어 봅니다. 글자 수가 나오고, 긴 문장이 표시되는지 봅니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>만든 도구를 다시 쓰려면 그 채팅을 다시 열면 됩니다. 다른 사람에게 보여 주고 싶으면 결과 화면의 공유 버튼을 찾아봅니다.</p></div>
+<p class="warn"><b>주의</b>공유하면 링크를 아는 사람이 볼 수 있습니다. 내 이름이나 연락처가 들어간 내용은 넣지 않습니다.</p>
+</li>
+</ol>
+<div class="tablewrap"><h3>말로 만들 때 알아 둘 것</h3><table><thead><tr><th>알아 둘 것</th><th>내용</th></tr></thead><tbody>
+<tr><td>작게 시작합니다</td><td>한 번에 큰 것을 시키지 않습니다. 화면 하나, 기능 서너 개로 시작해 조금씩 더합니다.</td></tr>
+<tr><td>무엇을 넣고 무엇이 나오는지 말합니다</td><td>&#x27;기업 이름과 날짜를 넣으면 남은 날이 나온다&#x27;처럼 넣는 것과 나오는 것을 말합니다.</td></tr>
+<tr><td>눌러 보고 확인합니다</td><td>AI가 &#x27;완성했습니다&#x27;라고 해도 직접 눌러 봐야 압니다. 안 되는 곳은 본 대로 말합니다.</td></tr>
+<tr><td>저장이 안 될 수 있습니다</td><td>이렇게 만든 도구는 창을 닫으면 넣은 내용이 사라질 수 있습니다. 오래 둘 자료는 노션에 둡니다.</td></tr>
+<tr><td>개인 정보를 넣지 않습니다</td><td>연습으로 만든 도구에 주민등록번호, 계좌, 비밀번호를 넣지 않습니다.</td></tr>
+</tbody></table></div>
+<div class="mission"><p class="mtag">미션 · 25분</p><h3>내가 쓸 도구 하나 만들기</h3><p class="mask">내 취업 준비나 생활에 실제로 쓸 도구를 하나 정해서 만듭니다. 프롬프트는 직접 씁니다. 만든 뒤 두 번 이상 말로 고칩니다.</p>
+<p class="mh">완성하면 이렇게 보입니다</p><ul><li>도구에 이름이 있고, 무엇을 넣으면 무엇이 나오는지 분명합니다.</li><li>모든 버튼을 눌러 봤고 동작합니다.</li><li>두 번 이상 말로 고쳤습니다.</li></ul>
+<details><summary>막히면 눌러서 힌트 보기</summary><ol><li>예: 시급과 근무 시간을 넣으면 이번 달 아르바이트 급여가 나오는 계산기</li><li>예: 면접 질문이 하나씩 무작위로 나오고, 1분 타이머가 도는 연습 도구</li><li>예: 자격증 시험일을 넣으면 하루에 몇 쪽씩 공부해야 하는지 알려 주는 계획표</li><li>예: 내 이름, 희망 직무, 강점 세 가지를 넣으면 한 장짜리 자기소개 카드가 만들어지는 도구</li></ol></details>
+</div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-7-0"><span>프롬프트로 &#x27;면접 D-day&#x27;를 만들고 직접 써 봤다</span></label>
+<label><input type="checkbox" data-k="d3-7-1"><span>말로 시켜서 한 번 이상 고쳤다</span></label>
+<label><input type="checkbox" data-k="d3-7-2"><span>&#x27;자기소개서 글자 수 세기&#x27;를 만들어 내 글을 넣어 봤다</span></label>
+<label><input type="checkbox" data-k="d3-7-3"><span>내가 쓸 도구를 하나 더 만들었다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-8">
+<p class="eyebrow">2일차 · 8교시</p><h2>실전: 기업 한 곳을 끝까지 준비하기</h2>
+<p class="goal"><b>이번 시간 목표</b>실제로 지원하고 싶은 기업 한 곳을 정해, 조사부터 자기소개서와 면접 준비까지 이틀 동안 배운 것을 모두 써서 끝냅니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">지금까지는 기능을 하나씩 익혔습니다. 이 시간에는 실제 지원 한 건을 처음부터 끝까지 해 봅니다. 따라 할 순서는 적고, 생각하고 쓰는 시간이 깁니다. 수업이 끝난 뒤 혼자 할 때도 이 순서 그대로 하면 됩니다.</p><dl>
+<div><dt>한 곳을 끝까지</dt><dd>여러 기업을 조금씩 하는 것보다 한 곳을 끝까지 해 보면, 다음 기업은 훨씬 빨라집니다.</dd></div>
+<div><dt>AI의 몫과 내 몫</dt><dd>조사, 틀 만들기, 초안, 점검은 AI가 돕습니다. 어떤 경험을 쓸지 고르고 마지막 문장을 쓰는 것은 내 몫입니다.</dd></div>
+<div><dt>거꾸로 세기</dt><dd>마감일에서 거꾸로 세어 할 일의 기한을 정합니다. 서류는 마감 이틀 전에 끝내는 것을 목표로 합니다.</dd></div>
+</dl></div>
+<h3 class="follow">하는 순서</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num"></span><p>실제로 지원하고 싶은 기업과 직무를 하나 정합니다. 채용 공고가 올라와 있는 곳이면 더 좋습니다. &#x27;취업 준비 사이트 모음&#x27;에서 공고를 찾아봅니다.</p></div>
+<p class="warn"><b>주의</b>예시 기업이 아니라 내가 실제로 관심 있는 곳으로 합니다. 이 시간에 만든 것은 수업이 끝난 뒤에도 그대로 씁니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>노션 &#x27;입사 지원 현황&#x27;에 그 기업을 넣습니다. 직무, 마감일, 공고 링크를 채웁니다. 손으로 넣어도 되고 AI에게 시켜도 됩니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>AI에게 전체 계획을 묻습니다. 괄호를 내 것으로 바꿔서 보냅니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>나는 (기업 이름)의 (직무)에 지원하려고 해. 노션에 있는 내 자료(입사 지원 현황, 경험 정리, 자기소개서, 면접 질문)를 읽고, 지원까지 내가 해야 할 일을 순서대로 정리해 줘. 지금 비어 있는 것과 부족한 것을 먼저 알려 주고, 아직 아무것도 고치지는 마.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>AI가 알려 준 비어 있는 곳을 봅니다. 여기서부터는 그 순서대로 하나씩 채웁니다. 아래 4번부터 8번이 보통의 순서입니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>기업을 조사합니다. 5교시의 기업 조사 프롬프트를 다시 씁니다. &#x27;확인 필요&#x27;로 표시된 것 가운데 두 개는 공고나 기업 홈페이지에서 직접 확인합니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>이 기업에 쓸 경험을 고릅니다. &#x27;경험 정리&#x27;에서 직무와 가장 가까운 경험 두 개를 고르고, 부족하면 경험을 하나 더 넣습니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>자기소개서 세 문항(지원 동기, 직무 역량, 성격의 장단점)을 씁니다. 문항마다 초안을 받고, 약한 곳을 짚게 하고, 내 말로 고쳐서 노션에 넣습니다. 한 문항에 10분쯤 씁니다.</p></div>
+<p class="warn"><b>주의</b>세 문항 모두 내 경험과 내 문장이어야 합니다. AI가 쓴 문장을 그대로 두지 않습니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>면접 질문을 이 기업에 맞게 다섯 개 추가하게 시키고, 그 가운데 세 개에 답을 직접 써 넣습니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;준비 업무&#x27;에 이 기업의 남은 할 일을 넣습니다. 마감일에서 거꾸로 세어 기한을 정합니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num"></span><p>대시보드를 열어 이 기업의 준비 상태가 한눈에 보이는지 확인합니다. 보이지 않는 것이 있으면 AI에게 보기를 추가하게 합니다.</p></div>
+</li>
+</ol>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-8-0"><span>실제 관심 기업 한 곳을 입사 지원 현황에 넣었다</span></label>
+<label><input type="checkbox" data-k="d3-8-1"><span>기업 조사를 하고 두 가지를 직접 확인했다</span></label>
+<label><input type="checkbox" data-k="d3-8-2"><span>자기소개서 세 문항을 내 말로 써서 노션에 넣었다</span></label>
+<label><input type="checkbox" data-k="d3-8-3"><span>이 기업의 면접 질문 세 개에 답을 써 넣었다</span></label>
+<label><input type="checkbox" data-k="d3-8-4"><span>남은 할 일을 기한과 함께 넣었다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
 </section><section class="lesson" id="d3-5">
-<p class="eyebrow">2일차 · 7교시</p><h2>AI 답 확인하기와 발표</h2>
+<p class="eyebrow">2일차 · 9교시</p><h2>AI 답 확인하기와 발표</h2>
 <p class="goal"><b>이번 시간 목표</b>AI가 한 일을 그대로 믿지 않고 확인하는 방법을 익히고, 오늘 만든 것을 발표합니다.</p>
 <div class="learn"><h3>먼저 알고 가기</h3><p class="why">AI를 잘 쓰는 사람은 AI가 한 일을 확인하는 사람입니다. 회사에서도 AI로 만든 결과를 그대로 내면 책임은 낸 사람이 집니다. 확인하는 습관이 AI 활용 능력의 절반입니다.</p><dl>
 <div><dt>그럴듯한 오답</dt><dd>AI는 모르는 것도 아는 것처럼 답할 때가 있습니다. 문장이 매끄럽다고 사실인 것은 아닙니다.</dd></div>
@@ -503,7 +610,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <p class="err" id="err" role="alert"></p><button class="go">들어가기</button></form></dialog>
 <dialog id="board" class="box board"><div class="top"><h2>전체 현황</h2><span id="sum"></span><span><button type="button" class="x" id="out">닉네임 바꾸기</button> <button type="button" class="x" id="close">닫기</button></span></div>
 <div id="grid"></div></dialog>
-<script>const API="https://dhfesrdqegolxxjmtnek.supabase.co",KEY="sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD",LESSONS=[{"id": "d3-0", "n": 3, "label": "2일차 1교시", "short": "3-1"}, {"id": "d3-1", "n": 5, "label": "2일차 2교시", "short": "3-2"}, {"id": "d3-2", "n": 5, "label": "2일차 3교시", "short": "3-3"}, {"id": "d3-3", "n": 5, "label": "2일차 4교시", "short": "3-4"}, {"id": "d3-4", "n": 4, "label": "2일차 5교시", "short": "3-5"}, {"id": "d3-6", "n": 5, "label": "2일차 6교시", "short": "3-6"}, {"id": "d3-5", "n": 4, "label": "2일차 7교시", "short": "3-7"}];
+<script>const API="https://dhfesrdqegolxxjmtnek.supabase.co",KEY="sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD",LESSONS=[{"id": "d3-0", "n": 3, "label": "2일차 1교시", "short": "3-1"}, {"id": "d3-1", "n": 5, "label": "2일차 2교시", "short": "3-2"}, {"id": "d3-2", "n": 5, "label": "2일차 3교시", "short": "3-3"}, {"id": "d3-3", "n": 5, "label": "2일차 4교시", "short": "3-4"}, {"id": "d3-4", "n": 4, "label": "2일차 5교시", "short": "3-5"}, {"id": "d3-6", "n": 5, "label": "2일차 6교시", "short": "3-6"}, {"id": "d3-7", "n": 4, "label": "2일차 7교시", "short": "3-7"}, {"id": "d3-8", "n": 5, "label": "2일차 8교시", "short": "3-8"}, {"id": "d3-5", "n": 4, "label": "2일차 9교시", "short": "3-9"}];
 const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);let tipOn=null;
 let tipAt=0;function tipShow(el){if(tipOn!==el)tipAt=Date.now();tipOn=el;document.querySelectorAll('.term.on').forEach(e=>e.classList.remove('on'));el.classList.add('on');tip.textContent='';const b=document.createElement('b');b.textContent=el.textContent;tip.append(b,el.dataset.tip);tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';}
 function tipHide(){if(tipOn)tipOn.classList.remove('on');tipOn=null;tip.style.display='none';}
