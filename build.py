@@ -377,7 +377,8 @@ def section(s):
     seen = set()
     for i, st in enumerate(s["steps"], 1):
         txt, img, warn = st[:3]
-        out.append(f'<li class="step"><div class="txt"><span class="num">{i}</span><p>{gloss(txt, seen)}</p></div>')
+        only = st[4] if len(st) > 4 else None
+        out.append(f'<li class="step{" only-" + only if only else ""}"><div class="txt"><span class="num"></span><p>{gloss(txt, seen)}</p></div>')
         if len(st) > 3 and st[3]:
             out.append(f'<div class="prompt"><button type="button" class="cp">복사</button><pre>{esc(st[3])}</pre></div>')
         if warn: out.append(f'<p class="warn"><b>주의</b>{gloss(warn, seen)}</p>')
@@ -479,7 +480,10 @@ table.cmp{width:100%;min-width:560px;font-size:15.5px}table.cmp td:first-child{f
 .eyebrow{margin:0;color:var(--acc);font-weight:700;font-size:14px}
 h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
 .goal{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:0 0 14px}.goal b{display:block;font-size:13px;color:var(--acc)}
-.steps{list-style:none;padding:0;margin:26px 0 0}
+.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:stp}.step{counter-increment:stp}.num::before{content:counter(stp)}
+body.ai-claude .only-gpt,body.ai-gpt .only-claude{display:none}
+.aisel{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;font-size:15px;margin-top:14px}.aisel span{color:var(--sub);margin-right:4px}.aisel button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:6px 16px;border-radius:999px;cursor:pointer}.aisel button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.aisel.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.14);margin:0}@media(max-width:700px){.aisel.float span{display:none}.aisel.float{padding:5px}}
 .step{margin:0 0 34px}
 .txt{display:flex;gap:12px;align-items:flex-start}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
@@ -525,6 +529,7 @@ const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
 dlg.addEventListener('click',()=>dlg.close());
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const x=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(x);}catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}));
+(function(){const AK='notion-guide-ai';let ai='claude';try{ai=localStorage.getItem(AK)||'claude'}catch(e){}const bs=[...document.querySelectorAll('.aisel button')];function set(v){ai=v;document.body.classList.toggle('ai-claude',v==='claude');document.body.classList.toggle('ai-gpt',v==='gpt');bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ai===v)));try{localStorage.setItem(AK,v)}catch(e){}}if(bs.length){set(ai);bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ai)));}})();
 const K='notion-guide-check';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const boxes=[...document.querySelectorAll('.check input')];
 function paint(){boxes.forEach(i=>i.checked=!!st[i.dataset.k]);}
@@ -661,7 +666,7 @@ if EXTRA:
     nav.append('<a href="#bank"><span>+</span>도전 과제 모음</a>')
     nav.append('<p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a>')
 SUB = "따라 하기 가이드 · 2일차" if EXTRA else "따라 하기 가이드 · 2일 10교시"
-HERO = ('<header class="hero"><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 사진을 누르면 크게 보입니다.</p></header>'
+HERO = ('<header class="hero"><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 먼저 내가 쓰는 AI를 고릅니다. 고른 AI에 맞는 순서만 보입니다.</p><div class="aisel" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div></header><div class="aisel float" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div>'
         if EXTRA else
         '<header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>\n<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p></header>')
 

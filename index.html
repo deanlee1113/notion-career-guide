@@ -60,7 +60,10 @@ table.cmp{width:100%;min-width:560px;font-size:15.5px}table.cmp td:first-child{f
 .eyebrow{margin:0;color:var(--acc);font-weight:700;font-size:14px}
 h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
 .goal{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:0 0 14px}.goal b{display:block;font-size:13px;color:var(--acc)}
-.steps{list-style:none;padding:0;margin:26px 0 0}
+.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:stp}.step{counter-increment:stp}.num::before{content:counter(stp)}
+body.ai-claude .only-gpt,body.ai-gpt .only-claude{display:none}
+.aisel{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;font-size:15px;margin-top:14px}.aisel span{color:var(--sub);margin-right:4px}.aisel button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:6px 16px;border-radius:999px;cursor:pointer}.aisel button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.aisel.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.14);margin:0}@media(max-width:700px){.aisel.float span{display:none}.aisel.float{padding:5px}}
 .step{margin:0 0 34px}
 .txt{display:flex;gap:12px;align-items:flex-start}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
@@ -119,32 +122,32 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>notion.com 에 들어가 가입합니다. 이메일이나 구글 계정으로 가입할 수 있고, 이미 가입했으면 로그인합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>notion.com 에 들어가 가입합니다. 이메일이나 구글 계정으로 가입할 수 있고, 이미 가입했으면 로그인합니다.</p></div>
 <p class="warn"><b>주의</b>가입할 때 용도를 물으면 개인용을 고릅니다. 개인용은 무료입니다. 무료 요금제는 혼자 쓸 때 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span>을 5,000개까지 만들 수 있습니다. 이 수업에서 만드는 양은 그보다 훨씬 적습니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>노션 화면은 두 부분입니다. 왼쪽은 페이지 목록(<span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>), 오른쪽은 글을 쓰는 곳</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>노션 화면은 두 부분입니다. 왼쪽은 페이지 목록(<span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>), 오른쪽은 글을 쓰는 곳</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_01_화면구조.jpg" alt="노션 화면은 두 부분입니다. 왼쪽은 페이지 목록(사이드바), 오른쪽은 글을 쓰는 곳"></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>사이드바 맨 아래의 <span class="term" tabindex="0" role="button" data-tip="내 노션 전체 공간. 가입하면 하나가 만들어집니다.">워크스페이스</span> 이름을 누르고 &#x27;설정&#x27;을 누릅니다. 왼쪽 목록에서 워크스페이스 아래의 &#x27;일반&#x27;을 누르고, 워크스페이스 이름을 &#x27;○○의 취업 준비&#x27;처럼 알아보기 쉽게 바꿉니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>사이드바 맨 아래의 <span class="term" tabindex="0" role="button" data-tip="내 노션 전체 공간. 가입하면 하나가 만들어집니다.">워크스페이스</span> 이름을 누르고 &#x27;설정&#x27;을 누릅니다. 왼쪽 목록에서 워크스페이스 아래의 &#x27;일반&#x27;을 누르고, 워크스페이스 이름을 &#x27;○○의 취업 준비&#x27;처럼 알아보기 쉽게 바꿉니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>사이드바에서 &#x27;새 페이지&#x27;를 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>사이드바에서 &#x27;새 페이지&#x27;를 누릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_02_새페이지_버튼.jpg" alt="사이드바에서 &#x27;새 페이지&#x27;를 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>빈 페이지가 열립니다. 커서는 제목 자리에 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>빈 페이지가 열립니다. 커서는 제목 자리에 있습니다.</p></div>
 <p class="warn"><b>주의</b>화면 아래쪽 &#x27;시작하기&#x27; 버튼들(받아쓰기, AI, <span class="term" tabindex="0" role="button" data-tip="같은 종류의 자료를 모아 둔 표. 줄 하나하나가 페이지입니다.">데이터베이스</span> 등)은 누르지 않습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_03_빈페이지.jpg" alt="빈 페이지가 열립니다. 커서는 제목 자리에 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>제목을 입력합니다. 예: 김부산의 취업 준비</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>제목을 입력합니다. 예: 김부산의 취업 준비</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_04_제목입력.jpg" alt="제목을 입력합니다. 예: 김부산의 취업 준비"></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>제목 위에 마우스를 올리면 &#x27;아이콘 추가&#x27;가 나타납니다. 누르면 아이콘 하나가 바로 들어가고, 고르는 창이 함께 열립니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>제목 위에 마우스를 올리면 &#x27;아이콘 추가&#x27;가 나타납니다. 누르면 아이콘 하나가 바로 들어가고, 고르는 창이 함께 열립니다.</p></div>
 <p class="warn"><b>주의</b>마우스를 올려야만 보입니다. 안 보이면 제목 바로 위로 마우스를 옮깁니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_05_아이콘추가_버튼.jpg" alt="제목 위에 마우스를 올리면 &#x27;아이콘 추가&#x27;가 나타납니다. 누르면 아이콘 하나가 바로 들어가고, 고르는 창이 함께 열립니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>처음 들어간 아이콘은 임의로 고른 것입니다. 창에서 원하는 이모지를 눌러 바꿉니다. 검색 칸에 단어를 입력해 찾을 수도 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>처음 들어간 아이콘은 임의로 고른 것입니다. 창에서 원하는 이모지를 눌러 바꿉니다. 검색 칸에 단어를 입력해 찾을 수도 있습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_06_아이콘_선택창.jpg" alt="처음 들어간 아이콘은 임의로 고른 것입니다. 창에서 원하는 이모지를 눌러 바꿉니다. 검색 칸에 단어를 입력해 찾을 수도 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>아이콘이 붙으면 사이드바 목록에도 같은 아이콘이 보입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>아이콘이 붙으면 사이드바 목록에도 같은 아이콘이 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-1_07_아이콘_적용.jpg" alt="아이콘이 붙으면 사이드바 목록에도 같은 아이콘이 보입니다."></button>
 </li>
 </ol>
@@ -170,58 +173,58 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>제목 끝을 누르고 엔터를 누르면 제목 아래에 빈 줄이 생깁니다. 빈 줄에서 / 를 입력하면 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span> 메뉴가 열립니다. 노션의 모든 내용은 이 &#x27;블록&#x27;으로 만듭니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>제목 끝을 누르고 엔터를 누르면 제목 아래에 빈 줄이 생깁니다. 빈 줄에서 / 를 입력하면 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span> 메뉴가 열립니다. 노션의 모든 내용은 이 &#x27;블록&#x27;으로 만듭니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_01_슬래시_메뉴.jpg" alt="제목 끝을 누르고 엔터를 누르면 제목 아래에 빈 줄이 생깁니다. 빈 줄에서 / 를 입력하면 블록 메뉴가 열립니다. 노션의 모든 내용은 이 &#x27;블록&#x27;으로 만듭니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>/ 뒤에 &#x27;제목2&#x27;를 입력하고 엔터를 누릅니다. 그다음 &#x27;이번 주 할 일&#x27;을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>/ 뒤에 &#x27;제목2&#x27;를 입력하고 엔터를 누릅니다. 그다음 &#x27;이번 주 할 일&#x27;을 입력합니다.</p></div>
 <p class="warn"><b>주의</b>&#x27;제목2&#x27;와 &#x27;제목2 · 전환&#x27;처럼 같은 이름이 두 개 보이면 위쪽을 고릅니다. 할 일 목록, <span class="term" tabindex="0" role="button" data-tip="색이 들어간 상자. 꼭 봐야 하는 내용을 눈에 띄게 할 때 씁니다.">콜아웃</span>, <span class="term" tabindex="0" role="button" data-tip="접었다 펼 수 있는 줄. 왼쪽 세모를 눌러 펼칩니다.">토글</span>도 같습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_02_제목2_검색.jpg" alt="/ 뒤에 &#x27;제목2&#x27;를 입력하고 엔터를 누릅니다. 그다음 &#x27;이번 주 할 일&#x27;을 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>다음 줄에서 /할 까지 입력하고 &#x27;할 일 목록&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>다음 줄에서 /할 까지 입력하고 &#x27;할 일 목록&#x27;을 고릅니다.</p></div>
 <p class="warn"><b>주의</b>&#x27;/할 일&#x27;처럼 띄어 쓰면 메뉴가 닫히고 글자가 그대로 입력됩니다. &#x27;/할&#x27;까지만 입력하고 목록에서 고릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_03_할일목록_검색.jpg" alt="다음 줄에서 /할 까지 입력하고 &#x27;할 일 목록&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>할 일을 세 개 입력합니다. 엔터를 누르면 다음 <span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span>가 생기고, 빈 줄에서 엔터를 한 번 더 누르면 목록이 끝납니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>할 일을 세 개 입력합니다. 엔터를 누르면 다음 <span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span>가 생기고, 빈 줄에서 엔터를 한 번 더 누르면 목록이 끝납니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_04_할일목록_완성.jpg" alt="할 일을 세 개 입력합니다. 엔터를 누르면 다음 체크박스가 생기고, 빈 줄에서 엔터를 한 번 더 누르면 목록이 끝납니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>/콜아웃 을 고릅니다. 눈에 띄어야 하는 내용을 넣는 상자입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>/콜아웃 을 고릅니다. 눈에 띄어야 하는 내용을 넣는 상자입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_05_콜아웃_검색.jpg" alt="/콜아웃 을 고릅니다. 눈에 띄어야 하는 내용을 넣는 상자입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>콜아웃 안에 취업 목표를 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>콜아웃 안에 취업 목표를 입력합니다.</p></div>
 <p class="warn"><b>주의</b>콜아웃에서 빠져나오려면 상자 아래 빈 곳을 누릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_06_콜아웃_입력.jpg" alt="콜아웃 안에 취업 목표를 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>/토글 을 입력하고 &#x27;토글 목록&#x27;을 고릅니다. 제목은 &#x27;준비 서류 체크&#x27;로 합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>/토글 을 입력하고 &#x27;토글 목록&#x27;을 고릅니다. 제목은 &#x27;준비 서류 체크&#x27;로 합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_07_토글_검색.jpg" alt="/토글 을 입력하고 &#x27;토글 목록&#x27;을 고릅니다. 제목은 &#x27;준비 서류 체크&#x27;로 합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>왼쪽 ▶ 를 눌러 토글을 펼칩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>왼쪽 ▶ 를 눌러 토글을 펼칩니다.</p></div>
 <p class="warn"><b>주의</b>닫힌 상태에서 엔터를 누르면 안쪽이 아니라 토글이 하나 더 생깁니다. 반드시 먼저 펼칩니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_08_토글_펼치기.jpg" alt="왼쪽 ▶ 를 눌러 토글을 펼칩니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>펼쳐진 안쪽을 눌러 내용을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>펼쳐진 안쪽을 눌러 내용을 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_09_토글_내용입력.jpg" alt="펼쳐진 안쪽을 눌러 내용을 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>토글 아래 빈 곳을 눌러 토글 밖으로 나옵니다. 사진을 넣습니다. 빈 줄에 /이미지 를 입력하고 &#x27;이미지&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>토글 아래 빈 곳을 눌러 토글 밖으로 나옵니다. 사진을 넣습니다. 빈 줄에 /이미지 를 입력하고 &#x27;이미지&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_12_이미지_검색.jpg" alt="토글 아래 빈 곳을 눌러 토글 밖으로 나옵니다. 사진을 넣습니다. 빈 줄에 /이미지 를 입력하고 &#x27;이미지&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>&#x27;업로드&#x27;로 내 컴퓨터의 사진을 올립니다. 올릴 사진이 없으면 &#x27;Unsplash&#x27;에서 무료 사진을 검색해 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;업로드&#x27;로 내 컴퓨터의 사진을 올립니다. 올릴 사진이 없으면 &#x27;Unsplash&#x27;에서 무료 사진을 검색해 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_13_이미지_창.jpg" alt="&#x27;업로드&#x27;로 내 컴퓨터의 사진을 올립니다. 올릴 사진이 없으면 &#x27;Unsplash&#x27;에서 무료 사진을 검색해 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">12</span><p>사진이 들어옵니다. 사진 가장자리를 끌면 크기가 바뀝니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>사진이 들어옵니다. 사진 가장자리를 끌면 크기가 바뀝니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_14_이미지_완성.jpg" alt="사진이 들어옵니다. 사진 가장자리를 끌면 크기가 바뀝니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">13</span><p>파일도 같은 방법입니다. /파일 을 고르면 이력서 PDF 같은 파일을 올릴 수 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>파일도 같은 방법입니다. /파일 을 고르면 이력서 PDF 같은 파일을 올릴 수 있습니다.</p></div>
 <p class="warn"><b>주의</b>무료 요금제는 파일 하나에 5MB까지 올릴 수 있습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_15_파일_검색.jpg" alt="파일도 같은 방법입니다. /파일 을 고르면 이력서 PDF 같은 파일을 올릴 수 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">14</span><p>인터넷 주소를 복사해 빈 줄에 붙여 넣으면 &#x27;붙여넣기 형식&#x27;을 묻습니다. &#x27;URL&#x27;을 고르면 글자 링크로 들어갑니다. 카드 모양인 &#x27;북마크&#x27;는 3교시에 합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>인터넷 주소를 복사해 빈 줄에 붙여 넣으면 &#x27;붙여넣기 형식&#x27;을 묻습니다. &#x27;URL&#x27;을 고르면 글자 링크로 들어갑니다. 카드 모양인 &#x27;북마크&#x27;는 3교시에 합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_16_주소_붙여넣기.jpg" alt="인터넷 주소를 복사해 빈 줄에 붙여 넣으면 &#x27;붙여넣기 형식&#x27;을 묻습니다. &#x27;URL&#x27;을 고르면 글자 링크로 들어갑니다. 카드 모양인 &#x27;북마크&#x27;는 3교시에 합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">15</span><p>빈 줄에 /페이지 를 입력하고 &#x27;페이지&#x27;를 고릅니다. <span class="term" tabindex="0" role="button" data-tip="페이지 안에 들어 있는 페이지. 폴더 안의 폴더와 같습니다.">하위 페이지</span>가 만들어지고 바로 그 페이지가 열립니다. 제목을 &#x27;자기소개·목표 관리&#x27;로 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>빈 줄에 /페이지 를 입력하고 &#x27;페이지&#x27;를 고릅니다. <span class="term" tabindex="0" role="button" data-tip="페이지 안에 들어 있는 페이지. 폴더 안의 폴더와 같습니다.">하위 페이지</span>가 만들어지고 바로 그 페이지가 열립니다. 제목을 &#x27;자기소개·목표 관리&#x27;로 입력합니다.</p></div>
 <p class="warn"><b>주의</b>&#x27;<span class="term" tabindex="0" role="button" data-tip="다른 페이지로 가는 바로가기.">페이지 링크</span>&#x27;가 아니라 맨 위의 &#x27;페이지&#x27;를 고릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_10_하위페이지_검색.jpg" alt="빈 줄에 /페이지 를 입력하고 &#x27;페이지&#x27;를 고릅니다. 하위 페이지가 만들어지고 바로 그 페이지가 열립니다. 제목을 &#x27;자기소개·목표 관리&#x27;로 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">16</span><p>왼쪽 위 경로에서 원래 페이지 이름을 누르면 돌아갑니다. 방금 만든 하위 페이지가 링크로 보입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>왼쪽 위 경로에서 원래 페이지 이름을 누르면 돌아갑니다. 방금 만든 하위 페이지가 링크로 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_11_하위페이지_링크.jpg" alt="왼쪽 위 경로에서 원래 페이지 이름을 누르면 돌아갑니다. 방금 만든 하위 페이지가 링크로 보입니다."></button>
 </li>
 </ol>
@@ -247,55 +250,55 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>2교시에 만든 &#x27;자기소개·목표 관리&#x27; 링크를 눌러 <span class="term" tabindex="0" role="button" data-tip="페이지 안에 들어 있는 페이지. 폴더 안의 폴더와 같습니다.">하위 페이지</span>로 들어갑니다. 제목 끝을 누르고 엔터를 눌러 빈 줄을 만듭니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>2교시에 만든 &#x27;자기소개·목표 관리&#x27; 링크를 눌러 <span class="term" tabindex="0" role="button" data-tip="페이지 안에 들어 있는 페이지. 폴더 안의 폴더와 같습니다.">하위 페이지</span>로 들어갑니다. 제목 끝을 누르고 엔터를 눌러 빈 줄을 만듭니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_01_하위페이지_제목.jpg" alt="2교시에 만든 &#x27;자기소개·목표 관리&#x27; 링크를 눌러 하위 페이지로 들어갑니다. 제목 끝을 누르고 엔터를 눌러 빈 줄을 만듭니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>이번에는 / 메뉴를 열지 않고 기호로 만듭니다. 빈 줄에 ## 를 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이번에는 / 메뉴를 열지 않고 기호로 만듭니다. 빈 줄에 ## 를 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_02_마크다운_샵입력.jpg" alt="이번에는 / 메뉴를 열지 않고 기호로 만듭니다. 빈 줄에 ## 를 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>스페이스를 누르는 순간 제목2로 바뀝니다. &#x27;나는 이런 사람&#x27;을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>스페이스를 누르는 순간 제목2로 바뀝니다. &#x27;나는 이런 사람&#x27;을 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_03_마크다운_제목변환.jpg" alt="스페이스를 누르는 순간 제목2로 바뀝니다. &#x27;나는 이런 사람&#x27;을 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>같은 방법으로 - 와 스페이스는 <span class="term" tabindex="0" role="button" data-tip="줄 앞에 점이 붙는 목록. - 와 스페이스로 만듭니다.">글머리 기호</span>, [] 와 스페이스는 <span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span>가 됩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>같은 방법으로 - 와 스페이스는 <span class="term" tabindex="0" role="button" data-tip="줄 앞에 점이 붙는 목록. - 와 스페이스로 만듭니다.">글머리 기호</span>, [] 와 스페이스는 <span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span>가 됩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_04_마크다운_완성.jpg" alt="같은 방법으로 - 와 스페이스는 글머리 기호, [] 와 스페이스는 체크박스가 됩니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>단축키도 써 봅니다. 글자를 끌어서 고르고 Ctrl + B 를 누르면 굵어집니다. 맥은 ⌘ + B 입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>단축키도 써 봅니다. 글자를 끌어서 고르고 Ctrl + B 를 누르면 굵어집니다. 맥은 ⌘ + B 입니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>줄 하나에 커서를 두고 Ctrl + D 를 누르면 그 줄이 복제됩니다. 잘못했으면 Ctrl + Z 로 되돌립니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>줄 하나에 커서를 두고 Ctrl + D 를 누르면 그 줄이 복제됩니다. 잘못했으면 Ctrl + Z 로 되돌립니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>/열 을 입력하고 &#x27;2개의 열&#x27;을 고릅니다. 화면이 좌우로 나뉩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>/열 을 입력하고 &#x27;2개의 열&#x27;을 고릅니다. 화면이 좌우로 나뉩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_05_다단_검색.jpg" alt="/열 을 입력하고 &#x27;2개의 열&#x27;을 고릅니다. 화면이 좌우로 나뉩니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>왼쪽 칸에 &#x27;강점&#x27;을 입력합니다. 같은 줄의 오른쪽 절반을 눌러 오른쪽 칸으로 옮겨 가서 &#x27;보완할 점&#x27;을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>왼쪽 칸에 &#x27;강점&#x27;을 입력합니다. 같은 줄의 오른쪽 절반을 눌러 오른쪽 칸으로 옮겨 가서 &#x27;보완할 점&#x27;을 입력합니다.</p></div>
 <p class="warn"><b>주의</b>칸의 경계선은 보이지 않습니다. 화면 가운데보다 오른쪽을 누르면 오른쪽 칸입니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_06_다단_완성.jpg" alt="왼쪽 칸에 &#x27;강점&#x27;을 입력합니다. 같은 줄의 오른쪽 절반을 눌러 오른쪽 칸으로 옮겨 가서 &#x27;보완할 점&#x27;을 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>열 아래 빈 곳을 눌러 열 밖으로 나옵니다. 빈 줄에 --- 를 입력하면 <span class="term" tabindex="0" role="button" data-tip="내용을 나누는 가로줄. --- 를 입력하면 만들어집니다.">구분선</span>이 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>열 아래 빈 곳을 눌러 열 밖으로 나옵니다. 빈 줄에 --- 를 입력하면 <span class="term" tabindex="0" role="button" data-tip="내용을 나누는 가로줄. --- 를 입력하면 만들어집니다.">구분선</span>이 생깁니다.</p></div>
 <p class="warn"><b>주의</b>열 안에서는 엔터를 눌러도 열 밖으로 나오지 않습니다. 열 아래 빈 곳을 누릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_09_구분선.jpg" alt="열 아래 빈 곳을 눌러 열 밖으로 나옵니다. 빈 줄에 --- 를 입력하면 구분선이 생깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>## 와 스페이스로 &#x27;자주 보는 링크&#x27; 제목을 만듭니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>## 와 스페이스로 &#x27;자주 보는 링크&#x27; 제목을 만듭니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>다음 줄에 /북마크 를 입력하고 &#x27;<span class="term" tabindex="0" role="button" data-tip="인터넷 주소를 카드 모양으로 보여 주는 블록.">웹 북마크</span>&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>다음 줄에 /북마크 를 입력하고 &#x27;<span class="term" tabindex="0" role="button" data-tip="인터넷 주소를 카드 모양으로 보여 주는 블록.">웹 북마크</span>&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_10_북마크_검색.jpg" alt="다음 줄에 /북마크 를 입력하고 &#x27;웹 북마크&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">12</span><p>주소 입력 칸이 나옵니다. 자주 보는 채용 사이트나 내 포트폴리오 주소를 붙여 넣고 엔터를 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>주소 입력 칸이 나옵니다. 자주 보는 채용 사이트나 내 포트폴리오 주소를 붙여 넣고 엔터를 누릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_11_북마크_주소.jpg" alt="주소 입력 칸이 나옵니다. 자주 보는 채용 사이트나 내 포트폴리오 주소를 붙여 넣고 엔터를 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">13</span><p>주소가 카드 모양으로 바뀝니다. 카드를 누르면 그 사이트가 열립니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>주소가 카드 모양으로 바뀝니다. 카드를 누르면 그 사이트가 열립니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_12_북마크_완성.jpg" alt="주소가 카드 모양으로 바뀝니다. 카드를 누르면 그 사이트가 열립니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">14</span><p>맨 위로 올라가 제목 끝을 누르고 엔터를 누릅니다. 제목 아래에 빈 줄이 생기면 /<span class="term" tabindex="0" role="button" data-tip="페이지 안의 제목을 자동으로 모아 주는 블록.">목차</span> 를 입력하고 &#x27;목차&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>맨 위로 올라가 제목 끝을 누르고 엔터를 누릅니다. 제목 아래에 빈 줄이 생기면 /<span class="term" tabindex="0" role="button" data-tip="페이지 안의 제목을 자동으로 모아 주는 블록.">목차</span> 를 입력하고 &#x27;목차&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_13_목차_검색.jpg" alt="맨 위로 올라가 제목 끝을 누르고 엔터를 누릅니다. 제목 아래에 빈 줄이 생기면 /목차 를 입력하고 &#x27;목차&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">15</span><p>페이지의 제목들이 자동으로 모입니다. 누르면 그 위치로 이동합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>페이지의 제목들이 자동으로 모입니다. 누르면 그 위치로 이동합니다.</p></div>
 <p class="warn"><b>주의</b>목차에는 제목1·2·3 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span>만 나옵니다. 굵은 글씨로 쓴 줄은 나오지 않습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_14_목차_완성.jpg" alt="페이지의 제목들이 자동으로 모입니다. 누르면 그 위치로 이동합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">16</span><p>제목 위에 마우스를 올려 &#x27;<span class="term" tabindex="0" role="button" data-tip="페이지 맨 위에 들어가는 긴 그림.">커버</span> 추가&#x27;를 누릅니다. 그림이 자동으로 들어갑니다. 그림 위에 마우스를 올리면 오른쪽에 &#x27;변경하기&#x27;가 나타나고, 눌러서 다른 그림으로 바꿀 수 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>제목 위에 마우스를 올려 &#x27;<span class="term" tabindex="0" role="button" data-tip="페이지 맨 위에 들어가는 긴 그림.">커버</span> 추가&#x27;를 누릅니다. 그림이 자동으로 들어갑니다. 그림 위에 마우스를 올리면 오른쪽에 &#x27;변경하기&#x27;가 나타나고, 눌러서 다른 그림으로 바꿀 수 있습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_07_커버_추가.jpg" alt="제목 위에 마우스를 올려 &#x27;커버 추가&#x27;를 누릅니다. 그림이 자동으로 들어갑니다. 그림 위에 마우스를 올리면 오른쪽에 &#x27;변경하기&#x27;가 나타나고, 눌러서 다른 그림으로 바꿀 수 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">17</span><p>아이콘까지 넣으면 완성입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>아이콘까지 넣으면 완성입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_08_아이콘_커버_완성.jpg" alt="아이콘까지 넣으면 완성입니다."></button>
 </li>
 </ol>
@@ -339,40 +342,40 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 맨 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 맨 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고릅니다.</p></div>
 <p class="warn"><b>주의</b>맨 위의 &#x27;표&#x27;는 단순한 표입니다. &#x27;표 보기 · <span class="term" tabindex="0" role="button" data-tip="같은 종류의 자료를 모아 둔 표. 줄 하나하나가 페이지입니다.">데이터베이스</span>&#x27;라고 쓰인 것을 고릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_01_표보기_검색.jpg" alt="1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 맨 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>오른쪽에 &#x27;새 데이터베이스&#x27; 창이 열립니다. &#x27;비어 있는 새 <span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span>&#x27;를 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>오른쪽에 &#x27;새 데이터베이스&#x27; 창이 열립니다. &#x27;비어 있는 새 <span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span>&#x27;를 누릅니다.</p></div>
 <p class="warn"><b>주의</b>맨 위 입력 칸과 아래 추천 목록은 쓰지 않습니다. &#x27;기존 데이터 소스 연결하기&#x27;도 누르지 않습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_02b_새데이터베이스_창.jpg" alt="오른쪽에 &#x27;새 데이터베이스&#x27; 창이 열립니다. &#x27;비어 있는 새 데이터 소스&#x27;를 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>빈 표가 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>빈 표가 생깁니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_02_새데이터베이스.jpg" alt="빈 표가 생깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>&#x27;새 데이터베이스&#x27; 글자를 눌러 이름을 &#x27;입사 지원 현황&#x27;으로 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;새 데이터베이스&#x27; 글자를 눌러 이름을 &#x27;입사 지원 현황&#x27;으로 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_03_데이터베이스_이름.jpg" alt="&#x27;새 데이터베이스&#x27; 글자를 눌러 이름을 &#x27;입사 지원 현황&#x27;으로 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>&#x27;<span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span> 추가&#x27;를 누르면 유형 목록이 나옵니다. 속성은 표의 열입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;<span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span> 추가&#x27;를 누르면 유형 목록이 나옵니다. 속성은 표의 열입니다.</p></div>
 <p class="warn"><b>주의</b>맨 위 &#x27;AI 자동 채우기&#x27;는 쓰지 않습니다. 아래 &#x27;유형 선택&#x27;에서 고릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_04_속성추가_유형목록.jpg" alt="&#x27;속성 추가&#x27;를 누르면 유형 목록이 나옵니다. 속성은 표의 열입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>이름 칸에 &#x27;지원 직무&#x27;를 입력하고 유형은 &#x27;텍스트&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이름 칸에 &#x27;지원 직무&#x27;를 입력하고 유형은 &#x27;텍스트&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_05_속성_텍스트.jpg" alt="이름 칸에 &#x27;지원 직무&#x27;를 입력하고 유형은 &#x27;텍스트&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>열 오른쪽 + 를 눌러 &#x27;산업&#x27;을 입력하고 &#x27;선택&#x27;을 고릅니다. 정해진 보기 중 하나를 고르는 유형</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>열 오른쪽 + 를 눌러 &#x27;산업&#x27;을 입력하고 &#x27;선택&#x27;을 고릅니다. 정해진 보기 중 하나를 고르는 유형</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_06_속성_선택.jpg" alt="열 오른쪽 + 를 눌러 &#x27;산업&#x27;을 입력하고 &#x27;선택&#x27;을 고릅니다. 정해진 보기 중 하나를 고르는 유형"></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>&#x27;진행 상태&#x27;를 입력하고 &#x27;상태&#x27;를 고릅니다. 할 일, 진행 중, 완료 세 묶음으로 단계를 관리합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;진행 상태&#x27;를 입력하고 &#x27;상태&#x27;를 고릅니다. 할 일, 진행 중, 완료 세 묶음으로 단계를 관리합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_07_속성_상태.jpg" alt="&#x27;진행 상태&#x27;를 입력하고 &#x27;상태&#x27;를 고릅니다. 할 일, 진행 중, 완료 세 묶음으로 단계를 관리합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>&#x27;마감일&#x27;을 입력하고 &#x27;날짜&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;마감일&#x27;을 입력하고 &#x27;날짜&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_08_속성_날짜.jpg" alt="&#x27;마감일&#x27;을 입력하고 &#x27;날짜&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>첫 열의 &#x27;이름&#x27;을 누르면 메뉴가 열립니다. 맨 위 칸에서 &#x27;기업명&#x27;으로 바꿉니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>첫 열의 &#x27;이름&#x27;을 누르면 메뉴가 열립니다. 맨 위 칸에서 &#x27;기업명&#x27;으로 바꿉니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_09_열이름_메뉴.jpg" alt="첫 열의 &#x27;이름&#x27;을 누르면 메뉴가 열립니다. 맨 위 칸에서 &#x27;기업명&#x27;으로 바꿉니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>기업명, 지원 직무, 산업, 진행 상태, 마감일 다섯 열이 준비되었습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>기업명, 지원 직무, 산업, 진행 상태, 마감일 다섯 열이 준비되었습니다.</p></div>
 <p class="warn"><b>주의</b>표가 화면보다 넓으면 좌우로 밀립니다. 오른쪽 위 ··· 메뉴의 &#x27;테마와 <span class="term" tabindex="0" role="button" data-tip="지금 보고 있는 보기의 모양(표, 보드, 캘린더 등).">레이아웃</span>&#x27;에서 페이지 너비를 넓힐 수 있습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-4_10_속성_완성.jpg" alt="기업명, 지원 직무, 산업, 진행 상태, 마감일 다섯 열이 준비되었습니다."></button>
 </li>
@@ -397,73 +400,73 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>표 아래 &#x27;+ 새 페이지&#x27;를 눌러 기업명을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>표 아래 &#x27;+ 새 페이지&#x27;를 눌러 기업명을 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_01_첫행_기업명.jpg" alt="표 아래 &#x27;+ 새 페이지&#x27;를 눌러 기업명을 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>지원 직무 칸을 눌러 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>지원 직무 칸을 눌러 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_02_텍스트_입력.jpg" alt="지원 직무 칸을 눌러 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>산업 칸을 눌러 &#x27;IT&#x27;를 입력하면 아래에 &#x27;생성&#x27;이 나옵니다. 엔터를 누르면 보기가 새로 만들어집니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>산업 칸을 눌러 &#x27;IT&#x27;를 입력하면 아래에 &#x27;생성&#x27;이 나옵니다. 엔터를 누르면 보기가 새로 만들어집니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_03_선택_옵션만들기.jpg" alt="산업 칸을 눌러 &#x27;IT&#x27;를 입력하면 아래에 &#x27;생성&#x27;이 나옵니다. 엔터를 누르면 보기가 새로 만들어집니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>진행 상태 칸을 누르면 기본 단계(시작 전, 진행 중, 완료)가 나옵니다. 취업 단계로 바꾸기 위해 맨 아래 &#x27;<span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span> 편집&#x27;을 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>진행 상태 칸을 누르면 기본 단계(시작 전, 진행 중, 완료)가 나옵니다. 취업 단계로 바꾸기 위해 맨 아래 &#x27;<span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span> 편집&#x27;을 누릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_04a_상태_기본값.jpg" alt="진행 상태 칸을 누르면 기본 단계(시작 전, 진행 중, 완료)가 나옵니다. 취업 단계로 바꾸기 위해 맨 아래 &#x27;속성 편집&#x27;을 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>속성 편집 창이 열립니다. 할 일, 진행 중, 완료 세 묶음 아래에 단계가 하나씩 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>속성 편집 창이 열립니다. 할 일, 진행 중, 완료 세 묶음 아래에 단계가 하나씩 있습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_04b_속성편집_창.jpg" alt="속성 편집 창이 열립니다. 할 일, 진행 중, 완료 세 묶음 아래에 단계가 하나씩 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>&#x27;시작 전&#x27;을 누르고 이름을 &#x27;관심 기업&#x27;으로 바꾼 뒤 엔터를 누릅니다. 같은 방법으로 &#x27;진행 중&#x27;은 &#x27;서류 준비&#x27;로, &#x27;완료&#x27;는 &#x27;합격&#x27;으로 바꿉니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;시작 전&#x27;을 누르고 이름을 &#x27;관심 기업&#x27;으로 바꾼 뒤 엔터를 누릅니다. 같은 방법으로 &#x27;진행 중&#x27;은 &#x27;서류 준비&#x27;로, &#x27;완료&#x27;는 &#x27;합격&#x27;으로 바꿉니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_04c_옵션_이름바꾸기.jpg" alt="&#x27;시작 전&#x27;을 누르고 이름을 &#x27;관심 기업&#x27;으로 바꾼 뒤 엔터를 누릅니다. 같은 방법으로 &#x27;진행 중&#x27;은 &#x27;서류 준비&#x27;로, &#x27;완료&#x27;는 &#x27;합격&#x27;으로 바꿉니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>단계를 더합니다. &#x27;진행 중&#x27; 묶음 오른쪽의 + 를 누르고 &#x27;지원 완료&#x27;를 입력해 엔터, 이어서 &#x27;면접&#x27;을 입력해 엔터를 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>단계를 더합니다. &#x27;진행 중&#x27; 묶음 오른쪽의 + 를 누르고 &#x27;지원 완료&#x27;를 입력해 엔터, 이어서 &#x27;면접&#x27;을 입력해 엔터를 누릅니다.</p></div>
 <p class="warn"><b>주의</b>입력 칸은 엔터를 눌러도 닫히지 않습니다. 계속 입력하면 같은 묶음에 들어갑니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_04d_옵션_추가.jpg" alt="단계를 더합니다. &#x27;진행 중&#x27; 묶음 오른쪽의 + 를 누르고 &#x27;지원 완료&#x27;를 입력해 엔터, 이어서 &#x27;면접&#x27;을 입력해 엔터를 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>Esc를 눌러 입력 칸을 닫습니다. &#x27;완료&#x27; 묶음 오른쪽의 + 를 눌러 &#x27;불합격&#x27;을 더합니다. 여섯 단계가 되면 오른쪽 위 X 를 눌러 닫습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>Esc를 눌러 입력 칸을 닫습니다. &#x27;완료&#x27; 묶음 오른쪽의 + 를 눌러 &#x27;불합격&#x27;을 더합니다. 여섯 단계가 되면 오른쪽 위 X 를 눌러 닫습니다.</p></div>
 <p class="warn"><b>주의</b>다른 묶음에 잘못 들어갔으면 그 단계를 누르고 &#x27;<span class="term" tabindex="0" role="button" data-tip="값이 같은 줄끼리 묶어서 보여 주는 기능.">그룹화</span>&#x27;에서 묶음을 바꿉니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_04e_옵션_완성.jpg" alt="Esc를 눌러 입력 칸을 닫습니다. &#x27;완료&#x27; 묶음 오른쪽의 + 를 눌러 &#x27;불합격&#x27;을 더합니다. 여섯 단계가 되면 오른쪽 위 X 를 눌러 닫습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>이제 진행 상태 칸을 누르면 취업 단계가 나옵니다. 하나를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이제 진행 상태 칸을 누르면 취업 단계가 나옵니다. 하나를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_07_상태_선택창.jpg" alt="이제 진행 상태 칸을 누르면 취업 단계가 나옵니다. 하나를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>마감일 칸을 누르면 달력이 열립니다. 날짜를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>마감일 칸을 누르면 달력이 열립니다. 날짜를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_08_날짜_선택창.jpg" alt="마감일 칸을 누르면 달력이 열립니다. 날짜를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>첫 줄이 완성되었습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>첫 줄이 완성되었습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_09_첫행_완성.jpg" alt="첫 줄이 완성되었습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">12</span><p>같은 방법으로 관심 있는 기업을 5곳 이상 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>같은 방법으로 관심 있는 기업을 5곳 이상 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_06_표_전체.jpg" alt="같은 방법으로 관심 있는 기업을 5곳 이상 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">13</span><p>보기를 하나 더 만듭니다. 표 제목 &#x27;입사 지원 현황&#x27;에 마우스를 올리면 제목 바로 오른쪽에 + 가 나타납니다. 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>보기를 하나 더 만듭니다. 표 제목 &#x27;입사 지원 현황&#x27;에 마우스를 올리면 제목 바로 오른쪽에 + 가 나타납니다. 누릅니다.</p></div>
 <p class="warn"><b>주의</b>마우스를 올려야만 보입니다. 제목 왼쪽의 + 는 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span>을 추가하는 것이니 제목 오른쪽의 + 를 누릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_16_보기추가_버튼.jpg" alt="보기를 하나 더 만듭니다. 표 제목 &#x27;입사 지원 현황&#x27;에 마우스를 올리면 제목 바로 오른쪽에 + 가 나타납니다. 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">14</span><p>&#x27;새 보기 추가&#x27;가 열립니다. &#x27;보드&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;새 보기 추가&#x27;가 열립니다. &#x27;보드&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_17_보기추가_종류.jpg" alt="&#x27;새 보기 추가&#x27;가 열립니다. &#x27;보드&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">15</span><p><span class="term" tabindex="0" role="button" data-tip="진행 상태별로 카드가 나뉘는 보기.">보드 보기</span>가 생기고, 제목 아래에 &#x27;표&#x27;와 &#x27;보드&#x27;가 나란히 보입니다. 이름을 누르면 보기가 바뀝니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p><span class="term" tabindex="0" role="button" data-tip="진행 상태별로 카드가 나뉘는 보기.">보드 보기</span>가 생기고, 제목 아래에 &#x27;표&#x27;와 &#x27;보드&#x27;가 나란히 보입니다. 이름을 누르면 보기가 바뀝니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_18_보기추가_결과.jpg" alt="보드 보기가 생기고, 제목 아래에 &#x27;표&#x27;와 &#x27;보드&#x27;가 나란히 보입니다. 이름을 누르면 보기가 바뀝니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">16</span><p>보드에서는 진행 상태별로 카드가 나뉩니다. 카드를 끌어 옮기면 상태가 바뀝니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>보드에서는 진행 상태별로 카드가 나뉩니다. 카드를 끌어 옮기면 상태가 바뀝니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_13_보드_보기.jpg" alt="보드에서는 진행 상태별로 카드가 나뉩니다. 카드를 끌어 옮기면 상태가 바뀝니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">17</span><p>두 번째부터는 &#x27;표&#x27;, &#x27;보드&#x27;가 있는 줄에 마우스를 올리면 그 줄 오른쪽에 + 가 나타납니다. 눌러서 &#x27;캘린더&#x27;를 추가합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>두 번째부터는 &#x27;표&#x27;, &#x27;보드&#x27;가 있는 줄에 마우스를 올리면 그 줄 오른쪽에 + 가 나타납니다. 눌러서 &#x27;캘린더&#x27;를 추가합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_18b_두번째_보기추가.jpg" alt="두 번째부터는 &#x27;표&#x27;, &#x27;보드&#x27;가 있는 줄에 마우스를 올리면 그 줄 오른쪽에 + 가 나타납니다. 눌러서 &#x27;캘린더&#x27;를 추가합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">18</span><p>캘린더에는 마감일 기준으로 기업이 표시됩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>캘린더에는 마감일 기준으로 기업이 표시됩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_14_캘린더_보기.jpg" alt="캘린더에는 마감일 기준으로 기업이 표시됩니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">19</span><p>오른쪽 위 화살표로 다음 달로 넘깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>오른쪽 위 화살표로 다음 달로 넘깁니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_15_캘린더_12월.jpg" alt="오른쪽 위 화살표로 다음 달로 넘깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">20</span><p>보기 세 개가 나란히 보입니다. 이름을 누르면 같은 자료를 다른 모양으로 봅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>보기 세 개가 나란히 보입니다. 이름을 누르면 같은 자료를 다른 모양으로 봅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_12_보기_탭.jpg" alt="보기 세 개가 나란히 보입니다. 이름을 누르면 같은 자료를 다른 모양으로 봅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">21</span><p>보기 이름을 마우스 오른쪽 버튼으로 누르면 이름을 바꾸거나 지울 수 있습니다. 보드는 &#x27;진행 단계 보드&#x27;, 캘린더는 &#x27;채용 일정 캘린더&#x27;로 바꿉니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>보기 이름을 마우스 오른쪽 버튼으로 누르면 이름을 바꾸거나 지울 수 있습니다. 보드는 &#x27;진행 단계 보드&#x27;, 캘린더는 &#x27;채용 일정 캘린더&#x27;로 바꿉니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_19_보기_메뉴.jpg" alt="보기 이름을 마우스 오른쪽 버튼으로 누르면 이름을 바꾸거나 지울 수 있습니다. 보드는 &#x27;진행 단계 보드&#x27;, 캘린더는 &#x27;채용 일정 캘린더&#x27;로 바꿉니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">22</span><p>참고로 설정 아이콘의 &#x27;<span class="term" tabindex="0" role="button" data-tip="지금 보고 있는 보기의 모양(표, 보드, 캘린더 등).">레이아웃</span>&#x27;은 보기를 추가하지 않고 지금 보기의 모양을 바꿉니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>참고로 설정 아이콘의 &#x27;<span class="term" tabindex="0" role="button" data-tip="지금 보고 있는 보기의 모양(표, 보드, 캘린더 등).">레이아웃</span>&#x27;은 보기를 추가하지 않고 지금 보기의 모양을 바꿉니다.</p></div>
 <p class="warn"><b>주의</b>레이아웃을 여러 번 바꾸면 표가 없어지고 묶음만 남아 낯설게 보입니다. 레이아웃에서 &#x27;표&#x27;를 고른 뒤, 왼쪽 위 ← 로 한 단계 나가 &#x27;그룹화&#x27;를 누르고 &#x27;없음&#x27;으로 바꾸면 원래대로 돌아옵니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_11_레이아웃_종류.jpg" alt="참고로 설정 아이콘의 &#x27;레이아웃&#x27;은 보기를 추가하지 않고 지금 보기의 모양을 바꿉니다."></button>
 </li>
@@ -486,35 +489,35 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>표 보기에서 오른쪽 위 <span class="term" tabindex="0" role="button" data-tip="조건에 맞는 줄만 보여 주는 기능. 나머지는 지워지지 않고 가려집니다.">필터</span> 아이콘을 누릅니다. 무엇을 기준으로 거를지 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>표 보기에서 오른쪽 위 <span class="term" tabindex="0" role="button" data-tip="조건에 맞는 줄만 보여 주는 기능. 나머지는 지워지지 않고 가려집니다.">필터</span> 아이콘을 누릅니다. 무엇을 기준으로 거를지 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_01_필터_속성고르기.jpg" alt="표 보기에서 오른쪽 위 필터 아이콘을 누릅니다. 무엇을 기준으로 거를지 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>&#x27;진행 상태&#x27;를 고르면 단계 목록이 나옵니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;진행 상태&#x27;를 고르면 단계 목록이 나옵니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_02_필터_값고르기.jpg" alt="&#x27;진행 상태&#x27;를 고르면 단계 목록이 나옵니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>&#x27;진행 중&#x27; 묶음을 체크합니다. 서류 준비, 지원 완료, 면접이 한 번에 선택됩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;진행 중&#x27; 묶음을 체크합니다. 서류 준비, 지원 완료, 면접이 한 번에 선택됩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_03_필터_진행중_선택.jpg" alt="&#x27;진행 중&#x27; 묶음을 체크합니다. 서류 준비, 지원 완료, 면접이 한 번에 선택됩니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>진행 중인 기업만 남습니다. 지워진 것이 아니라 잠시 가려진 것입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>진행 중인 기업만 남습니다. 지워진 것이 아니라 잠시 가려진 것입니다.</p></div>
 <p class="warn"><b>주의</b>필터를 건 채 새 줄을 추가하면 그 조건이 자동으로 들어갑니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_04_필터_결과.jpg" alt="진행 중인 기업만 남습니다. 지워진 것이 아니라 잠시 가려진 것입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p><span class="term" tabindex="0" role="button" data-tip="줄의 순서를 정하는 기능.">정렬</span> 아이콘을 눌러 &#x27;마감일&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p><span class="term" tabindex="0" role="button" data-tip="줄의 순서를 정하는 기능.">정렬</span> 아이콘을 눌러 &#x27;마감일&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_05_정렬_속성고르기.jpg" alt="정렬 아이콘을 눌러 &#x27;마감일&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>표 위에 &#x27;마감일&#x27; 정렬 표시가 생깁니다. 누르면 순서가 &#x27;오래된 항목 → 새로운 항목&#x27;으로 되어 있습니다. 마감이 가까운 기업이 위로 옵니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>표 위에 &#x27;마감일&#x27; 정렬 표시가 생깁니다. 누르면 순서가 &#x27;오래된 항목 → 새로운 항목&#x27;으로 되어 있습니다. 마감이 가까운 기업이 위로 옵니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_06_정렬_오름차순.jpg" alt="표 위에 &#x27;마감일&#x27; 정렬 표시가 생깁니다. 누르면 순서가 &#x27;오래된 항목 → 새로운 항목&#x27;으로 되어 있습니다. 마감이 가까운 기업이 위로 옵니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>표 위에 지금 걸린 정렬과 필터가 표시됩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>표 위에 지금 걸린 정렬과 필터가 표시됩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_07_필터정렬_결과.jpg" alt="표 위에 지금 걸린 정렬과 필터가 표시됩니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>설정 아이콘에서 &#x27;<span class="term" tabindex="0" role="button" data-tip="값이 같은 줄끼리 묶어서 보여 주는 기능.">그룹화</span>&#x27;를 누르고 &#x27;진행 상태&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>설정 아이콘에서 &#x27;<span class="term" tabindex="0" role="button" data-tip="값이 같은 줄끼리 묶어서 보여 주는 기능.">그룹화</span>&#x27;를 누르고 &#x27;진행 상태&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_08_그룹화_속성고르기.jpg" alt="설정 아이콘에서 &#x27;그룹화&#x27;를 누르고 &#x27;진행 상태&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>그룹 설정 화면입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>그룹 설정 화면입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_09_그룹화_설정.jpg" alt="그룹 설정 화면입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>진행 단계별로 표가 나뉩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>진행 단계별로 표가 나뉩니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_10_그룹화_결과.jpg" alt="진행 단계별로 표가 나뉩니다."></button>
 </li>
 </ol>
@@ -533,38 +536,38 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>1일차 1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 입사 지원 현황 표 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고른 뒤 &#x27;비어 있는 새 <span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span>&#x27;를 누릅니다. 입사 지원 현황을 만들 때와 같은 방법입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>1일차 1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 입사 지원 현황 표 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고른 뒤 &#x27;비어 있는 새 <span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span>&#x27;를 누릅니다. 입사 지원 현황을 만들 때와 같은 방법입니다.</p></div>
 <p class="warn"><b>주의</b>페이지를 새로 만들지 않습니다. 같은 페이지 안에 표가 하나 더 생깁니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>이름은 &#x27;준비 업무&#x27;로 입력합니다. <span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span>은 기한(날짜), 완료(<span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span>), 유형(선택)을 추가하고, 첫 열 &#x27;이름&#x27;은 &#x27;할 일&#x27;로 바꿉니다. 할 일을 세 개 입력합니다. 한 페이지에 표 두 개가 위아래로 보입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이름은 &#x27;준비 업무&#x27;로 입력합니다. <span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span>은 기한(날짜), 완료(<span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span>), 유형(선택)을 추가하고, 첫 열 &#x27;이름&#x27;은 &#x27;할 일&#x27;로 바꿉니다. 할 일을 세 개 입력합니다. 한 페이지에 표 두 개가 위아래로 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_01_준비업무_표.jpg" alt="이름은 &#x27;준비 업무&#x27;로 입력합니다. 속성은 기한(날짜), 완료(체크박스), 유형(선택)을 추가하고, 첫 열 &#x27;이름&#x27;은 &#x27;할 일&#x27;로 바꿉니다. 할 일을 세 개 입력합니다. 한 페이지에 표 두 개가 위아래로 보입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>열 오른쪽 + 를 눌러 이름에 &#x27;지원 기업&#x27;을 입력하고 유형은 &#x27;<span class="term" tabindex="0" role="button" data-tip="두 데이터베이스의 줄을 서로 잇는 속성.">관계형</span>&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>열 오른쪽 + 를 눌러 이름에 &#x27;지원 기업&#x27;을 입력하고 유형은 &#x27;<span class="term" tabindex="0" role="button" data-tip="두 데이터베이스의 줄을 서로 잇는 속성.">관계형</span>&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_02_관계형_유형고르기.jpg" alt="열 오른쪽 + 를 눌러 이름에 &#x27;지원 기업&#x27;을 입력하고 유형은 &#x27;관계형&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>&#x27;관계형 대상&#x27; 창이 열립니다. &#x27;입사 지원 현황&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;관계형 대상&#x27; 창이 열립니다. &#x27;입사 지원 현황&#x27;을 고릅니다.</p></div>
 <p class="warn"><b>주의</b>이름 아래에 그 표가 들어 있는 페이지 이름이 작게 쓰여 있습니다. 내 페이지 이름이 쓰인 것을 고릅니다. &#x27;준비 업무&#x27;를 고르지 않도록 주의합니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_03_관계형_표고르기.jpg" alt="&#x27;관계형 대상&#x27; 창이 열립니다. &#x27;입사 지원 현황&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>&#x27;새 관계형&#x27; 창이 나옵니다. 아래쪽에 &#x27;<span class="term" tabindex="0" role="button" data-tip="한쪽에서 연결하면 반대쪽 표에도 열이 생기는 방식.">양방향</span> 관계형&#x27; 스위치가 꺼져 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;새 관계형&#x27; 창이 나옵니다. 아래쪽에 &#x27;<span class="term" tabindex="0" role="button" data-tip="한쪽에서 연결하면 반대쪽 표에도 열이 생기는 방식.">양방향</span> 관계형&#x27; 스위치가 꺼져 있습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_04_관계형_양방향설정.jpg" alt="&#x27;새 관계형&#x27; 창이 나옵니다. 아래쪽에 &#x27;양방향 관계형&#x27; 스위치가 꺼져 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>&#x27;양방향 관계형&#x27;을 켭니다. 아래에 반대쪽 표에 생길 열 이름(준비 업무)이 나타납니다. 그대로 둡니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;양방향 관계형&#x27;을 켭니다. 아래에 반대쪽 표에 생길 열 이름(준비 업무)이 나타납니다. 그대로 둡니다.</p></div>
 <p class="warn"><b>주의</b>켜지 않으면 입사 지원 현황 쪽에는 열이 생기지 않아, 기업을 열어도 할 일이 보이지 않습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_05_관계형_양방향_켜기.jpg" alt="&#x27;양방향 관계형&#x27;을 켭니다. 아래에 반대쪽 표에 생길 열 이름(준비 업무)이 나타납니다. 그대로 둡니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>&#x27;관계형 추가&#x27;를 누르면 &#x27;지원 기업&#x27; 열이 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;관계형 추가&#x27;를 누르면 &#x27;지원 기업&#x27; 열이 생깁니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_06_관계형_열_추가됨.jpg" alt="&#x27;관계형 추가&#x27;를 누르면 &#x27;지원 기업&#x27; 열이 생깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>지원 기업 칸을 누르면 기업 목록이 나옵니다. 이 할 일이 속한 기업을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>지원 기업 칸을 누르면 기업 목록이 나옵니다. 이 할 일이 속한 기업을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_07_연결할_기업_고르기.jpg" alt="지원 기업 칸을 누르면 기업 목록이 나옵니다. 이 할 일이 속한 기업을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>기업이 연결되었습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>기업이 연결되었습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_08_기업_연결됨.jpg" alt="기업이 연결되었습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>나머지 할 일도 같은 방법으로 기업과 연결합니다. 할 일 하나에 기업을 두 곳 이상 연결할 수도 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>나머지 할 일도 같은 방법으로 기업과 연결합니다. 할 일 하나에 기업을 두 곳 이상 연결할 수도 있습니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>위쪽 입사 지원 현황 표를 오른쪽 끝까지 밀어 봅니다. &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>위쪽 입사 지원 현황 표를 오른쪽 끝까지 밀어 봅니다. &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-2_10_지원현황_준비업무열.jpg" alt="위쪽 입사 지원 현황 표를 오른쪽 끝까지 밀어 봅니다. &#x27;준비 업무&#x27; 열이 생겼고 기업별 할 일이 보입니다."></button>
 </li>
 </ol>
@@ -585,54 +588,54 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p>입사 지원 현황에서 파란 &#x27;새로 만들기&#x27; 옆 화살표를 누르고 &#x27;새 <span class="term" tabindex="0" role="button" data-tip="새 페이지를 만들 때 미리 채워지는 양식.">템플릿</span>&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>입사 지원 현황에서 파란 &#x27;새로 만들기&#x27; 옆 화살표를 누르고 &#x27;새 <span class="term" tabindex="0" role="button" data-tip="새 페이지를 만들 때 미리 채워지는 양식.">템플릿</span>&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_01_새로만들기_메뉴.jpg" alt="입사 지원 현황에서 파란 &#x27;새로 만들기&#x27; 옆 화살표를 누르고 &#x27;새 템플릿&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>템플릿 편집 화면이 열립니다. 위에 노란 띠가 보이면 템플릿을 고치는 중입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>템플릿 편집 화면이 열립니다. 위에 노란 띠가 보이면 템플릿을 고치는 중입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_02_템플릿_편집창.jpg" alt="템플릿 편집 화면이 열립니다. 위에 노란 띠가 보이면 템플릿을 고치는 중입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>제목 칸(&#x27;새 페이지&#x27;라고 흐리게 쓰인 곳)에 &#x27;기업 분석·면접 준비&#x27;를 입력합니다. 이것이 템플릿의 이름이 됩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>제목 칸(&#x27;새 페이지&#x27;라고 흐리게 쓰인 곳)에 &#x27;기업 분석·면접 준비&#x27;를 입력합니다. 이것이 템플릿의 이름이 됩니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p><span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span>들 아래 본문의 빈 곳을 누릅니다. ## 와 스페이스로 &#x27;기업 분석&#x27; 제목을 만들고, 그 아래에 - 와 스페이스로 &#x27;주요 사업과 제품&#x27;, &#x27;최근 뉴스 3가지&#x27;, &#x27;경쟁사와 차별점&#x27; 세 줄을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p><span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span>들 아래 본문의 빈 곳을 누릅니다. ## 와 스페이스로 &#x27;기업 분석&#x27; 제목을 만들고, 그 아래에 - 와 스페이스로 &#x27;주요 사업과 제품&#x27;, &#x27;최근 뉴스 3가지&#x27;, &#x27;경쟁사와 차별점&#x27; 세 줄을 입력합니다.</p></div>
 <p class="warn"><b>주의</b>속성 칸(마감일, 산업 등)은 비워 둡니다. 기업마다 다르게 채울 값이기 때문입니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>같은 방법으로 &#x27;지원 동기&#x27; 제목을 만들고 그 아래에 &#x27;내가 이 회사에 맞는 이유&#x27; 한 줄을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>같은 방법으로 &#x27;지원 동기&#x27; 제목을 만들고 그 아래에 &#x27;내가 이 회사에 맞는 이유&#x27; 한 줄을 입력합니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>&#x27;면접 예상 질문&#x27; 제목을 만들고, 그 아래에 [] 와 스페이스로 <span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span> 네 줄을 입력합니다: &#x27;자기소개 1분&#x27;, &#x27;지원 동기&#x27;, &#x27;직무 관련 경험&#x27;, &#x27;마지막으로 하고 싶은 말&#x27;. 완성하면 이런 모습입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;면접 예상 질문&#x27; 제목을 만들고, 그 아래에 [] 와 스페이스로 <span class="term" tabindex="0" role="button" data-tip="누르면 체크되는 네모 칸. [] 와 스페이스로 만듭니다.">체크박스</span> 네 줄을 입력합니다: &#x27;자기소개 1분&#x27;, &#x27;지원 동기&#x27;, &#x27;직무 관련 경험&#x27;, &#x27;마지막으로 하고 싶은 말&#x27;. 완성하면 이런 모습입니다.</p></div>
 <p class="warn"><b>주의</b><span class="term" tabindex="0" role="button" data-tip="줄 앞에 점이 붙는 목록. - 와 스페이스로 만듭니다.">글머리 기호</span> 목록에서 빠져나오려면 빈 줄에서 엔터를 한 번 더 누릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_03_템플릿_본문완성.jpg" alt="&#x27;면접 예상 질문&#x27; 제목을 만들고, 그 아래에 [] 와 스페이스로 체크박스 네 줄을 입력합니다: &#x27;자기소개 1분&#x27;, &#x27;지원 동기&#x27;, &#x27;직무 관련 경험&#x27;, &#x27;마지막으로 하고 싶은 말&#x27;. 완성하면 이런 모습입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>바깥을 눌러 닫고 화살표를 다시 누르면 방금 만든 템플릿이 목록에 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>바깥을 눌러 닫고 화살표를 다시 누르면 방금 만든 템플릿이 목록에 있습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_04_템플릿_목록.jpg" alt="바깥을 눌러 닫고 화살표를 다시 누르면 방금 만든 템플릿이 목록에 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>기업 이름에 마우스를 올리면 오른쪽에 &#x27;열기&#x27;가 나타납니다. 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>기업 이름에 마우스를 올리면 오른쪽에 &#x27;열기&#x27;가 나타납니다. 누릅니다.</p></div>
 <p class="warn"><b>주의</b>기업 이름 글자를 누르면 페이지가 열리지 않고 이름을 고치는 상태가 됩니다. &#x27;열기&#x27;를 누릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_05_기업페이지_열기.jpg" alt="기업 이름에 마우스를 올리면 오른쪽에 &#x27;열기&#x27;가 나타납니다. 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>기업 페이지가 오른쪽에 열립니다. 본문이 비어 있으면 아래에 템플릿 이름이 보입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>기업 페이지가 오른쪽에 열립니다. 본문이 비어 있으면 아래에 템플릿 이름이 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_05b_빈페이지_템플릿이름.jpg" alt="기업 페이지가 오른쪽에 열립니다. 본문이 비어 있으면 아래에 템플릿 이름이 보입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>템플릿 이름을 누르면 양식이 한 번에 들어옵니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>템플릿 이름을 누르면 양식이 한 번에 들어옵니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_06_템플릿_적용됨.jpg" alt="템플릿 이름을 누르면 양식이 한 번에 들어옵니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>템플릿에 제출 서류 체크를 더합니다. &#x27;새로 만들기&#x27; 옆 화살표를 누르고, 템플릿 이름 오른쪽 ··· 에서 &#x27;편집&#x27;을 고릅니다. 맨 아래에 &#x27;제출 서류 체크&#x27; 제목과 할 일 다섯 개를 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>템플릿에 제출 서류 체크를 더합니다. &#x27;새로 만들기&#x27; 옆 화살표를 누르고, 템플릿 이름 오른쪽 ··· 에서 &#x27;편집&#x27;을 고릅니다. 맨 아래에 &#x27;제출 서류 체크&#x27; 제목과 할 일 다섯 개를 입력합니다.</p></div>
 <p class="warn"><b>주의</b>이미 양식을 넣은 페이지에는 반영되지 않습니다. 고친 뒤에 새로 만드는 페이지부터 들어갑니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_12_서류체크_추가.jpg" alt="템플릿에 제출 서류 체크를 더합니다. &#x27;새로 만들기&#x27; 옆 화살표를 누르고, 템플릿 이름 오른쪽 ··· 에서 &#x27;편집&#x27;을 고릅니다. 맨 아래에 &#x27;제출 서류 체크&#x27; 제목과 할 일 다섯 개를 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">12</span><p>템플릿을 매번 고르지 않도록 기본으로 정합니다. &#x27;새로 만들기&#x27; 옆 화살표를 누르고, 템플릿 이름 오른쪽 ··· 를 눌러 &#x27;기본으로 설정&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>템플릿을 매번 고르지 않도록 기본으로 정합니다. &#x27;새로 만들기&#x27; 옆 화살표를 누르고, 템플릿 이름 오른쪽 ··· 를 눌러 &#x27;기본으로 설정&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_07_템플릿_메뉴.jpg" alt="템플릿을 매번 고르지 않도록 기본으로 정합니다. &#x27;새로 만들기&#x27; 옆 화살표를 누르고, 템플릿 이름 오른쪽 ··· 를 눌러 &#x27;기본으로 설정&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">13</span><p>어디에 적용할지 묻습니다. &#x27;입사 지원 현황의 모든 보기에 적용&#x27;을 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>어디에 적용할지 묻습니다. &#x27;입사 지원 현황의 모든 보기에 적용&#x27;을 누릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_08_기본설정_범위.jpg" alt="어디에 적용할지 묻습니다. &#x27;입사 지원 현황의 모든 보기에 적용&#x27;을 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">14</span><p>템플릿 이름 옆에 &#x27;기본&#x27; 표시가 붙습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>템플릿 이름 옆에 &#x27;기본&#x27; 표시가 붙습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_09_기본_표시.jpg" alt="템플릿 이름 옆에 &#x27;기본&#x27; 표시가 붙습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">15</span><p>파란 &#x27;새로 만들기&#x27;를 누릅니다. 양식이 이미 들어 있는 페이지가 열립니다. 제목에 들어온 템플릿 이름을 지우고 기업명을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>파란 &#x27;새로 만들기&#x27;를 누릅니다. 양식이 이미 들어 있는 페이지가 열립니다. 제목에 들어온 템플릿 이름을 지우고 기업명을 입력합니다.</p></div>
 <p class="warn"><b>주의</b>제목에 템플릿 이름이 그대로 들어옵니다. 지우지 않으면 새 기업의 이름이 모두 같아집니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_11_제목_기업명.jpg" alt="파란 &#x27;새로 만들기&#x27;를 누릅니다. 양식이 이미 들어 있는 페이지가 열립니다. 제목에 들어온 템플릿 이름을 지우고 기업명을 입력합니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">16</span><p>양식을 실제로 채웁니다. 관심 기업 한 곳을 정해 기업 분석 세 줄과 지원 동기 한 줄을 입력합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>양식을 실제로 채웁니다. 관심 기업 한 곳을 정해 기업 분석 세 줄과 지원 동기 한 줄을 입력합니다.</p></div>
 </li>
 </ol>
 <div class="check"><h3>여기까지 되었습니까?</h3>
@@ -655,59 +658,59 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p><span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 &#x27;새 페이지&#x27;를 눌러 &#x27;My Career Dashboard&#x27;라는 페이지를 새로 만듭니다. 대시보드는 이 페이지에 만듭니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p><span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 &#x27;새 페이지&#x27;를 눌러 &#x27;My Career Dashboard&#x27;라는 페이지를 새로 만듭니다. 대시보드는 이 페이지에 만듭니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>제목을 입력하고 엔터를 누르면 빈 줄이 생깁니다. 빈 줄에서 /연결 을 입력하고 &#x27;<span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span> 보기 연결&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>제목을 입력하고 엔터를 누르면 빈 줄이 생깁니다. 빈 줄에서 /연결 을 입력하고 &#x27;<span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span> 보기 연결&#x27;을 고릅니다.</p></div>
 <p class="warn"><b>주의</b>/<span class="term" tabindex="0" role="button" data-tip="같은 종류의 자료를 모아 둔 표. 줄 하나하나가 페이지입니다.">데이터베이스</span> 로 찾으면 목록 맨 아래에 있어 찾기 어렵습니다. /연결 로 찾습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_01_보기연결_검색.jpg" alt="제목을 입력하고 엔터를 누르면 빈 줄이 생깁니다. 빈 줄에서 /연결 을 입력하고 &#x27;데이터 소스 보기 연결&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>오른쪽에 창이 열립니다. 아래 &#x27;기존 데이터 소스&#x27;에서 &#x27;준비 업무&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>오른쪽에 창이 열립니다. 아래 &#x27;기존 데이터 소스&#x27;에서 &#x27;준비 업무&#x27;를 고릅니다.</p></div>
 <p class="warn"><b>주의</b>&#x27;비어 있는 새 데이터 소스&#x27;를 누르면 새 표가 만들어집니다. 이름 아래에 내 페이지 이름이 쓰인 것을 고릅니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_02_연결할_표_고르기.jpg" alt="오른쪽에 창이 열립니다. 아래 &#x27;기존 데이터 소스&#x27;에서 &#x27;준비 업무&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>어떤 보기로 불러올지 고릅니다. &#x27;새 표 보기&#x27;를 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>어떤 보기로 불러올지 고릅니다. &#x27;새 표 보기&#x27;를 누릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_03_보기_선택.jpg" alt="어떤 보기로 불러올지 고릅니다. &#x27;새 표 보기&#x27;를 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>준비 업무가 대시보드에 들어왔습니다. 이름 앞 화살표는 원본이 다른 곳에 있다는 표시입니다. 여기서 고치면 원본도 같이 바뀝니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>준비 업무가 대시보드에 들어왔습니다. 이름 앞 화살표는 원본이 다른 곳에 있다는 표시입니다. 여기서 고치면 원본도 같이 바뀝니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_04_연결된_보기_완성.jpg" alt="준비 업무가 대시보드에 들어왔습니다. 이름 앞 화살표는 원본이 다른 곳에 있다는 표시입니다. 여기서 고치면 원본도 같이 바뀝니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>이번에는 입사 지원 현황을 불러옵니다. 준비 업무 표 아래 빈 곳을 눌러 빈 줄을 만들고, 다시 /연결 을 입력해 &#x27;데이터 소스 보기 연결&#x27;을 고른 뒤 &#x27;입사 지원 현황&#x27;을 누릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이번에는 입사 지원 현황을 불러옵니다. 준비 업무 표 아래 빈 곳을 눌러 빈 줄을 만들고, 다시 /연결 을 입력해 &#x27;데이터 소스 보기 연결&#x27;을 고른 뒤 &#x27;입사 지원 현황&#x27;을 누릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_05_지원현황_고르기.jpg" alt="이번에는 입사 지원 현황을 불러옵니다. 준비 업무 표 아래 빈 곳을 눌러 빈 줄을 만들고, 다시 /연결 을 입력해 &#x27;데이터 소스 보기 연결&#x27;을 고른 뒤 &#x27;입사 지원 현황&#x27;을 누릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>보기 목록에 1일차에 만든 보기들이 나옵니다. <span class="term" tabindex="0" role="button" data-tip="진행 상태별로 카드가 나뉘는 보기.">보드 보기</span>를 고릅니다. 보기 이름은 각자 다를 수 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>보기 목록에 1일차에 만든 보기들이 나옵니다. <span class="term" tabindex="0" role="button" data-tip="진행 상태별로 카드가 나뉘는 보기.">보드 보기</span>를 고릅니다. 보기 이름은 각자 다를 수 있습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_06_보드_고르기.jpg" alt="보기 목록에 1일차에 만든 보기들이 나옵니다. 보드 보기를 고릅니다. 보기 이름은 각자 다를 수 있습니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>지원 현황 보드가 들어옵니다. 여기서 카드를 옮겨도 원본의 진행 상태가 바뀝니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>지원 현황 보드가 들어옵니다. 여기서 카드를 옮겨도 원본의 진행 상태가 바뀝니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_07_보드_완성.jpg" alt="지원 현황 보드가 들어옵니다. 여기서 카드를 옮겨도 원본의 진행 상태가 바뀝니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>위로 올라가 준비 업무에 <span class="term" tabindex="0" role="button" data-tip="조건에 맞는 줄만 보여 주는 기능. 나머지는 지워지지 않고 가려집니다.">필터</span>를 겁니다. &#x27;준비 업무&#x27; 제목 줄 오른쪽의 필터 아이콘(줄 세 개)을 누르고 &#x27;완료&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>위로 올라가 준비 업무에 <span class="term" tabindex="0" role="button" data-tip="조건에 맞는 줄만 보여 주는 기능. 나머지는 지워지지 않고 가려집니다.">필터</span>를 겁니다. &#x27;준비 업무&#x27; 제목 줄 오른쪽의 필터 아이콘(줄 세 개)을 누르고 &#x27;완료&#x27;를 고릅니다.</p></div>
 <p class="warn"><b>주의</b>아이콘은 그 줄에 마우스를 올려야 보입니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_08_필터_완료고르기.jpg" alt="위로 올라가 준비 업무에 필터를 겁니다. &#x27;준비 업무&#x27; 제목 줄 오른쪽의 필터 아이콘(줄 세 개)을 누르고 &#x27;완료&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>&#x27;체크 표시되지 않음&#x27;을 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;체크 표시되지 않음&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_09_필터_체크안됨.jpg" alt="&#x27;체크 표시되지 않음&#x27;을 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>아직 끝내지 않은 할 일만 남습니다. 이 필터는 대시보드에만 걸리고 원본 표는 그대로입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>아직 끝내지 않은 할 일만 남습니다. 이 필터는 대시보드에만 걸리고 원본 표는 그대로입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_10_필터_결과.jpg" alt="아직 끝내지 않은 할 일만 남습니다. 이 필터는 대시보드에만 걸리고 원본 표는 그대로입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">12</span><p>할 일 하나를 골라 완료 칸을 체크합니다. 목록에서 바로 사라집니다. 원본 표가 있는 내 페이지로 가 보면 그 할 일에 체크가 되어 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>할 일 하나를 골라 완료 칸을 체크합니다. 목록에서 바로 사라집니다. 원본 표가 있는 내 페이지로 가 보면 그 할 일에 체크가 되어 있습니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">13</span><p>이제 페이지를 정돈합니다. 제목 맨 끝을 누르고 엔터를 두 번 눌러 빈 줄 두 개를 만듭니다. 위쪽 빈 줄에 /<span class="term" tabindex="0" role="button" data-tip="색이 들어간 상자. 꼭 봐야 하는 내용을 눈에 띄게 할 때 씁니다.">콜아웃</span> 으로 콜아웃을 넣고 이 대시보드를 한 줄로 소개합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이제 페이지를 정돈합니다. 제목 맨 끝을 누르고 엔터를 두 번 눌러 빈 줄 두 개를 만듭니다. 위쪽 빈 줄에 /<span class="term" tabindex="0" role="button" data-tip="색이 들어간 상자. 꼭 봐야 하는 내용을 눈에 띄게 할 때 씁니다.">콜아웃</span> 으로 콜아웃을 넣고 이 대시보드를 한 줄로 소개합니다.</p></div>
 <p class="warn"><b>주의</b>콜아웃 안에서는 엔터를 눌러도 밖으로 나오지 않습니다. 그래서 빈 줄을 미리 두 개 만듭니다. 제목 중간을 누르고 엔터를 누르면 제목이 둘로 나뉩니다. 그럴 때는 Ctrl + Z 로 되돌립니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">14</span><p>바로가기 메뉴를 만듭니다. 콜아웃 아래에 남겨 둔 빈 줄을 누르고 /링크 를 입력해 &#x27;<span class="term" tabindex="0" role="button" data-tip="다른 페이지로 가는 바로가기.">페이지 링크</span>&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>바로가기 메뉴를 만듭니다. 콜아웃 아래에 남겨 둔 빈 줄을 누르고 /링크 를 입력해 &#x27;<span class="term" tabindex="0" role="button" data-tip="다른 페이지로 가는 바로가기.">페이지 링크</span>&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-4_11_페이지링크_검색.jpg" alt="바로가기 메뉴를 만듭니다. 콜아웃 아래에 남겨 둔 빈 줄을 누르고 /링크 를 입력해 &#x27;페이지 링크&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">15</span><p>&#x27;입사 지원&#x27;까지 입력하면 목록이 나옵니다. 이름 아래에 내 페이지 이름이 쓰인 것을 고릅니다. 바로가기가 한 줄 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;입사 지원&#x27;까지 입력하면 목록이 나옵니다. 이름 아래에 내 페이지 이름이 쓰인 것을 고릅니다. 바로가기가 한 줄 생깁니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">16</span><p>엔터를 눌러 같은 방법으로 준비 업무, 자기소개·목표 관리도 넣습니다. 누르면 그 페이지로 바로 이동합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>엔터를 눌러 같은 방법으로 준비 업무, 자기소개·목표 관리도 넣습니다. 누르면 그 페이지로 바로 이동합니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">17</span><p>지원 현황 보드를 위로 올리거나, 자신이 보기 편하게 페이지를 정리합니다. <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span> 왼쪽의 점 여섯 개를 잡고 끌면 옮겨집니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>지원 현황 보드를 위로 올리거나, 자신이 보기 편하게 페이지를 정리합니다. <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span> 왼쪽의 점 여섯 개를 잡고 끌면 옮겨집니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">18</span><p>완성본 예시입니다. 이 예시는 지원 현황 보드를 위로 올려 정리한 모습입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>완성본 예시입니다. 이 예시는 지원 현황 보드를 위로 올려 정리한 모습입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_03_완성본_대시보드_위.jpg" alt="완성본 예시입니다. 이 예시는 지원 현황 보드를 위로 올려 정리한 모습입니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">19</span><p>예시를 아래로 내린 모습입니다. 지원 현황 보드와 남은 준비 업무가 함께 보입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>예시를 아래로 내린 모습입니다. 지원 현황 보드와 남은 준비 업무가 함께 보입니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_04_완성본_대시보드_아래.jpg" alt="예시를 아래로 내린 모습입니다. 지원 현황 보드와 남은 준비 업무가 함께 보입니다."></button>
 </li>
 </ol>
@@ -730,40 +733,40 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </dl></div>
 <h3 class="follow">따라 하기</h3>
 <ol class="steps">
-<li class="step"><div class="txt"><span class="num">1</span><p><span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 1일차부터 만들어 온 내 취업 준비 페이지를 엽니다. 입사 지원 현황과 준비 업무 표가 들어 있는 페이지입니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p><span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 1일차부터 만들어 온 내 취업 준비 페이지를 엽니다. 입사 지원 현황과 준비 업무 표가 들어 있는 페이지입니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">2</span><p>오른쪽 위 ··· 를 누르고 &#x27;복제&#x27;를 고릅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>오른쪽 위 ··· 를 누르고 &#x27;복제&#x27;를 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_10_메뉴_복제.jpg" alt="오른쪽 위 ··· 를 누르고 &#x27;복제&#x27;를 고릅니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">3</span><p>잠시 기다리면 복제본이 열립니다. 이름 끝에 (1)이 붙어 있고, 사이드바에도 같은 이름의 페이지가 하나 더 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>잠시 기다리면 복제본이 열립니다. 이름 끝에 (1)이 붙어 있고, 사이드바에도 같은 이름의 페이지가 하나 더 생깁니다.</p></div>
 <p class="warn"><b>주의</b>표 두 개와 그 안의 자료도 함께 복제됩니다. 복제본에서 무엇을 고쳐도 원본은 바뀌지 않으니 마음껏 고쳐도 됩니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_11_복제본.jpg" alt="잠시 기다리면 복제본이 열립니다. 이름 끝에 (1)이 붙어 있고, 사이드바에도 같은 이름의 페이지가 하나 더 생깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">4</span><p>복제본의 제목을 눌러 &#x27;(1)&#x27;을 지우고 &#x27;○○의 취업 준비 실전&#x27;처럼 내 이름을 넣어 바꿉니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>복제본의 제목을 눌러 &#x27;(1)&#x27;을 지우고 &#x27;○○의 취업 준비 실전&#x27;처럼 내 이름을 넣어 바꿉니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">5</span><p>이제 내 것으로 고칩니다. 아이콘과 <span class="term" tabindex="0" role="button" data-tip="페이지 맨 위에 들어가는 긴 그림.">커버</span>를 바꾸고, <span class="term" tabindex="0" role="button" data-tip="색이 들어간 상자. 꼭 봐야 하는 내용을 눈에 띄게 할 때 씁니다.">콜아웃</span>의 목표를 내 목표로 고칩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>이제 내 것으로 고칩니다. 아이콘과 <span class="term" tabindex="0" role="button" data-tip="페이지 맨 위에 들어가는 긴 그림.">커버</span>를 바꾸고, <span class="term" tabindex="0" role="button" data-tip="색이 들어간 상자. 꼭 봐야 하는 내용을 눈에 띄게 할 때 씁니다.">콜아웃</span>의 목표를 내 목표로 고칩니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">6</span><p>입사 지원 현황의 예시 기업을 내가 관심 있는 기업으로 바꿉니다. 기업 이름 글자를 누르면 바로 고칠 수 있습니다. 지원 직무, 산업, 마감일도 고칩니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>입사 지원 현황의 예시 기업을 내가 관심 있는 기업으로 바꿉니다. 기업 이름 글자를 누르면 바로 고칠 수 있습니다. 지원 직무, 산업, 마감일도 고칩니다.</p></div>
 <p class="warn"><b>주의</b>지원할 기업을 아직 정하지 못했어도 괜찮습니다. 예시 기업을 그대로 두고 직무와 마감일만 바꿔 보거나, 관심 있는 업종의 기업 이름을 넣어 연습합니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">7</span><p>필요 없는 줄은 지웁니다. 줄을 마우스 오른쪽 버튼으로 누르고 &#x27;휴지통으로 이동&#x27;을 고릅니다. 필요한 줄은 &#x27;+ 새 페이지&#x27;로 더합니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>필요 없는 줄은 지웁니다. 줄을 마우스 오른쪽 버튼으로 누르고 &#x27;휴지통으로 이동&#x27;을 고릅니다. 필요한 줄은 &#x27;+ 새 페이지&#x27;로 더합니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">8</span><p>나머지는 자유롭게 고칩니다. 이번 주 할 일, 준비 업무, <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span>의 순서를 내가 보기 편하게 정리합니다. 이틀 동안 배운 기능을 마음대로 써 봅니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>나머지는 자유롭게 고칩니다. 이번 주 할 일, 준비 업무, <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span>의 순서를 내가 보기 편하게 정리합니다. 이틀 동안 배운 기능을 마음대로 써 봅니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">9</span><p>자주 열 페이지이니 오른쪽 위 별 모양을 눌러 <span class="term" tabindex="0" role="button" data-tip="자주 쓰는 페이지를 사이드바 위쪽에 고정하는 기능.">즐겨찾기</span>에 넣습니다. 별이 노랗게 바뀌고, 사이드바에 &#x27;즐겨찾기&#x27; 묶음이 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>자주 열 페이지이니 오른쪽 위 별 모양을 눌러 <span class="term" tabindex="0" role="button" data-tip="자주 쓰는 페이지를 사이드바 위쪽에 고정하는 기능.">즐겨찾기</span>에 넣습니다. 별이 노랗게 바뀌고, 사이드바에 &#x27;즐겨찾기&#x27; 묶음이 생깁니다.</p></div>
 </li>
-<li class="step"><div class="txt"><span class="num">10</span><p>다 고쳤으면 실수로 바뀌지 않게 잠급니다. ··· 를 누르고 &#x27;페이지 잠금&#x27;을 켭니다. 제목 줄에 &#x27;잠금&#x27; 표시가 생깁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>다 고쳤으면 실수로 바뀌지 않게 잠급니다. ··· 를 누르고 &#x27;페이지 잠금&#x27;을 켭니다. 제목 줄에 &#x27;잠금&#x27; 표시가 생깁니다.</p></div>
 <p class="warn"><b>주의</b>잠그면 글과 구조는 고칠 수 없지만, 표의 체크나 진행 상태는 바꿀 수 있습니다. 다시 고치려면 ··· 에서 &#x27;페이지 잠금&#x27;을 끕니다. 잠긴 페이지는 휴지통으로 옮길 수 없습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_12_잠금.jpg" alt="다 고쳤으면 실수로 바뀌지 않게 잠급니다. ··· 를 누르고 &#x27;페이지 잠금&#x27;을 켭니다. 제목 줄에 &#x27;잠금&#x27; 표시가 생깁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">11</span><p>공유해 봅니다. 오른쪽 위 &#x27;공유&#x27;를 누릅니다. 이메일 칸에 주소를 입력하고 &#x27;초대&#x27;를 누르면 그 사람이 이 페이지를 볼 수 있습니다. &#x27;링크 복사&#x27;로 주소를 복사해 보낼 수도 있습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>공유해 봅니다. 오른쪽 위 &#x27;공유&#x27;를 누릅니다. 이메일 칸에 주소를 입력하고 &#x27;초대&#x27;를 누르면 그 사람이 이 페이지를 볼 수 있습니다. &#x27;링크 복사&#x27;로 주소를 복사해 보낼 수도 있습니다.</p></div>
 <p class="warn"><b>주의</b>수업에서는 창만 확인하고 &#x27;초대&#x27;는 누르지 않습니다. 무료 요금제에서 <span class="term" tabindex="0" role="button" data-tip="내 노션 전체 공간. 가입하면 하나가 만들어집니다.">워크스페이스</span>에 사람이 한 명 더 추가되면 만들 수 있는 블록이 5,000개에서 1,000개로 줄어듭니다. &#x27;일반 사용 권한&#x27;이 &#x27;초대받은 사용자만&#x27;이면 링크를 받아도 초대된 사람만 볼 수 있습니다.</p>
 </li>
-<li class="step"><div class="txt"><span class="num">12</span><p>&#x27;게시&#x27; 탭에는 &#x27;웹에 게시&#x27;가 있습니다. 게시하면 링크를 가진 누구나 볼 수 있습니다. 포트폴리오처럼 공개할 페이지에 씁니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>&#x27;게시&#x27; 탭에는 &#x27;웹에 게시&#x27;가 있습니다. 게시하면 링크를 가진 누구나 볼 수 있습니다. 포트폴리오처럼 공개할 페이지에 씁니다.</p></div>
 <p class="warn"><b>주의</b>취업 준비 페이지에는 개인 정보가 들어 있습니다. 수업에서는 화면만 확인하고 &#x27;게시&#x27;는 누르지 않습니다.</p>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_14_게시_탭.jpg" alt="&#x27;게시&#x27; 탭에는 &#x27;웹에 게시&#x27;가 있습니다. 게시하면 링크를 가진 누구나 볼 수 있습니다. 포트폴리오처럼 공개할 페이지에 씁니다."></button>
 </li>
-<li class="step"><div class="txt"><span class="num">13</span><p>옆 사람과 서로 화면을 보여 주고, 어떻게 고쳤는지 이야기합니다. 이틀 동안 만든 내 취업 준비 시스템이 완성되었습니다.</p></div>
+<li class="step"><div class="txt"><span class="num"></span><p>옆 사람과 서로 화면을 보여 주고, 어떻게 고쳤는지 이야기합니다. 이틀 동안 만든 내 취업 준비 시스템이 완성되었습니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-5_03_완성본_대시보드_위.jpg" alt="옆 사람과 서로 화면을 보여 주고, 어떻게 고쳤는지 이야기합니다. 이틀 동안 만든 내 취업 준비 시스템이 완성되었습니다."></button>
 </li>
 </ol>
@@ -794,6 +797,7 @@ const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
 dlg.addEventListener('click',()=>dlg.close());
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const x=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(x);}catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}));
+(function(){const AK='notion-guide-ai';let ai='claude';try{ai=localStorage.getItem(AK)||'claude'}catch(e){}const bs=[...document.querySelectorAll('.aisel button')];function set(v){ai=v;document.body.classList.toggle('ai-claude',v==='claude');document.body.classList.toggle('ai-gpt',v==='gpt');bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ai===v)));try{localStorage.setItem(AK,v)}catch(e){}}if(bs.length){set(ai);bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ai)));}})();
 const K='notion-guide-check';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const boxes=[...document.querySelectorAll('.check input')];
 function paint(){boxes.forEach(i=>i.checked=!!st[i.dataset.k]);}
