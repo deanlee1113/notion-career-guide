@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>노션으로 완성하는 취업 준비 시스템 · 따라 하기 가이드</title><style>
+.prompt{position:relative;margin:10px 0 4px 44px;background:#1f1d1a;color:#f6f3ec;border-radius:12px;padding:14px 16px 14px}.prompt pre{margin:0;white-space:pre-wrap;word-break:keep-all;font:15.5px/1.7 inherit;font-family:inherit;padding-right:64px}.prompt .cp{position:absolute;top:10px;right:10px;border:1px solid #6b665e;background:#2e2b27;color:#fff;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer}@media(max-width:700px){.prompt{margin-left:0}}
 :root{--bg:#fbfaf7;--ink:#1f1d1a;--sub:#6b665e;--line:#e6e2da;--card:#fff;--acc:#d9480f;--accbg:#fff1e8;--warn:#8a5a00;--warnbg:#fff7df}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
 :root{--bar:0px}body.live{--bar:48px}
@@ -80,6 +81,13 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .check input:checked+span{color:var(--sub);text-decoration:line-through}
 .rescue{margin:10px 0 0;color:var(--sub);font-size:15px}
+.mission{background:#f1f6ff;border:2px solid #3b6fd8;border-radius:14px;padding:20px 22px;margin:8px 0 28px}
+.mission .mtag{margin:0;color:#2b55b0;font-weight:700;font-size:14px}.mission h3{font-size:21px;margin:2px 0 8px}.mission .mask{margin:0 0 12px;font-size:18px;max-width:64ch}
+.mission .mh{margin:0 0 4px;font-weight:700;font-size:15px}.mission ul,.mission ol{margin:0 0 6px;padding-left:22px;max-width:68ch}.mission li{margin:4px 0}
+.mission .shot{margin:12px 0 0;max-width:100%}.mission details{margin-top:12px;border-top:1px solid #c9d8f5;padding-top:10px}.mission summary{cursor:pointer;font-weight:700;color:#2b55b0}.mission details ol{margin-top:8px}
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 28px}.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bk b{display:block;margin:2px 0 4px}.bk p{margin:0;color:#3d3a35;font-size:15.5px}.lv{font-size:13px;letter-spacing:1px;color:#e8590c}
+@media (max-width:860px){.bank{grid-template-columns:1fr}}
 #zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(20,18,15,.82)}
 #zoom img{display:block;max-width:96vw;max-height:92vh;border-radius:10px;cursor:zoom-out}
 @media (max-width:860px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}
@@ -108,7 +116,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>사이드바</dt><dd>사진의 ①입니다. 왼쪽에 있는 페이지 목록이며, 내가 만든 페이지가 여기에 쌓입니다.</dd></div>
 <div><dt>아이콘</dt><dd>페이지 이름 앞에 붙는 그림입니다. 목록에서 페이지를 빨리 찾을 수 있게 해 줍니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,360px)"><img loading="lazy" width="720" height="400" src="img/k_02.jpg" alt="아이콘 화면"></button></dd></div>
 <div><dt>자동 저장</dt><dd>노션에는 저장 버튼이 없습니다. 글자를 입력하면 바로 저장되므로 따로 저장하지 않아도 됩니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>notion.com 에 들어가 가입합니다. 이메일이나 구글 계정으로 가입할 수 있고, 이미 가입했으면 로그인합니다.</p></div>
 <p class="warn"><b>주의</b>가입할 때 용도를 물으면 개인용을 고릅니다. 개인용은 무료입니다. 무료 요금제는 혼자 쓸 때 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span>을 5,000개까지 만들 수 있습니다. 이 수업에서 만드는 양은 그보다 훨씬 적습니다.</p>
@@ -145,7 +154,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d1-1-2"><span>새 페이지 만들기 완료</span></label>
 <label><input type="checkbox" data-k="d1-1-3"><span>제목 입력 완료</span></label>
 <label><input type="checkbox" data-k="d1-1-4"><span>아이콘 넣기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d1-2">
 <p class="eyebrow">1일차 · 2교시</p><h2>페이지와 블록</h2>
 <p class="goal"><b>이번 시간 목표</b>블록 다섯 가지로 취업 준비 기본 페이지를 채웁니다.</p>
@@ -158,7 +167,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>토글</dt><dd>접었다 펼 수 있는 줄입니다. 길지만 가끔만 보는 내용을 숨겨 둘 때 씁니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,365px)"><img loading="lazy" width="730" height="190" src="img/k_06.jpg" alt="토글 화면"></button></dd></div>
 <div><dt>이미지·파일</dt><dd>사진과 문서를 페이지에 직접 올리는 블록입니다. 증명사진, 이력서, 자격증 사본을 한곳에 모아 둘 때 씁니다.</dd></div>
 <div><dt>하위 페이지</dt><dd>페이지 안에 들어 있는 페이지입니다. 폴더 안에 폴더를 만드는 것과 같습니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,355px)"><img loading="lazy" width="710" height="120" src="img/k_07.jpg" alt="하위 페이지 화면"></button></dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>제목 끝을 누르고 엔터를 누르면 제목 아래에 빈 줄이 생깁니다. 빈 줄에서 / 를 입력하면 <span class="term" tabindex="0" role="button" data-tip="페이지를 이루는 조각. 한 줄이 블록 하나입니다.">블록</span> 메뉴가 열립니다. 노션의 모든 내용은 이 &#x27;블록&#x27;으로 만듭니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-2_01_슬래시_메뉴.jpg" alt="제목 끝을 누르고 엔터를 누르면 제목 아래에 빈 줄이 생깁니다. 빈 줄에서 / 를 입력하면 블록 메뉴가 열립니다. 노션의 모든 내용은 이 &#x27;블록&#x27;으로 만듭니다."></button>
@@ -222,7 +232,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d1-2-3"><span>토글 안에 내용 넣기 완료</span></label>
 <label><input type="checkbox" data-k="d1-2-4"><span>이미지와 파일 넣기 완료</span></label>
 <label><input type="checkbox" data-k="d1-2-5"><span>하위 페이지 만들기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d1-3">
 <p class="eyebrow">1일차 · 3교시</p><h2>나만의 노션 페이지 만들기</h2>
 <p class="goal"><b>이번 시간 목표</b>자기소개·목표 관리 페이지를 꾸밉니다.</p>
@@ -234,7 +244,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>웹 북마크</dt><dd>인터넷 주소를 카드 모양으로 보여 주는 블록입니다. 채용 사이트나 포트폴리오 주소를 모아 둘 때 씁니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,735px)"><img loading="lazy" width="1470" height="350" src="img/k_26.jpg" alt="웹 북마크 화면"></button></dd></div>
 <div><dt>목차</dt><dd>페이지 안의 제목을 자동으로 모아 주는 블록입니다. 누르면 그 제목으로 바로 이동합니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,455px)"><img loading="lazy" width="910" height="480" src="img/k_27.jpg" alt="목차 화면"></button></dd></div>
 <div><dt>커버</dt><dd>페이지 맨 위에 들어가는 긴 그림입니다. 페이지의 분위기를 정해 줍니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="473" src="img/k_10.jpg" alt="커버 화면"></button></dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>2교시에 만든 &#x27;자기소개·목표 관리&#x27; 링크를 눌러 <span class="term" tabindex="0" role="button" data-tip="페이지 안에 들어 있는 페이지. 폴더 안의 폴더와 같습니다.">하위 페이지</span>로 들어갑니다. 제목 끝을 누르고 엔터를 눌러 빈 줄을 만듭니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-3_01_하위페이지_제목.jpg" alt="2교시에 만든 &#x27;자기소개·목표 관리&#x27; 링크를 눌러 하위 페이지로 들어갑니다. 제목 끝을 누르고 엔터를 눌러 빈 줄을 만듭니다."></button>
@@ -313,7 +324,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d1-3-4"><span>구분선과 웹 북마크 넣기 완료</span></label>
 <label><input type="checkbox" data-k="d1-3-5"><span>목차 넣기 완료</span></label>
 <label><input type="checkbox" data-k="d1-3-6"><span>커버와 아이콘 넣기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d1-4">
 <p class="eyebrow">1일차 · 4교시</p><h2>데이터베이스 기초</h2>
 <p class="goal"><b>이번 시간 목표</b>&#x27;입사 지원 현황&#x27; 데이터베이스의 틀을 만듭니다.</p>
@@ -325,7 +336,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>선택 유형</dt><dd>미리 정해 둔 보기 중 하나를 고르는 유형입니다. 산업에 씁니다. 오타가 생기지 않고 나중에 걸러 보기 쉽습니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,535px)"><img loading="lazy" width="1070" height="290" src="img/k_12.jpg" alt="선택 유형 화면"></button></dd></div>
 <div><dt>상태 유형</dt><dd>할 일, 진행 중, 완료 세 묶음으로 단계를 관리하는 유형입니다. 진행 상태에 씁니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,290px)"><img loading="lazy" width="580" height="860" src="img/k_13.jpg" alt="상태 유형 화면"></button></dd></div>
 <div><dt>날짜 유형</dt><dd>달력에서 날짜를 고르는 유형입니다. 마감일에 쓰며, 캘린더 보기의 기준이 됩니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,258px)"><img loading="lazy" width="517" height="1050" src="img/k_14.jpg" alt="날짜 유형 화면"></button></dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 맨 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고릅니다.</p></div>
 <p class="warn"><b>주의</b>맨 위의 &#x27;표&#x27;는 단순한 표입니다. &#x27;표 보기 · <span class="term" tabindex="0" role="button" data-tip="같은 종류의 자료를 모아 둔 표. 줄 하나하나가 페이지입니다.">데이터베이스</span>&#x27;라고 쓰인 것을 고릅니다.</p>
@@ -370,7 +382,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d1-4-1"><span>이름을 &#x27;입사 지원 현황&#x27;으로 정하기 완료</span></label>
 <label><input type="checkbox" data-k="d1-4-2"><span>속성 네 개 추가 완료</span></label>
 <label><input type="checkbox" data-k="d1-4-3"><span>첫 열을 &#x27;기업명&#x27;으로 바꾸기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d1-5">
 <p class="eyebrow">1일차 · 5교시</p><h2>취업 지원 관리 시스템</h2>
 <p class="goal"><b>이번 시간 목표</b>지원할 기업을 입력하고 보드와 캘린더로 봅니다.</p>
@@ -382,7 +394,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>보기 추가</dt><dd>보기를 하나 더 만드는 기능입니다. 표는 그대로 두고 보드와 캘린더를 따로 만들 수 있습니다.</dd></div>
 <div><dt>레이아웃 바꾸기</dt><dd>지금 보고 있는 보기의 모양을 바꾸는 기능입니다. 보기가 늘어나지 않습니다.</dd></div>
 <div><dt>상태 옵션</dt><dd>상태 속성에 들어가는 단계 이름입니다. 기본 이름 대신 취업 단계로 바꿔서 씁니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>표 아래 &#x27;+ 새 페이지&#x27;를 눌러 기업명을 입력합니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d1-5_01_첫행_기업명.jpg" alt="표 아래 &#x27;+ 새 페이지&#x27;를 눌러 기업명을 입력합니다."></button>
@@ -461,7 +474,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d1-5-2"><span>보드 보기 추가 완료</span></label>
 <label><input type="checkbox" data-k="d1-5-3"><span>캘린더 보기 추가 완료</span></label>
 <label><input type="checkbox" data-k="d1-5-4"><span>보기 이름 바꾸기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d2-1">
 <p class="eyebrow">2일차 · 1교시</p><h2>데이터베이스 응용</h2>
 <p class="goal"><b>이번 시간 목표</b>필터, 정렬, 그룹으로 진행 단계별 지원 현황을 정리합니다.</p>
@@ -470,7 +483,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>정렬</dt><dd>줄의 순서를 정하는 기능입니다. 마감일을 오래된 날짜부터 정렬하면 급한 기업이 위로 올라옵니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="371" src="img/k_18.jpg" alt="정렬 화면"></button></dd></div>
 <div><dt>그룹화</dt><dd>값이 같은 줄끼리 묶어서 보여 주는 기능입니다. 진행 상태로 묶으면 단계별 표가 됩니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="732" src="img/k_19.jpg" alt="그룹화 화면"></button></dd></div>
 <div><dt>보기마다 따로</dt><dd>필터, 정렬, 그룹은 설정한 보기에만 적용됩니다. 다른 보기는 바뀌지 않습니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>표 보기에서 오른쪽 위 <span class="term" tabindex="0" role="button" data-tip="조건에 맞는 줄만 보여 주는 기능. 나머지는 지워지지 않고 가려집니다.">필터</span> 아이콘을 누릅니다. 무엇을 기준으로 거를지 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-1_01_필터_속성고르기.jpg" alt="표 보기에서 오른쪽 위 필터 아이콘을 누릅니다. 무엇을 기준으로 거를지 고릅니다."></button>
@@ -508,7 +522,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d2-1-0"><span>진행 중인 기업만 걸러 보기 완료</span></label>
 <label><input type="checkbox" data-k="d2-1-1"><span>마감일 순으로 정렬 완료</span></label>
 <label><input type="checkbox" data-k="d2-1-2"><span>진행 상태로 그룹 나누기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d2-2">
 <p class="eyebrow">2일차 · 2교시</p><h2>데이터베이스 연결</h2>
 <p class="goal"><b>이번 시간 목표</b>&#x27;준비 업무&#x27; 표를 만들어 지원 기업과 연결합니다.</p>
@@ -516,7 +530,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>관계형</dt><dd>두 데이터베이스의 줄을 서로 잇는 속성입니다. 할 일 하나를 기업 하나에 연결합니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="514" src="img/k_20.jpg" alt="관계형 화면"></button></dd></div>
 <div><dt>양방향</dt><dd>한쪽에서 연결하면 반대쪽 표에도 열이 생기는 방식입니다. 기업 쪽에서도 할 일이 보입니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="462" src="img/k_21.jpg" alt="양방향 화면"></button></dd></div>
 <div><dt>나눠 담기</dt><dd>기업 정보는 기업 표에, 할 일은 할 일 표에 한 번씩만 입력합니다. 같은 내용을 두 번 입력하지 않아도 됩니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>1일차 1교시에 만든 내 페이지(예: 김부산의 취업 준비)를 엽니다. 입사 지원 현황 표 아래 빈 줄에서 /표 를 입력하고 &#x27;표 보기&#x27;를 고른 뒤 &#x27;비어 있는 새 <span class="term" tabindex="0" role="button" data-tip="자료가 실제로 들어 있는 데이터베이스(원본).">데이터 소스</span>&#x27;를 누릅니다. 입사 지원 현황을 만들 때와 같은 방법입니다.</p></div>
 <p class="warn"><b>주의</b>페이지를 새로 만들지 않습니다. 같은 페이지 안에 표가 하나 더 생깁니다.</p>
@@ -558,7 +573,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d2-2-1"><span>관계형 속성 &#x27;지원 기업&#x27; 추가 완료</span></label>
 <label><input type="checkbox" data-k="d2-2-2"><span>양방향 켜기 완료</span></label>
 <label><input type="checkbox" data-k="d2-2-3"><span>할 일을 기업과 연결 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d2-3">
 <p class="eyebrow">2일차 · 3교시</p><h2>나만의 노션 템플릿 제작</h2>
 <p class="goal"><b>이번 시간 목표</b>기업 분석·면접 준비 양식을 한 번 만들어 계속 씁니다.</p>
@@ -567,7 +582,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>템플릿 편집 화면</dt><dd>양식을 고치는 화면입니다. 위에 노란 띠가 보이면 실제 자료가 아니라 양식을 고치는 중입니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,700px)"><img loading="lazy" width="1400" height="315" src="img/k_23.jpg" alt="템플릿 편집 화면 화면"></button></dd></div>
 <div><dt>적용</dt><dd>본문이 비어 있는 페이지를 열면 템플릿 이름이 보입니다. 이름을 누르면 양식이 들어옵니다.<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,420px)"><img loading="lazy" width="840" height="530" src="img/k_24.jpg" alt="적용 화면"></button></dd></div>
 <div><dt>기본 템플릿</dt><dd>새 페이지를 만들 때 자동으로 들어오는 템플릿입니다. 매번 고르지 않아도 됩니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p>입사 지원 현황에서 파란 &#x27;새로 만들기&#x27; 옆 화살표를 누르고 &#x27;새 <span class="term" tabindex="0" role="button" data-tip="새 페이지를 만들 때 미리 채워지는 양식.">템플릿</span>&#x27;을 고릅니다.</p></div>
 <button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/d2-3_01_새로만들기_메뉴.jpg" alt="입사 지원 현황에서 파란 &#x27;새로 만들기&#x27; 옆 화살표를 누르고 &#x27;새 템플릿&#x27;을 고릅니다."></button>
@@ -626,7 +642,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d2-3-3"><span>제출 서류 체크 추가 완료</span></label>
 <label><input type="checkbox" data-k="d2-3-4"><span>기본 템플릿으로 설정 완료</span></label>
 <label><input type="checkbox" data-k="d2-3-5"><span>새 기업 페이지에 내용 채우기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d2-4">
 <p class="eyebrow">2일차 · 4교시</p><h2>통합 대시보드 구성</h2>
 <p class="goal"><b>이번 시간 목표</b>My Career Dashboard의 기본 구조를 완성합니다.</p>
@@ -636,7 +652,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>페이지 링크</dt><dd>다른 페이지로 가는 바로가기입니다. 대시보드 맨 위에 모아 두면 메뉴가 됩니다.</dd></div>
 <div><dt>함께 바뀜</dt><dd>연결된 보기에서 내용을 고치면 원본도 바뀝니다. 복사본이 아니기 때문입니다.</dd></div>
 <div><dt>보기별 필터</dt><dd>대시보드에서는 &#x27;완료 안 된 것만&#x27;처럼 필터를 따로 걸 수 있습니다. 원본의 보기는 바뀌지 않습니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p><span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 &#x27;새 페이지&#x27;를 눌러 &#x27;My Career Dashboard&#x27;라는 페이지를 새로 만듭니다. 대시보드는 이 페이지에 만듭니다.</p></div>
 </li>
@@ -700,7 +717,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d2-4-2"><span>남은 할 일만 보이게 필터 걸기 완료</span></label>
 <label><input type="checkbox" data-k="d2-4-3"><span>완료 체크 후 원본에서 확인 완료</span></label>
 <label><input type="checkbox" data-k="d2-4-4"><span>바로가기 메뉴 넣기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section><section class="lesson" id="d2-5">
 <p class="eyebrow">2일차 · 5교시</p><h2>개인 맞춤형 템플릿 완성</h2>
 <p class="goal"><b>이번 시간 목표</b>지금까지 만든 페이지를 복제해서 내 것으로 고치고, 잠그고, 공유합니다.</p>
@@ -710,7 +727,8 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <div><dt>공유</dt><dd>다른 사람이 내 페이지를 볼 수 있게 하는 기능입니다. 이메일로 초대하면 그 사람만 볼 수 있습니다.</dd></div>
 <div><dt>링크 복사</dt><dd>페이지 주소를 복사하는 기능입니다. 초대받은 사람이 이 주소로 들어옵니다.</dd></div>
 <div><dt>웹에 게시</dt><dd>링크를 가진 누구나 볼 수 있게 공개하는 기능입니다. 개인 정보가 있는 페이지에는 쓰지 않습니다.</dd></div>
-</dl></div><h3 class="follow">따라 하기</h3>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
 <ol class="steps">
 <li class="step"><div class="txt"><span class="num">1</span><p><span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 1일차부터 만들어 온 내 취업 준비 페이지를 엽니다. 입사 지원 현황과 준비 업무 표가 들어 있는 페이지입니다.</p></div>
 </li>
@@ -755,8 +773,9 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 <label><input type="checkbox" data-k="d2-5-2"><span>내게 맞게 고치기 완료</span></label>
 <label><input type="checkbox" data-k="d2-5-3"><span>페이지 잠금 완료</span></label>
 <label><input type="checkbox" data-k="d2-5-4"><span>공유 창 열어 보고 옆 사람에게 보여 주기 완료</span></label>
-<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>
 </section>
+
 </main></div>
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
 <dialog id="login" class="box"><form id="form"><h2>수업 들어가기</h2><p>닉네임과 숫자 4자리를 정해 주시기 바랍니다. 다른 기기에서 같은 값으로 들어오면 체크한 내용이 이어집니다. 닉네임은 모두에게 보입니다.</p>
@@ -774,6 +793,7 @@ document.addEventListener('click',tipHide);addEventListener('scroll',tipHide,{pa
 const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
 dlg.addEventListener('click',()=>dlg.close());
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const x=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(x);}catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}));
 const K='notion-guide-check';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const boxes=[...document.querySelectorAll('.check input')];
 function paint(){boxes.forEach(i=>i.checked=!!st[i.dataset.k]);}

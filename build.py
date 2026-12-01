@@ -335,6 +335,10 @@ GLOSS = {
  "페이지 링크": "다른 페이지로 가는 바로가기.",
  "즐겨찾기": "자주 쓰는 페이지를 사이드바 위쪽에 고정하는 기능.",
 }
+EXTRA = os.environ.get("EXTRA") == "1"   # 2일차 심화. 준비가 끝나기 전에는 preview.html 로만 만든다
+if EXTRA:
+    import extra
+    S = sorted(extra.S, key=lambda x: x["no"]); LEARN.update(extra.LEARN); LEARN_IMG.update(extra.LEARN_IMG); GLOSS.update(extra.GLOSS)
 _GTERMS = sorted(GLOSS, key=len, reverse=True)
 
 def gloss(text, seen):
@@ -355,7 +359,7 @@ def gloss(text, seen):
 missing = []
 def section(s):
     out = [f'<section class="lesson" id="{s["id"]}">']
-    out.append(f'<p class="eyebrow">{s["day"]}일차 · {s["no"]}교시</p><h2>{esc(s["title"])}</h2>')
+    out.append(f'<p class="eyebrow">{esc(s.get("eyebrow") or str(s["day"])+"일차 · "+str(s["no"])+"교시")}</p><h2>{esc(s["title"])}</h2>')
     out.append(f'<p class="goal"><b>이번 시간 목표</b>{esc(s["goal"])}</p>')
     why, terms = LEARN[s["id"]]
     out.append(f'<div class="learn"><h3>먼저 알고 가기</h3><p class="why">{esc(why)}</p><dl>')
@@ -367,11 +371,15 @@ def section(s):
             shot = f'<button class="shot" type="button" aria-label="사진 크게 보기" style="max-width:min(100%,{w//2}px)"><img loading="lazy" width="{w}" height="{h}" src="img/{esc(pic)}.jpg" alt="{esc(t)} 화면"></button>'
         else: shot = ''
         out.append(f'<div><dt>{esc(t)}</dt><dd>{esc(d)}{shot}</dd></div>')
-    out.append('</dl></div><h3 class="follow">따라 하기</h3>')
+    out.append('</dl></div>')
+    if s["steps"]: out.append(f'<h3 class="follow">{esc(s.get("steps_title") or "따라 하기")}</h3>')
     out.append('<ol class="steps">')
     seen = set()
-    for i, (txt, img, warn) in enumerate(s["steps"], 1):
+    for i, st in enumerate(s["steps"], 1):
+        txt, img, warn = st[:3]
         out.append(f'<li class="step"><div class="txt"><span class="num">{i}</span><p>{gloss(txt, seen)}</p></div>')
+        if len(st) > 3 and st[3]:
+            out.append(f'<div class="prompt"><button type="button" class="cp">복사</button><pre>{esc(st[3])}</pre></div>')
         if warn: out.append(f'<p class="warn"><b>주의</b>{gloss(warn, seen)}</p>')
         if img:
             if not os.path.exists(os.path.join(HERE, "img", img + ".jpg")): missing.append(img)
@@ -383,23 +391,36 @@ def section(s):
         out.append(f'<div class="tablewrap"><h3>{esc(t["title"])}</h3><table><thead><tr>' + "".join(f"<th>{esc(h)}</th>" for h in t["head"]) + '</tr></thead><tbody>')
         for r in t["rows"]: out.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>")
         out.append('</tbody></table></div>')
+    m = s.get("mission")
+    if m:
+        out.append(f'<div class="mission"><p class="mtag">미션 · {esc(m["time"])}</p><h3>{esc(m["title"])}</h3><p class="mask">{esc(m["ask"])}</p>')
+        out.append('<p class="mh">완성하면 이렇게 보입니다</p><ul>' + "".join(f"<li>{esc(x)}</li>" for x in m["look"]) + '</ul>')
+        if m.get("img"):
+            if not os.path.exists(os.path.join(HERE, "img", m["img"] + ".jpg")): missing.append(m["img"])
+            out.append(f'<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/{esc(m["img"])}.jpg" alt="{esc(m["title"])} 완성 모습"></button>')
+        if m.get("hints"):
+            out.append('<details><summary>막히면 눌러서 힌트 보기</summary><ol>' + "".join(f"<li>{esc(x)}</li>" for x in m["hints"]) + '</ol></details>')
+        out.append('</div>')
+    if s.get("bank"):
+        out.append('<div class="bank">' + "".join(f'<div class="bk"><span class="lv lv{lv}">{"★"*lv}</span><b>{esc(t)}</b><p>{esc(d)}</p></div>' for lv, t, d in s["bank"]) + '</div>')
     out.append('<div class="check"><h3>여기까지 되었습니까?</h3>')
     for j, c in enumerate(s["check"]):
         k = f'{s["id"]}-{j}'
         out.append(f'<label><input type="checkbox" data-k="{k}"><span>{esc(c)}</span></label>')
-    out.append('<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들면 복구용 페이지를 받아 바로 이어 갈 수 있습니다.</p></div>')
+    out.append('<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다. 다 하지 못했어도 괜찮습니다. 손을 들어 주시기 바랍니다.</p></div>' if not EXTRA else '<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>')
     out.append('</section>')
     return "\n".join(out)
 
-LESSONS = [dict(id=x["id"], n=len(x["check"]), label=f'{x["day"]}일차 {x["no"]}교시', short=f'{x["day"]}-{x["no"]}') for x in S]
+LESSONS = [dict(id=x["id"], n=len(x["check"]), label=x.get("label") or f'{x["day"]}일차 {x["no"]}교시', short=f'{x["day"]}-{x["no"]}') for x in S]
 nav = []
-for d in (1, 2):
-    nav.append(f'<p class="navday">{d}일차</p>')
+for d in ((3,) if EXTRA else (1, 2)):
+    nav.append(f'<p class="navday">{"2일차 · 새로 배우는 것" if d == 3 else str(d) + "일차"}</p>')
     for s in S:
         if s["day"] == d:
             nav.append(f'<a href="#{s["id"]}"><span>{s["no"]}</span>{esc(s["title"])}</a>')
 
 CSS = """
+.prompt{position:relative;margin:10px 0 4px 44px;background:#1f1d1a;color:#f6f3ec;border-radius:12px;padding:14px 16px 14px}.prompt pre{margin:0;white-space:pre-wrap;word-break:keep-all;font:15.5px/1.7 inherit;font-family:inherit;padding-right:64px}.prompt .cp{position:absolute;top:10px;right:10px;border:1px solid #6b665e;background:#2e2b27;color:#fff;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer}@media(max-width:700px){.prompt{margin-left:0}}
 :root{--bg:#fbfaf7;--ink:#1f1d1a;--sub:#6b665e;--line:#e6e2da;--card:#fff;--acc:#d9480f;--accbg:#fff1e8;--warn:#8a5a00;--warnbg:#fff7df}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
 :root{--bar:0px}body.live{--bar:48px}
@@ -479,6 +500,13 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .check input:checked+span{color:var(--sub);text-decoration:line-through}
 .rescue{margin:10px 0 0;color:var(--sub);font-size:15px}
+.mission{background:#f1f6ff;border:2px solid #3b6fd8;border-radius:14px;padding:20px 22px;margin:8px 0 28px}
+.mission .mtag{margin:0;color:#2b55b0;font-weight:700;font-size:14px}.mission h3{font-size:21px;margin:2px 0 8px}.mission .mask{margin:0 0 12px;font-size:18px;max-width:64ch}
+.mission .mh{margin:0 0 4px;font-weight:700;font-size:15px}.mission ul,.mission ol{margin:0 0 6px;padding-left:22px;max-width:68ch}.mission li{margin:4px 0}
+.mission .shot{margin:12px 0 0;max-width:100%}.mission details{margin-top:12px;border-top:1px solid #c9d8f5;padding-top:10px}.mission summary{cursor:pointer;font-weight:700;color:#2b55b0}.mission details ol{margin-top:8px}
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 28px}.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bk b{display:block;margin:2px 0 4px}.bk p{margin:0;color:#3d3a35;font-size:15.5px}.lv{font-size:13px;letter-spacing:1px;color:#e8590c}
+@media (max-width:860px){.bank{grid-template-columns:1fr}}
 #zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(20,18,15,.82)}
 #zoom img{display:block;max-width:96vw;max-height:92vh;border-radius:10px;cursor:zoom-out}
 @media (max-width:860px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}
@@ -496,6 +524,7 @@ document.addEventListener('click',tipHide);addEventListener('scroll',tipHide,{pa
 const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
 dlg.addEventListener('click',()=>dlg.close());
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const x=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(x);}catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}));
 const K='notion-guide-check';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const boxes=[...document.querySelectorAll('.check input')];
 function paint(){boxes.forEach(i=>i.checked=!!st[i.dataset.k]);}
@@ -621,7 +650,20 @@ INTRO_PARTS = [
 INTRO = ('<section class="intro" id="intro"><p class="eyebrow">시작하기 전에</p><h2>노션은 어떤 도구인가</h2>'
   + ''.join(f'<div class="ipart"><h3><span>{i}</span>{esc(t)}</h3>{b}</div>' for i,(t,b) in enumerate(INTRO_PARTS,1))
   + '<p class="src">연도와 숫자는 2026-12-01에 영문 위키백과와 노션 회사 소개 페이지에서 확인한 값입니다.</p></section>')
-nav.insert(0, '<a href="#intro"><span>0</span>시작하기 전에</a>')
+if EXTRA: INTRO = ""
+else: nav.insert(0, '<a href="#intro"><span>0</span>시작하기 전에</a>')
+
+BANK_HTML = ""
+if EXTRA:
+    BANK_HTML = ('<section class="intro" id="bank"><p class="eyebrow">2일차 · 빨리 끝낸 사람</p><h2>도전 과제 모음</h2>'
+      '<p class="goal"><b>쓰는 방법</b>교시가 일찍 끝나면 여기서 하나를 골라서 합니다. 방법은 알려 드리지 않습니다. 별이 많을수록 어렵습니다.</p>'
+      '<div class="bank">' + "".join(f'<div class="bk"><span class="lv">{"★"*lv}</span><b>{esc(t)}</b><p>{esc(d)}</p></div>' for lv, t, d in extra.BANK) + '</div></section>')
+    nav.append('<a href="#bank"><span>+</span>도전 과제 모음</a>')
+    nav.append('<p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a>')
+SUB = "따라 하기 가이드 · 2일차" if EXTRA else "따라 하기 가이드 · 2일 10교시"
+HERO = ('<header class="hero"><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 사진을 누르면 크게 보입니다.</p></header>'
+        if EXTRA else
+        '<header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>\n<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p></header>')
 
 page = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -631,12 +673,12 @@ page = f"""<!doctype html>
 <div class="now"><span id="nowtxt"></span><div class="meter"><i id="fill"></i></div></div>
 <span class="me" id="me"></span><button type="button" id="open">전체 현황</button></div>
 <div class="wrap">
-<nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">따라 하기 가이드 · 2일 10교시</p><div class="links">{''.join(nav)}</div></nav>
+<nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">{SUB}</p><div class="links">{''.join(nav)}</div></nav>
 <main>
-<header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>
-<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p></header>
+{HERO}
 {INTRO}
 {''.join(section(s) for s in S)}
+{BANK_HTML}
 </main></div>
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
 <dialog id="login" class="box"><form id="form"><h2>수업 들어가기</h2><p>닉네임과 숫자 4자리를 정해 주시기 바랍니다. 다른 기기에서 같은 값으로 들어오면 체크한 내용이 이어집니다. 닉네임은 모두에게 보입니다.</p>
@@ -647,5 +689,5 @@ page = f"""<!doctype html>
 <div id="grid"></div></dialog>
 <script>const API={json.dumps(API_URL)},KEY={json.dumps(API_KEY)},LESSONS={json.dumps(LESSONS, ensure_ascii=False)};{JS}</script></body></html>"""
 
-with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f: f.write(page)
+with open(os.path.join(HERE, "preview.html" if EXTRA else "index.html"), "w", encoding="utf-8") as f: f.write(page)
 print("steps", sum(len(s["steps"]) for s in S), "missing", missing)

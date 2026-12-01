@@ -1,3 +1,504 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>노션으로 완성하는 취업 준비 시스템 · 2일차</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbfaf7;color:#1f1d1a;font:19px/1.7 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;padding:24px}a{color:#d9480f;font-weight:600}</style></head>
-<body><div><h1>2일차 가이드</h1><p>12월 2일(수) 수업 시작 전에 열립니다.</p><p><a href="./">1일차 가이드 보기</a></p></div></body></html>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노션으로 완성하는 취업 준비 시스템 · 따라 하기 가이드</title><style>
+.prompt{position:relative;margin:10px 0 4px 44px;background:#1f1d1a;color:#f6f3ec;border-radius:12px;padding:14px 16px 14px}.prompt pre{margin:0;white-space:pre-wrap;word-break:keep-all;font:15.5px/1.7 inherit;font-family:inherit;padding-right:64px}.prompt .cp{position:absolute;top:10px;right:10px;border:1px solid #6b665e;background:#2e2b27;color:#fff;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer}@media(max-width:700px){.prompt{margin-left:0}}
+:root{--bg:#fbfaf7;--ink:#1f1d1a;--sub:#6b665e;--line:#e6e2da;--card:#fff;--acc:#d9480f;--accbg:#fff1e8;--warn:#8a5a00;--warnbg:#fff7df}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+:root{--bar:0px}body.live{--bar:48px}
+.bar{display:none}body.live .bar{display:flex;position:sticky;top:0;z-index:5;height:48px;align-items:center;gap:14px;padding:0 18px;background:var(--ink);color:#fff;font-size:15px}
+.bar .dot{width:9px;height:9px;border-radius:50%;background:#51cf66;flex:none}
+.bar b{font-weight:700}.bar .now{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.bar .now span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .meter{flex:1;max-width:220px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar .meter i{display:block;height:100%;width:0;background:#ffa94d;transition:width .4s}
+.bar button{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.bar button:hover{background:rgba(255,255,255,.26)}.bar .me{white-space:nowrap;opacity:.85}
+.learn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 30px}
+.learn .why{margin:0 0 14px;max-width:70ch}
+.learn dl{margin:0;display:grid;gap:0}.learn dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.learn dd .shot{margin:10px 0 2px}.learn dd .shot img{aspect-ratio:auto}.learn dt{font-weight:700}.learn dd{margin:0;color:#3d3a35}
+h3.follow{margin:0;font-size:20px}
+.box{border:0;border-radius:16px;padding:26px;background:#fff;color:var(--ink);width:min(92vw,400px)}
+.box h2{font-size:22px;margin:0 0 6px}.box p{margin:0 0 16px;color:var(--sub);font-size:15px}
+.box label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+.box input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #cfc9be;border-radius:10px}
+.box .go{width:100%;margin-top:18px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--acc);border:0;border-radius:10px;padding:12px;cursor:pointer}
+.box .err{color:#c92a2a;font-size:14.5px;min-height:1.4em;margin:10px 0 0}
+.board{width:min(96vw,560px);max-height:90vh;overflow:auto}
+.board .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:14px}.board .top h2{margin:0;white-space:nowrap}.board .top span{white-space:nowrap}
+.board .x{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.board details{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff}
+.board summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;font-weight:700;list-style:none}
+.board summary::-webkit-details-marker{display:none}.board summary::before{content:'▸';color:var(--sub);margin-right:8px}.board details[open] summary::before{content:'▾'}
+.board summary .lt{flex:1}.board summary .ct{font-weight:400;color:var(--sub);white-space:nowrap}.board summary .ct b{color:var(--ink)}
+.board details.all summary .ct b{color:#2b8a3e}.board details.cur{border-color:var(--acc)}
+.board ul{list-style:none;margin:0;padding:0 14px 8px}.board li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
+.board li .st{white-space:nowrap}.board li.ok .st{color:#2b8a3e;font-weight:700}.board li.mid .st{background:#fff3bf;border-radius:6px;padding:0 8px}.board li.no .st{color:#b5afa5}.board li.mine .nk{color:var(--acc);font-weight:700}
+.board .empty{color:var(--sub);padding:8px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;word-break:keep-all}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
+nav h1{font-size:19px;line-height:1.35;margin:0 0 4px}nav .sub{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+.navday{font-size:12.5px;color:var(--sub);font-weight:700;letter-spacing:.04em;margin:18px 0 6px}
+nav a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+nav a:hover,nav a.on{background:var(--accbg)}nav a.on span{background:var(--acc);color:#fff}
+main{padding:36px 40px 120px;min-width:0}
+.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:8px}
+.hero h1{font-size:34px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}.hero p{margin:0;color:var(--sub);max-width:60ch}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.how b{display:block;margin-bottom:2px}
+.intro{padding:44px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:var(--bar)}
+.ipart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0 0 14px}
+.ipart h3{display:flex;gap:10px;align-items:center;font-size:19px;margin:0 0 8px}.ipart h3 span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;display:grid;place-items:center}
+.ipart h4{font-size:16px;margin:16px 0 4px}.ipart ul{margin:0;padding-left:20px;max-width:72ch}.ipart li{margin:4px 0}
+.ipart .lead{margin:0 0 12px;font-weight:700;max-width:68ch}.cmpwrap{overflow-x:auto}
+table.cmp{width:100%;min-width:560px;font-size:15.5px}table.cmp td:first-child{font-family:inherit;font-weight:700;white-space:nowrap}table.cmp td:nth-child(2){color:var(--sub);min-width:150px}
+.intro .src{color:var(--sub);font-size:13.5px;margin:6px 0 0}
+.lesson{padding:52px 0 8px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:0;color:var(--acc);font-weight:700;font-size:14px}
+h2{font-size:28px;margin:2px 0 14px;letter-spacing:-.01em}
+.goal{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:0 0 14px}.goal b{display:block;font-size:13px;color:var(--acc)}
+.steps{list-style:none;padding:0;margin:26px 0 0}
+.step{margin:0 0 34px}
+.txt{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+.txt p{margin:0;font-size:18px;max-width:64ch}
+.warn{margin:10px 0 0 42px;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:15.5px;max-width:64ch}
+.warn b{margin-right:8px}
+.shot{display:block;margin:14px 0 0 42px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;max-width:calc(100% - 42px)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.term{border-bottom:2px dotted var(--acc);cursor:help;border-radius:2px}.term:hover,.term:focus,.term.on{background:var(--accbg);outline:0}
+#tip{position:fixed;z-index:60;display:none;max-width:min(340px,calc(100vw - 24px));background:#22201c;color:#fff;font-size:15px;line-height:1.55;padding:10px 13px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);pointer-events:none}
+#tip b{display:block;font-size:13px;color:#ffb38a;margin-bottom:2px}
+.shot:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tablewrap{margin:8px 0 28px 42px;overflow-x:auto}h3{font-size:17px;margin:0 0 10px}
+table{border-collapse:collapse;font-size:16px;min-width:340px}th,td{border:1px solid var(--line);padding:8px 14px;text-align:left;background:#fff}th{background:#f3f0ea}
+td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:8px 0 40px}
+.check label{display:flex;gap:12px;align-items:center;padding:7px 0;font-size:17px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.check input:checked+span{color:var(--sub);text-decoration:line-through}
+.rescue{margin:10px 0 0;color:var(--sub);font-size:15px}
+.mission{background:#f1f6ff;border:2px solid #3b6fd8;border-radius:14px;padding:20px 22px;margin:8px 0 28px}
+.mission .mtag{margin:0;color:#2b55b0;font-weight:700;font-size:14px}.mission h3{font-size:21px;margin:2px 0 8px}.mission .mask{margin:0 0 12px;font-size:18px;max-width:64ch}
+.mission .mh{margin:0 0 4px;font-weight:700;font-size:15px}.mission ul,.mission ol{margin:0 0 6px;padding-left:22px;max-width:68ch}.mission li{margin:4px 0}
+.mission .shot{margin:12px 0 0;max-width:100%}.mission details{margin-top:12px;border-top:1px solid #c9d8f5;padding-top:10px}.mission summary{cursor:pointer;font-weight:700;color:#2b55b0}.mission details ol{margin-top:8px}
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 28px}.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bk b{display:block;margin:2px 0 4px}.bk p{margin:0;color:#3d3a35;font-size:15.5px}.lv{font-size:13px;letter-spacing:1px;color:#e8590c}
+@media (max-width:860px){.bank{grid-template-columns:1fr}}
+#zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(20,18,15,.82)}
+#zoom img{display:block;max-width:96vw;max-height:92vh;border-radius:10px;cursor:zoom-out}
+@media (max-width:860px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px}
+ nav .links{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}nav a{flex:none;white-space:nowrap;border:1px solid var(--line)}.navday{flex:none;align-self:center;margin:0 4px 0 8px}
+ main{padding:22px 16px 90px}.hero h1{font-size:26px}.how{grid-template-columns:1fr}h2{font-size:23px}
+ .shot,.warn,.tablewrap{margin-left:0;max-width:100%}.learn dl div{grid-template-columns:1fr;gap:2px}.bar .me,.bar .meter{display:none}.txt p{font-size:17px}}
+</style></head>
+<body>
+<div class="bar" role="status"><span class="dot"></span><span>접속 <b id="cnt">0</b>명</span>
+<div class="now"><span id="nowtxt"></span><div class="meter"><i id="fill"></i></div></div>
+<span class="me" id="me"></span><button type="button" id="open">전체 현황</button></div>
+<div class="wrap">
+<nav aria-label="교시 목록"><h1>노션으로 완성하는<br>취업 준비 시스템</h1><p class="sub">따라 하기 가이드 · 2일차</p><div class="links"><p class="navday">2일차 · 새로 배우는 것</p><a href="#d3-0"><span>1</span>AI에 노션 연결하기</a><a href="#d3-1"><span>2</span>프롬프트로 어제 만든 것 다시 만들기</a><a href="#d3-2"><span>3</span>AI에게 잘 시키는 법</a><a href="#d3-3"><span>4</span>취업 준비 페이지를 프롬프트로 만들기</a><a href="#d3-4"><span>5</span>AI와 함께하는 취업 준비</a><a href="#d3-5"><span>6</span>AI 답 확인하기와 발표</a><a href="#bank"><span>+</span>도전 과제 모음</a><p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a></div></nav>
+<main>
+<header class="hero"><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 사진을 누르면 크게 보입니다.</p></header>
+
+<section class="lesson" id="d3-0">
+<p class="eyebrow">2일차 · 1교시</p><h2>AI에 노션 연결하기</h2>
+<p class="goal"><b>이번 시간 목표</b>클로드나 챗GPT가 내 노션에 페이지를 만들고 고칠 수 있게 연결합니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">어제는 노션을 손으로 만들었습니다. 오늘은 AI에게 말로 시켜서 만듭니다. 그러려면 AI가 내 노션에 들어올 수 있게 한 번 연결해 주어야 합니다. 연결은 브라우저에서 하고, 따로 내려받는 것은 없습니다.</p><dl>
+<div><dt>커넥터</dt><dd>AI와 다른 서비스를 이어 주는 다리입니다. 클로드에서는 &#x27;플러그인&#x27; 메뉴 안에 있고, 챗GPT에서는 &#x27;설정&#x27;의 &#x27;플러그인&#x27;에 있습니다.</dd></div>
+<div><dt>연결</dt><dd>AI에게 내 노션을 읽고 쓸 권한을 주는 일입니다. 노션에 로그인해서 내가 직접 허용해야 이루어집니다.</dd></div>
+<div><dt>허용 범위</dt><dd>연결할 때 고른 페이지와 그 아래 페이지만 AI가 다룰 수 있습니다. 고르지 않은 페이지는 보지 못합니다.</dd></div>
+<div><dt>프롬프트</dt><dd>AI에게 시키는 말입니다. 채팅 칸에 입력하는 문장 전체를 가리킵니다.</dd></div>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num">1</span><p>브라우저에서 claude.ai 에 들어가 로그인합니다. 앱을 내려받지 않아도 됩니다. 챗GPT를 쓰는 분은 9번으로 갑니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">2</span><p>왼쪽 <span class="term" tabindex="0" role="button" data-tip="화면 왼쪽의 페이지 목록.">사이드바</span>에서 &#x27;플러그인&#x27;을 누릅니다. 사이드바가 접혀 있으면 왼쪽 위 네모 아이콘을 눌러 폅니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>검색 칸에 Notion 을 입력합니다. 아래 목록에서 &#x27;Notion · 커넥터 · 제작: Notion&#x27;을 누릅니다.</p></div>
+<p class="warn"><b>주의</b>이름이 비슷한 다른 항목이 함께 나옵니다. &#x27;제작: Notion&#x27;이라고 쓰인 것을 고릅니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-claude-search.jpg" alt="검색 칸에 Notion 을 입력합니다. 아래 목록에서 &#x27;Notion · 커넥터 · 제작: Notion&#x27;을 누릅니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">4</span><p>Notion 화면이 열립니다. 오른쪽 위 &#x27;추가&#x27;를 누릅니다. 이어서 아래쪽 &#x27;커넥터&#x27; 칸에 &#x27;연결되지 않음&#x27;이 보이면 그 옆의 &#x27;연결&#x27;을 누릅니다.</p></div>
+<p class="warn"><b>주의</b>이 가이드를 만든 계정은 이미 연결되어 있어서, &#x27;추가&#x27;와 &#x27;연결&#x27; 버튼은 다른 커넥터 화면에서 확인했습니다. 버튼 위치가 조금 다를 수 있습니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">5</span><p>노션 로그인 창이 뜹니다. 어제 쓴 노션 계정으로 로그인하고, 접근을 허용할지 묻는 화면에서 허용합니다. 페이지를 고르라고 하면 어제 만든 내 취업 준비 페이지를 포함해 고릅니다.</p></div>
+<p class="warn"><b>주의</b>여기서 허용하지 않은 페이지는 AI가 보지도 고치지도 못합니다. 나중에 노션의 설정에서 다시 바꿀 수 있습니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">6</span><p>연결이 끝나면 Notion 화면 오른쪽 위에 &#x27;추가됨&#x27;, 아래 &#x27;커넥터&#x27; 칸에 &#x27;연결됨&#x27;이 보입니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-claude-notion-detail.jpg" alt="연결이 끝나면 Notion 화면 오른쪽 위에 &#x27;추가됨&#x27;, 아래 &#x27;커넥터&#x27; 칸에 &#x27;연결됨&#x27;이 보입니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">7</span><p>왼쪽 사이드바에서 &#x27;새로 만들기&#x27;를 눌러 새 채팅을 엽니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">8</span><p>연결이 되었는지 확인합니다. 아래 프롬프트를 복사해 채팅 칸에 붙여 넣고 엔터를 누릅니다. 내 노션의 페이지 이름이 나오면 연결된 것입니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>내 노션에 어떤 페이지가 있는지 5개만 알려 줘.</pre></div>
+<p class="warn"><b>주의</b>AI가 노션을 쓰려고 할 때 허용할지 묻는 창이 뜨면, 내용을 읽고 허용합니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">9</span><p>챗GPT를 쓰는 분은 chatgpt.com 에 로그인한 뒤, 왼쪽 아래 내 이름을 눌러 &#x27;설정&#x27;을 엽니다. &#x27;플러그인&#x27;에서 Notion을 고르고 &#x27;연결&#x27;을 누릅니다. 노션에 로그인하고 허용합니다. 그다음 8번의 프롬프트로 확인합니다.</p></div>
+<p class="warn"><b>주의</b>챗GPT 쪽 화면은 이 가이드를 만들 때 직접 보지 못했습니다. OpenAI 도움말에 나온 순서입니다. 요금제에 따라 Notion이 보이지 않을 수 있습니다.</p>
+</li>
+</ol>
+<div class="tablewrap"><h3>연결이 안 될 때</h3><table><thead><tr><th>상황</th><th>이렇게 합니다</th></tr></thead><tbody>
+<tr><td>플러그인 목록에 Notion이 없다</td><td>요금제에 따라 보이지 않을 수 있습니다. 아래 &#x27;연결 없이 쓰는 방법&#x27;으로 따라옵니다.</td></tr>
+<tr><td>연결은 됐는데 내 페이지를 못 찾는다</td><td>노션 로그인 때 다른 계정으로 들어갔을 수 있습니다. 노션 왼쪽 위 워크스페이스 이름을 눌러 계정을 확인합니다.</td></tr>
+<tr><td>&#x27;한도에 도달했습니다&#x27;가 뜬다</td><td>무료 계정은 하루에 쓸 수 있는 양이 적습니다. 옆 사람 화면을 함께 보거나, 다른 AI로 이어 갑니다.</td></tr>
+<tr><td>연결 없이 쓰는 방법</td><td>AI에게 &#x27;표로 만들어 줘&#x27;라고 한 뒤, 답으로 나온 표를 끌어서 복사하고 노션 페이지에 붙여 넣습니다. 표가 그대로 들어옵니다. 표 오른쪽 위 메뉴에서 데이터베이스로 바꿀 수 있습니다.</td></tr>
+</tbody></table></div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-0-0"><span>AI 사이트에 로그인했다</span></label>
+<label><input type="checkbox" data-k="d3-0-1"><span>Notion을 찾아 연결했다 (또는 연결 없이 쓰는 방법을 확인했다)</span></label>
+<label><input type="checkbox" data-k="d3-0-2"><span>확인 프롬프트로 내 노션 페이지 이름이 나왔다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-1">
+<p class="eyebrow">2일차 · 2교시</p><h2>프롬프트로 어제 만든 것 다시 만들기</h2>
+<p class="goal"><b>이번 시간 목표</b>어제 다섯 시간 동안 손으로 만든 것을, 문장 네 개로 다시 만들어 봅니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">어제 만든 것을 다시 만들어 보는 이유는 두 가지입니다. 결과가 맞는지 내 눈으로 판단할 수 있고, 손으로 할 때와 시켜서 할 때의 차이를 알 수 있습니다. 어제 배운 낱말(속성, 보기, 관계형)을 알아야 AI에게 정확히 시킬 수 있습니다.</p><dl>
+<div><dt>이어서 말하기</dt><dd>한 채팅 안에서는 AI가 앞에서 한 일을 기억합니다. &#x27;방금 만든 데이터베이스에&#x27;처럼 이어서 시킬 수 있습니다.</dd></div>
+<div><dt>예시 자료</dt><dd>AI가 채워 넣는 기업, 날짜, 할 일은 지어낸 것입니다. 구조를 보기 위한 것이고 사실이 아닙니다.</dd></div>
+<div><dt>만든 위치</dt><dd>어디에 만들지 말하지 않으면 AI는 워크스페이스 맨 위에 나만 보는 페이지로 만듭니다. &#x27;○○ 페이지 안에 만들어 줘&#x27;라고 하면 그 안에 만듭니다.</dd></div>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num">1</span><p>새 채팅을 엽니다. 아래 프롬프트를 복사해 붙여 넣고 엔터를 누릅니다. 어제 4교시와 5교시에 만든 입사 지원 현황을 한 번에 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션에 &#x27;입사 지원 현황 (AI 연습)&#x27;이라는 데이터베이스를 새로 만들어 줘. 속성은 기업명(제목), 지원 직무(텍스트), 산업(선택), 진행 상태(상태: 관심 기업, 서류 준비, 지원 완료, 면접, 합격, 불합격), 마감일(날짜)로 하고, 예시 기업 5곳을 넣어 줘. 다 만들면 링크를 알려 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">2</span><p>AI가 &#x27;Notion 사용함&#x27;이라고 표시하며 일합니다. 30초쯤 기다리면 무엇을 만들었는지와 링크를 알려 줍니다.</p></div>
+<p class="warn"><b>주의</b>AI가 알아서 정한 것이 있으면 답에 쓰여 있습니다. 끝까지 읽어 봅니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-claude-result.jpg" alt="AI가 &#x27;Notion 사용함&#x27;이라고 표시하며 일합니다. 30초쯤 기다리면 무엇을 만들었는지와 링크를 알려 줍니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>링크를 눌러 노션에서 엽니다. <span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span> 다섯 개와 기업 다섯 곳이 들어 있습니다.</p></div>
+<p class="warn"><b>주의</b>예시 기업의 직무와 마감일은 AI가 지어낸 것입니다. 실제 채용 공고가 아닙니다.</p>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-notion-table.jpg" alt="링크를 눌러 노션에서 엽니다. 속성 다섯 개와 기업 다섯 곳이 들어 있습니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">4</span><p>채팅으로 돌아와 이어서 입력합니다. 어제 5교시에 추가한 보드와 캘린더를 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>방금 만든 데이터베이스에 보기를 두 개 추가해 줘. 진행 상태별로 나뉘는 보드 보기 &#x27;진행 단계 보드&#x27;와, 마감일 기준 캘린더 보기 &#x27;채용 일정 캘린더&#x27;.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">5</span><p>노션을 새로 고칩니다. 보기 세 개가 나란히 보입니다. &#x27;진행 단계 보드&#x27;를 눌러 봅니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-notion-board.jpg" alt="노션을 새로 고칩니다. 보기 세 개가 나란히 보입니다. &#x27;진행 단계 보드&#x27;를 눌러 봅니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">6</span><p>이어서 입력합니다. 어제 2일차 2교시에 만든 준비 업무 표와 <span class="term" tabindex="0" role="button" data-tip="두 데이터베이스의 줄을 서로 잇는 속성.">관계형</span> 연결을 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>&#x27;준비 업무 (AI 연습)&#x27; 데이터베이스를 하나 더 만들어 줘. 속성은 할 일(제목), 기한(날짜), 완료(체크박스), 유형(선택: 서류, 면접, 조사). 그리고 &#x27;입사 지원 현황 (AI 연습)&#x27;과 양방향 관계형으로 이어서 &#x27;지원 기업&#x27; 속성을 만들고, 기업마다 할 일을 하나씩 모두 5개 넣어 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">7</span><p>노션에서 &#x27;준비 업무 (AI 연습)&#x27;을 엽니다. 할 일마다 &#x27;지원 기업&#x27;이 이어져 있습니다. &#x27;입사 지원 현황 (AI 연습)&#x27;에도 &#x27;준비 업무&#x27; 열이 생겼습니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">8</span><p>이어서 입력합니다. 어제 2일차 4교시에 만든 대시보드를 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>&#x27;My Career Dashboard (AI 연습)&#x27;이라는 페이지를 새로 만들어 줘. 맨 위에는 이 페이지를 쓰는 방법을 두 줄로 넣고, 그 아래에 &#x27;준비 업무 (AI 연습)&#x27;을 완료하지 않은 것만 보이는 표로, &#x27;입사 지원 현황 (AI 연습)&#x27;을 진행 상태별 보드로 불러와 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">9</span><p>노션에서 대시보드를 엽니다. 완료하지 않은 할 일만 보이는 표와, 진행 상태별 보드가 들어 있습니다.</p></div>
+<button class="shot" type="button" aria-label="사진 크게 보기"><img loading="lazy" src="img/ai-notion-dashboard.jpg" alt="노션에서 대시보드를 엽니다. 완료하지 않은 할 일만 보이는 표와, 진행 상태별 보드가 들어 있습니다."></button>
+</li>
+<li class="step"><div class="txt"><span class="num">10</span><p>어제 손으로 만든 것과 나란히 놓고 비교합니다. 속성 이름, 진행 상태 단계, 보기 개수가 같은지 봅니다. 다른 곳이 있으면 채팅에서 &#x27;○○을 ○○으로 고쳐 줘&#x27;라고 시킵니다.</p></div>
+<p class="warn"><b>주의</b>같은 프롬프트를 넣어도 사람마다 결과가 조금씩 다릅니다. AI는 매번 같은 답을 내지 않습니다.</p>
+</li>
+</ol>
+<div class="mission"><p class="mtag">미션 · 15분</p><h3>내 말로 하나 더 시키기</h3><p class="mask">프롬프트를 복사하지 않고, 내 말로 직접 써서 하나를 더 만듭니다. &#x27;입사 지원 현황 (AI 연습)&#x27;에 무엇이든 한 가지를 더하게 시킵니다.</p>
+<p class="mh">완성하면 이렇게 보입니다</p><ul><li>내가 쓴 프롬프트로 노션이 실제로 바뀌었습니다.</li><li>무엇이 바뀌었는지 노션에서 직접 확인했습니다.</li></ul>
+<details><summary>막히면 눌러서 힌트 보기</summary><ol><li>예: 마감일이 가까운 순서로 정렬된 표 보기를 하나 더 만들어 줘.</li><li>예: 기업 다섯 곳 가운데 불합격인 곳은 지워 줘.</li><li>예: &#x27;공고 링크&#x27;라는 URL 속성을 추가해 줘.</li></ol></details>
+</div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-1-0"><span>프롬프트로 입사 지원 현황을 만들었다</span></label>
+<label><input type="checkbox" data-k="d3-1-1"><span>보드와 캘린더 보기를 추가했다</span></label>
+<label><input type="checkbox" data-k="d3-1-2"><span>준비 업무를 만들어 관계형으로 이었다</span></label>
+<label><input type="checkbox" data-k="d3-1-3"><span>대시보드를 만들었다</span></label>
+<label><input type="checkbox" data-k="d3-1-4"><span>어제 만든 것과 비교해 봤다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-2">
+<p class="eyebrow">2일차 · 3교시</p><h2>AI에게 잘 시키는 법</h2>
+<p class="goal"><b>이번 시간 목표</b>같은 일을 시켜도 결과가 달라지는 이유를 알고, 프롬프트 쓰는 요령 다섯 가지를 익힙니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">AI는 말한 만큼만 알아듣습니다. 짧게 시키면 빈 곳을 AI가 알아서 채우고, 그 결과는 내 생각과 다를 수 있습니다. 회사에서 일을 맡길 때와 같습니다. 누가, 왜, 무엇을, 어떤 모양으로 원하는지 말해 줄수록 결과가 좋아집니다.</p><dl>
+<div><dt>구체적으로</dt><dd>&#x27;가계부&#x27;보다 &#x27;속성 다섯 개와 예시 여덟 건이 있는 12월 가계부&#x27;가 낫습니다.</dd></div>
+<div><dt>한 번에 하나씩</dt><dd>길고 복잡한 일은 나누어 시킵니다. 표를 만들고, 확인하고, 보기를 추가합니다.</dd></div>
+<div><dt>고쳐 가며</dt><dd>첫 결과가 완성본이 아닙니다. 이어서 말해 고치는 것이 보통입니다.</dd></div>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num">1</span><p>새 채팅을 엽니다. 먼저 짧게 시켜 봅니다. 아래를 그대로 입력합니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>가계부 만들어 줘.</pre></div>
+<p class="warn"><b>주의</b>AI가 무엇을 만들지 되묻거나, 알아서 정해서 만듭니다. 어느 쪽이든 내가 원한 것과 다를 수 있습니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">2</span><p>결과를 봅니다. <span class="term" tabindex="0" role="button" data-tip="표의 열. 자료마다 기록할 항목입니다.">속성</span>이 무엇인지, 예시가 몇 건인지, 어디에 만들었는지를 AI가 정했습니다. 옆 사람 결과와 비교하면 서로 다릅니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>새 채팅을 열고 이번에는 자세히 시킵니다. 아래를 복사해 넣습니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>너는 노션을 잘 다루는 정리 전문가야. 나는 취업 준비 중이라 한 달 생활비를 80만 원 안에서 쓰려고 해.
+노션에 &#x27;12월 가계부&#x27; 데이터베이스를 만들어 줘.
+- 속성: 내용(제목), 금액(숫자, 원), 분류(선택: 식비, 교통, 통신, 자기 계발, 기타), 날짜(날짜), 결제 수단(선택: 카드, 현금)
+- 예시 지출 8건을 넣어 줘. 금액은 현실적인 값으로.
+- 분류별로 나뉘는 보드 보기를 하나 추가해 줘.
+만든 뒤에는 무엇을 만들었는지 세 줄로 알려 주고, 내가 직접 확인해야 할 것을 따로 알려 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">4</span><p>결과를 봅니다. 내가 정한 속성과 보기가 그대로 들어갔습니다. 옆 사람 결과와 비교하면 이번에는 거의 같습니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">5</span><p>두 프롬프트의 차이를 아래 &#x27;프롬프트 요령 다섯 가지&#x27; 표에서 하나씩 찾아봅니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">6</span><p>결과가 마음에 들지 않으면 새로 시키지 않고 이어서 말합니다. 예: &#x27;분류에 경조사를 추가해 줘&#x27;, &#x27;예시는 모두 지워 줘&#x27;. 한 번에 완성하려고 하지 않습니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">7</span><p>시킨 일이 끝나면 꼭 노션에서 직접 열어 확인합니다. AI가 &#x27;만들었습니다&#x27;라고 해도, 실제로 어떻게 보이는지는 내가 봐야 압니다.</p></div>
+<p class="warn"><b>주의</b>AI는 틀린 내용도 자신 있게 말합니다. 확인은 시킨 사람의 일입니다.</p>
+</li>
+</ol>
+<div class="tablewrap"><h3>프롬프트 요령 다섯 가지</h3><table><thead><tr><th>요령</th><th>뜻</th><th>위 프롬프트에서</th></tr></thead><tbody>
+<tr><td>역할을 준다</td><td>어떤 전문가처럼 답할지 정해 줍니다.</td><td>너는 노션을 잘 다루는 정리 전문가야.</td></tr>
+<tr><td>상황을 알려 준다</td><td>내가 누구이고 왜 필요한지 말합니다.</td><td>취업 준비 중이라 한 달 생활비를 80만 원 안에서 쓰려고 해.</td></tr>
+<tr><td>원하는 모양을 정한다</td><td>이름, 항목, 개수를 구체적으로 말합니다.</td><td>속성: 내용(제목), 금액(숫자, 원), 분류(선택: …)</td></tr>
+<tr><td>하지 말 것을 말한다</td><td>넣지 말아야 할 것, 지어내면 안 되는 것을 말합니다.</td><td>금액은 현실적인 값으로.</td></tr>
+<tr><td>확인을 시킨다</td><td>무엇을 했는지 정리하게 하고, 내가 볼 것을 묻습니다.</td><td>내가 직접 확인해야 할 것을 따로 알려 줘.</td></tr>
+</tbody></table></div>
+<div class="mission"><p class="mtag">미션 · 20분</p><h3>내 주제로 프롬프트 쓰기</h3><p class="mask">내 생활에서 관리하고 싶은 것 하나를 골라, 요령 다섯 가지를 모두 넣은 프롬프트를 직접 씁니다. 독서 기록, 자격증 준비, 운동 기록, 여행 계획 무엇이든 됩니다. 써서 실행하고, 노션에서 확인합니다.</p>
+<p class="mh">완성하면 이렇게 보입니다</p><ul><li>프롬프트에 역할, 상황, 원하는 모양, 하지 말 것, 확인이 모두 들어 있습니다.</li><li>노션에 데이터베이스가 만들어졌고, 속성이 내가 정한 대로입니다.</li><li>한 번 이상 이어서 말해 고쳤습니다.</li></ul>
+<details><summary>막히면 눌러서 힌트 보기</summary><ol><li>먼저 &#x27;한 줄에 무엇을 기록할지&#x27;를 정합니다. 책 한 권, 시험 하나, 운동 하루.</li><li>속성은 네 개에서 여섯 개가 적당합니다. 속성마다 유형(날짜, 선택, 숫자)을 괄호로 써 줍니다.</li><li>프롬프트는 메모장에 먼저 써 두면 고쳐 쓰기 좋습니다.</li></ol></details>
+</div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-2-0"><span>짧은 프롬프트와 자세한 프롬프트의 결과를 비교했다</span></label>
+<label><input type="checkbox" data-k="d3-2-1"><span>요령 다섯 가지를 표에서 확인했다</span></label>
+<label><input type="checkbox" data-k="d3-2-2"><span>내 주제로 프롬프트를 써서 실행했다</span></label>
+<label><input type="checkbox" data-k="d3-2-3"><span>이어서 말해 한 번 이상 고쳤다</span></label>
+<label><input type="checkbox" data-k="d3-2-4"><span>노션에서 결과를 직접 확인했다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-3">
+<p class="eyebrow">2일차 · 4교시</p><h2>취업 준비 페이지를 프롬프트로 만들기</h2>
+<p class="goal"><b>이번 시간 목표</b>경험 정리, 자기소개서, 면접 질문을 관리하는 데이터베이스 세 개를 만들고 서로 잇습니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">자기소개서 문항은 기업마다 다르지만 답의 재료는 내 경험입니다. 경험을 먼저 모아 두고, 문항과 면접 질문을 그 경험에 이어 두면 지원할 때마다 처음부터 떠올리지 않아도 됩니다. 표의 틀은 AI가 만들고, 내용은 내가 채웁니다.</p><dl>
+<div><dt>경험 정리</dt><dd>지금까지 한 일을 한 줄에 하나씩 모아 둔 표입니다. 자기소개서와 면접이 모두 여기서 재료를 가져갑니다.</dd></div>
+<div><dt>상황·과제·행동·결과</dt><dd>경험을 쓰는 틀입니다. 어떤 상황에서, 무엇을 해야 했고, 내가 무엇을 했으며, 어떻게 되었는지를 순서대로 씁니다.</dd></div>
+<div><dt>문항 하나가 한 줄</dt><dd>기업 하나가 아니라 문항 하나를 한 줄로 둡니다. 비슷한 문항끼리 모아 볼 수 있습니다.</dd></div>
+<div><dt>지어내지 않게 하기</dt><dd>AI는 빈 곳을 그럴듯하게 채웁니다. &#x27;말하지 않은 내용은 지어내지 마&#x27;라고 꼭 넣습니다.</dd></div>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num">1</span><p>새 채팅을 엽니다. 먼저 경험을 모아 둘 표를 만듭니다. 자기소개서와 면접의 재료가 되는 표입니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션에 &#x27;경험 정리&#x27; 데이터베이스를 만들어 줘. 한 줄에 내 경험 하나를 기록할 거야.
+- 속성: 경험(제목), 기간(날짜), 분류(선택: 아르바이트, 동아리, 프로젝트, 교육, 대외 활동), 역량(다중 선택: 소통, 협업, 책임감, 문제 해결, 꼼꼼함, 끈기), 한 줄 성과(텍스트)
+- 분류별 보드 보기를 하나 추가해 줘.
+- 예시는 넣지 마. 내 경험은 내가 말해 줄게.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">2</span><p>내 경험을 하나 넣습니다. 아래 프롬프트의 괄호 부분을 지우고 내 경험을 세 문장 이상 입력해서 보냅니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>내 경험을 말해 줄게. 이걸 &#x27;경험 정리&#x27;에 한 줄로 넣고, 그 페이지 본문에 상황, 과제, 행동, 결과 네 제목으로 나누어 정리해 줘. 내가 말하지 않은 내용은 지어내지 말고, 빠진 부분은 나에게 질문해 줘.
+
+경험: (여기에 내 경험을 세 문장 이상으로 입력합니다. 예: 2년 동안 주말마다 카페에서 일했다. 디저트가 잘 안 팔려서 손님에게 이유를 물어봤고, 작은 크기를 음료와 묶어 팔자고 제안했다. 한 달 뒤 판매가 하루 12개에서 21개로 늘었다.)</pre></div>
+<p class="warn"><b>주의</b>AI가 질문하면 답합니다. 내가 말하지 않은 숫자나 사실을 AI가 채워 넣었으면 지우게 합니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>노션에서 &#x27;경험 정리&#x27;를 열어, 방금 넣은 경험을 엽니다. 본문이 상황, 과제, 행동, 결과로 나뉘어 있는지 봅니다. 사실과 다른 곳은 직접 고칩니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">4</span><p>같은 방법으로 경험을 두 개 더 넣습니다. 모두 세 개가 되게 합니다. 아르바이트, 조별 과제, 동아리, 혼자 한 공부도 경험입니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">5</span><p>자기소개서를 관리할 표를 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션에 &#x27;자기소개서&#x27; 데이터베이스를 만들어 줘. 한 줄에 문항 하나를 기록할 거야.
+- 속성: 문항(제목), 유형(선택: 지원 동기, 성장 과정, 직무 역량, 성격의 장단점, 입사 후 포부), 작성 상태(상태), 글자 수 제한(숫자), 답변(텍스트)
+- &#x27;경험 정리&#x27;와 양방향 관계형으로 이어서 &#x27;쓴 경험&#x27; 속성을 만들어 줘.
+- 수식 속성 &#x27;쓴 글자 수&#x27;를 추가해서 답변의 글자 수가 자동으로 나오게 해 줘.
+- 문항은 지원 동기, 직무 역량, 성격의 장단점 세 개를 넣고 글자 수 제한은 500으로 해 줘. 답변은 비워 둬.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">6</span><p>노션에서 &#x27;자기소개서&#x27;를 엽니다. 문항 세 개가 있고, &#x27;쓴 경험&#x27;과 &#x27;쓴 글자 수&#x27; 열이 있는지 봅니다. 답변 칸에 아무 글이나 입력해 보면 글자 수가 바뀝니다.</p></div>
+<p class="warn"><b>주의</b>글자 수가 나오지 않으면 채팅에서 &#x27;쓴 글자 수 수식이 동작하지 않아. 다시 확인해 줘&#x27;라고 말합니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">7</span><p>면접 질문을 모을 표를 만듭니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션에 &#x27;면접 질문&#x27; 데이터베이스를 만들어 줘.
+- 속성: 질문(제목), 유형(선택: 인성, 직무, 상황, 마무리), 준비 상태(상태)
+- &#x27;경험 정리&#x27;와 양방향 관계형으로 이어서 &#x27;쓸 경험&#x27; 속성을 만들어 줘.
+- 신입 지원자가 자주 받는 질문 10개를 유형별로 고르게 넣어 줘. 답변은 넣지 마.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">8</span><p>노션에서 &#x27;면접 질문&#x27;을 엽니다. 질문 열 개가 유형별로 들어 있습니다. 나에게 맞지 않는 질문은 지우고, 받고 싶지 않은 질문을 하나 직접 추가합니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">9</span><p>세 표를 대시보드에 모읍니다. 채팅에 직접 써서 시킵니다. 예: &#x27;My Career Dashboard (AI 연습)&#x27; 아래쪽에 자기소개서를 작성 상태별 보드로, 면접 질문을 준비 상태별 보드로 불러와 줘.</p></div>
+</li>
+</ol>
+<div class="mission"><p class="mtag">미션 · 20분</p><h3>경험 다섯 개 채우기</h3><p class="mask">경험 정리에 경험을 두 개 더 넣어 모두 다섯 개를 만듭니다. 이번에는 AI에게 시키지 않고, 노션에서 직접 한 줄을 만들어 입력해도 됩니다. 어느 쪽이 빠른지 비교해 봅니다.</p>
+<p class="mh">완성하면 이렇게 보입니다</p><ul><li>경험 정리에 다섯 줄이 있고, 줄마다 분류와 역량이 들어 있습니다.</li><li>본문의 상황, 과제, 행동, 결과가 모두 내가 실제로 한 일입니다.</li><li>AI가 지어낸 숫자가 남아 있지 않습니다.</li></ul>
+<details><summary>막히면 눌러서 힌트 보기</summary><ol><li>떠오르지 않으면 AI에게 &#x27;내 경험을 떠올릴 수 있게 질문 다섯 개를 해 줘&#x27;라고 시킵니다.</li><li>결과에 숫자가 없으면 달라진 점을 구체적으로 씁니다.</li></ol></details>
+</div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-3-0"><span>&#x27;경험 정리&#x27;를 만들고 내 경험을 넣었다</span></label>
+<label><input type="checkbox" data-k="d3-3-1"><span>&#x27;자기소개서&#x27;를 만들어 경험과 이었다</span></label>
+<label><input type="checkbox" data-k="d3-3-2"><span>&#x27;면접 질문&#x27;을 만들었다</span></label>
+<label><input type="checkbox" data-k="d3-3-3"><span>세 표를 대시보드에 모았다</span></label>
+<label><input type="checkbox" data-k="d3-3-4"><span>AI가 지어낸 내용이 없는지 확인했다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-4">
+<p class="eyebrow">2일차 · 5교시</p><h2>AI와 함께하는 취업 준비</h2>
+<p class="goal"><b>이번 시간 목표</b>기업 조사, 자기소개서 다듬기, 모의 면접에 AI를 쓰고, 결과를 노션에 남깁니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">AI는 조사하고, 초안을 쓰고, 약한 곳을 짚고, 면접 상대가 되어 줄 수 있습니다. 다만 내 경험을 대신 가질 수는 없습니다. 재료는 내가 주고, 판단과 마지막 문장은 내가 합니다.</p><dl>
+<div><dt>초안</dt><dd>처음 써 보는 글입니다. 그대로 내는 글이 아니라 고치기 위한 글입니다.</dd></div>
+<div><dt>점검 시키기</dt><dd>AI에게 대신 써 달라고 하는 것보다, 내 글의 약한 곳을 짚어 달라고 하는 편이 내 글이 됩니다.</dd></div>
+<div><dt>모의 면접</dt><dd>AI에게 면접관 역할을 주고 한 번에 한 질문씩 묻게 합니다. 실제 면접 전에 말해 보는 연습이 됩니다.</dd></div>
+</dl></div>
+<h3 class="follow">따라 하기</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num">1</span><p>관심 기업 한 곳과 직무를 정합니다. 아래 프롬프트의 괄호를 내 것으로 바꿔서 보냅니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>(기업 이름)의 (직무)에 지원하려고 해. 이 회사에 대해 아래 세 가지를 정리해 줘.
+1. 주요 사업과 제품
+2. 최근 1년 안의 소식 세 가지
+3. 이 직무에서 중요하게 볼 만한 역량
+확실하지 않은 내용은 &#x27;확인 필요&#x27;라고 표시하고, 내가 직접 확인할 수 있게 어디서 찾으면 되는지 알려 줘. 정리한 내용은 노션 &#x27;입사 지원 현황 (AI 연습)&#x27;에서 이 기업의 페이지 본문에 넣어 줘. 그 기업이 표에 없으면 새로 추가해 줘.</pre></div>
+<p class="warn"><b>주의</b>AI가 말한 기업 정보에는 틀린 내용이 섞일 수 있습니다. 6교시에 확인하는 방법을 다룹니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">2</span><p>노션에서 그 기업의 페이지를 열어 정리된 내용을 봅니다. &#x27;확인 필요&#x27;라고 표시된 곳을 찾아 둡니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>자기소개서 초안을 만듭니다. 내 경험 정리에 있는 내용만 쓰게 시킵니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>노션 &#x27;경험 정리&#x27;에 있는 내 경험만 써서, &#x27;자기소개서&#x27;의 &#x27;직무 역량&#x27; 문항 답변 초안을 500자 안으로 써 줘.
+- 첫 문장에 결론을 쓰고, 상황, 과제, 행동, 결과 순서로 써 줘.
+- 경험 정리에 없는 사실이나 숫자는 지어내지 마. 필요한데 없는 내용은 나에게 질문해 줘.
+- 초안은 노션에 넣지 말고 여기에 먼저 보여 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">4</span><p>초안을 읽습니다. 내가 하지 않은 일이나 모르는 숫자가 들어 있으면 그 문장을 지우게 합니다.</p></div>
+<p class="warn"><b>주의</b>AI가 쓴 글을 그대로 내지 않습니다. 사실과 다르면 면접에서 바로 드러나고, 많은 기업이 AI로 쓴 글을 걸러 냅니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">5</span><p>초안의 약한 곳을 AI에게 짚게 합니다. 고쳐 쓰는 일은 내가 합니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>방금 초안에서 고칠 곳을 세 가지만 짚어 줘. 누가 써도 똑같을 것 같은 문장, 근거 없이 좋다고만 한 문장, 너무 긴 문장을 찾아 줘. 고친 문장을 대신 써 주지는 말고, 어디가 왜 약한지만 알려 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">6</span><p>짚어 준 세 곳을 내 말로 고칩니다. 메모장이나 노션에서 직접 고칩니다. 소리 내어 한 번 읽어 봅니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">7</span><p>다 고친 답변을 노션에 넣습니다. 직접 붙여 넣어도 되고, 아래 프롬프트로 시켜도 됩니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>내가 고친 최종 답변을 붙여 줄게. 이걸 노션 &#x27;자기소개서&#x27;의 &#x27;직무 역량&#x27; 문항 답변 칸에 넣고, 작성 상태를 진행 중으로, 쓴 경험에 해당 경험을 이어 줘.
+
+최종 답변: (여기에 붙여 넣습니다)</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">8</span><p>모의 면접을 합니다. 괄호를 내 기업과 직무로 바꿔서 보냅니다. 질문이 나오면 채팅으로 답합니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>너는 (기업 이름) (직무) 신입 채용 면접관이야. 노션 &#x27;면접 질문&#x27;에 있는 질문 가운데 세 개를 골라 한 번에 하나씩 물어봐 줘. 내가 답하면 좋았던 점 하나와 고칠 점 하나를 짧게 말해 주고 다음 질문으로 넘어가 줘. 세 개가 끝나면 전체 평가를 다섯 줄로 정리하고, 그 내용을 노션에 &#x27;모의 면접 기록 (오늘 날짜)&#x27;이라는 페이지로 저장해 줘.</pre></div>
+<p class="warn"><b>주의</b>말로 답하고 싶으면 채팅 칸의 마이크를 누릅니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">9</span><p>끝나면 노션에 &#x27;모의 면접 기록&#x27; 페이지가 생깁니다. 열어서 고칠 점을 확인하고, 답하기 어려웠던 질문을 &#x27;면접 질문&#x27;에 추가합니다.</p></div>
+</li>
+</ol>
+<div class="mission"><p class="mtag">미션 · 15분</p><h3>짝과 서로 면접관 되기</h3><p class="mask">옆 사람과 짝을 짓습니다. 상대의 &#x27;면접 질문&#x27; 표에서 질문 두 개를 골라 직접 묻고 듣습니다. AI와 할 때와 사람과 할 때 무엇이 다른지 한 가지씩 말합니다.</p>
+<p class="mh">완성하면 이렇게 보입니다</p><ul><li>서로 질문 두 개씩을 묻고 답했습니다.</li><li>AI 면접과 다른 점을 한 가지 말했습니다.</li></ul>
+<details><summary>막히면 눌러서 힌트 보기</summary><ol><li>답은 1분 안에 끝냅니다.</li><li>질문하는 사람은 유형이 다른 질문을 고릅니다.</li></ol></details>
+</div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-4-0"><span>기업 조사를 시키고 노션에 저장했다</span></label>
+<label><input type="checkbox" data-k="d3-4-1"><span>내 경험만으로 자기소개서 초안을 만들었다</span></label>
+<label><input type="checkbox" data-k="d3-4-2"><span>약한 곳을 짚게 하고 내 말로 고쳤다</span></label>
+<label><input type="checkbox" data-k="d3-4-3"><span>모의 면접을 하고 기록을 남겼다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section><section class="lesson" id="d3-5">
+<p class="eyebrow">2일차 · 6교시</p><h2>AI 답 확인하기와 발표</h2>
+<p class="goal"><b>이번 시간 목표</b>AI가 한 일을 그대로 믿지 않고 확인하는 방법을 익히고, 오늘 만든 것을 발표합니다.</p>
+<div class="learn"><h3>먼저 알고 가기</h3><p class="why">AI를 잘 쓰는 사람은 AI가 한 일을 확인하는 사람입니다. 회사에서도 AI로 만든 결과를 그대로 내면 책임은 낸 사람이 집니다. 확인하는 습관이 AI 활용 능력의 절반입니다.</p><dl>
+<div><dt>그럴듯한 오답</dt><dd>AI는 모르는 것도 아는 것처럼 답할 때가 있습니다. 문장이 매끄럽다고 사실인 것은 아닙니다.</dd></div>
+<div><dt>출처 확인</dt><dd>숫자, 날짜, 회사 이름, 제도 이름은 원래 자료에서 다시 찾아봅니다.</dd></div>
+<div><dt>권한 관리</dt><dd>연결은 언제든 끊을 수 있습니다. 쓰지 않는 연결은 끊어 둡니다.</dd></div>
+</dl></div>
+<h3 class="follow">하는 순서</h3>
+<ol class="steps">
+<li class="step"><div class="txt"><span class="num">1</span><p>5교시에 기업 조사를 한 채팅으로 돌아갑니다. 아래를 이어서 입력합니다.</p></div>
+<div class="prompt"><button type="button" class="cp">복사</button><pre>방금 정리해 준 기업 정보에서 사실인지 내가 직접 확인해야 하는 문장을 모두 골라서, 문장마다 어디서 확인하면 되는지 알려 줘.</pre></div>
+</li>
+<li class="step"><div class="txt"><span class="num">2</span><p>AI가 골라 준 문장 가운데 두 개를 직접 확인합니다. 기업 홈페이지, 채용 공고, 뉴스 기사에서 찾아봅니다. 어제 받은 &#x27;취업 준비 사이트 모음&#x27;을 써도 됩니다.</p></div>
+<p class="warn"><b>주의</b>확인해 보니 틀린 내용이면 노션에서 그 문장을 지우거나 고칩니다.</p>
+</li>
+<li class="step"><div class="txt"><span class="num">3</span><p>아래 &#x27;지킬 것 다섯 가지&#x27; 표를 읽습니다. 취업 준비에 AI를 쓸 때 지킬 선입니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">4</span><p>오늘 만든 &#x27;(AI 연습)&#x27; 페이지를 정리합니다. 계속 쓸 것은 이름에서 &#x27;(AI 연습)&#x27;을 지우고, 쓰지 않을 것은 휴지통으로 옮깁니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">5</span><p>연결을 끊고 싶으면 AI 사이트의 &#x27;플러그인&#x27;에서 Notion을 열어 연결을 해제합니다. 계속 쓸 분은 그대로 둡니다.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">6</span><p>발표를 준비합니다. 2분 동안 세 가지를 말합니다. ① 오늘 AI로 만든 것 가운데 가장 쓸모 있는 것 ② AI가 틀리거나 지어낸 것을 발견한 경우 ③ 수업이 끝난 뒤 가장 먼저 해 볼 것.</p></div>
+</li>
+<li class="step"><div class="txt"><span class="num">7</span><p>한 사람씩 화면을 보여 주며 발표합니다.</p></div>
+</li>
+</ol>
+<div class="tablewrap"><h3>지킬 것 다섯 가지</h3><table><thead><tr><th>지킬 것</th><th>이유</th></tr></thead><tbody>
+<tr><td>AI가 쓴 자기소개서를 그대로 내지 않습니다.</td><td>내 경험이 아닌 내용이 들어가면 면접에서 답하지 못합니다. 초안과 점검에만 쓰고, 문장은 내 말로 씁니다.</td></tr>
+<tr><td>기업 정보와 숫자는 직접 확인합니다.</td><td>AI는 없는 사실도 그럴듯하게 말합니다. 지원 동기에 틀린 정보를 쓰면 감점입니다.</td></tr>
+<tr><td>주민등록번호, 계좌, 비밀번호는 입력하지 않습니다.</td><td>AI에 입력한 내용은 서비스 회사의 서버로 갑니다. 꼭 필요한 정보만 넣습니다.</td></tr>
+<tr><td>연결을 허용할 페이지를 골라서 줍니다.</td><td>허용한 페이지는 AI가 읽고 고칠 수 있습니다. 필요한 페이지만 허용합니다.</td></tr>
+<tr><td>AI가 한 일은 노션에서 직접 열어 봅니다.</td><td>&#x27;만들었습니다&#x27;라는 답과 실제 결과가 다를 때가 있습니다.</td></tr>
+</tbody></table></div>
+<div class="check"><h3>여기까지 되었습니까?</h3>
+<label><input type="checkbox" data-k="d3-5-0"><span>AI 답에서 확인할 문장을 골라 두 개를 직접 확인했다</span></label>
+<label><input type="checkbox" data-k="d3-5-1"><span>지킬 것 다섯 가지를 읽었다</span></label>
+<label><input type="checkbox" data-k="d3-5-2"><span>연습용 페이지를 정리했다</span></label>
+<label><input type="checkbox" data-k="d3-5-3"><span>2분 발표를 했다</span></label>
+<p class="rescue">다 했으면 모두 체크해 주시기 바랍니다. 위쪽 띠에 반영됩니다.</p></div>
+</section>
+<section class="intro" id="bank"><p class="eyebrow">2일차 · 빨리 끝낸 사람</p><h2>도전 과제 모음</h2><p class="goal"><b>쓰는 방법</b>교시가 일찍 끝나면 여기서 하나를 골라서 합니다. 방법은 알려 드리지 않습니다. 별이 많을수록 어렵습니다.</p><div class="bank"><div class="bk"><span class="lv">★</span><b>예시를 내 자료로 바꾸기</b><p>AI가 넣은 예시 기업 다섯 곳을 내가 실제로 관심 있는 기업으로 바꾸게 시킵니다. 기업 이름은 내가 알려 줍니다.</p></div><div class="bk"><span class="lv">★</span><b>보기 하나 더 시키기</b><p>&#x27;입사 지원 현황 (AI 연습)&#x27;에 마감일이 가까운 순서로 정렬된 표 보기를 하나 더 만들게 시킵니다.</p></div><div class="bk"><span class="lv">★</span><b>연결 없이 표 옮기기</b><p>AI에게 &#x27;이번 주 취업 준비 계획을 요일별 표로 만들어 줘&#x27;라고 한 뒤, 답으로 나온 표를 복사해 노션 페이지에 붙여 넣습니다.</p></div><div class="bk"><span class="lv">★★</span><b>자격증 표 만들기</b><p>자격증·어학 성적을 관리하는 데이터베이스를 프롬프트로 만듭니다. 취득일, 만료일, 상태가 들어가게 내가 속성을 정해서 시킵니다.</p></div><div class="bk"><span class="lv">★★</span><b>주간 계획 페이지</b><p>월요일부터 금요일까지 할 일 목록이 있는 &#x27;이번 주 계획&#x27; 페이지를 만들게 시킵니다. 내 일정을 알려 주고 그에 맞게 짜게 합니다.</p></div><div class="bk"><span class="lv">★★</span><b>긴 글 요약해서 저장하기</b><p>채용 공고 글을 복사해 AI에게 주고, 자격 요건과 우대 사항만 뽑아 그 기업의 노션 페이지에 넣게 시킵니다.</p></div><div class="bk"><span class="lv">★★</span><b>어제 만든 페이지 점검 시키기</b><p>어제 손으로 만든 내 취업 준비 페이지를 AI에게 읽게 하고, 빠진 것이나 고치면 좋을 곳을 세 가지 말하게 합니다. 고치는 것은 내가 정합니다.</p></div><div class="bk"><span class="lv">★★★</span><b>한 번도 쓰지 않은 경험 찾기</b><p>AI에게 경험 정리와 자기소개서를 읽게 하고, 어느 문항에도 쓰지 않은 경험이 무엇인지, 어느 문항에 어울리는지 물어봅니다.</p></div><div class="bk"><span class="lv">★★★</span><b>클로드와 챗GPT 비교</b><p>같은 프롬프트를 두 AI에 넣어 결과를 비교합니다. 무엇이 다른지 세 가지를 찾습니다.</p></div><div class="bk"><span class="lv">★★★</span><b>나만의 프롬프트 모음</b><p>오늘 쓴 프롬프트 가운데 다시 쓸 것을 골라 노션에 &#x27;프롬프트 모음&#x27; 데이터베이스로 정리합니다. 용도와 프롬프트 속성을 둡니다.</p></div></div></section>
+</main></div>
+<dialog id="zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
+<dialog id="login" class="box"><form id="form"><h2>수업 들어가기</h2><p>닉네임과 숫자 4자리를 정해 주시기 바랍니다. 다른 기기에서 같은 값으로 들어오면 체크한 내용이 이어집니다. 닉네임은 모두에게 보입니다.</p>
+<label for="nick">닉네임</label><input id="nick" maxlength="12" autocomplete="off" required>
+<label for="pin">비밀번호 (숫자 4자리)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required>
+<p class="err" id="err" role="alert"></p><button class="go">들어가기</button></form></dialog>
+<dialog id="board" class="box board"><div class="top"><h2>전체 현황</h2><span id="sum"></span><span><button type="button" class="x" id="out">닉네임 바꾸기</button> <button type="button" class="x" id="close">닫기</button></span></div>
+<div id="grid"></div></dialog>
+<script>const API="https://dhfesrdqegolxxjmtnek.supabase.co",KEY="sb_publishable_peNjBBKUfWJEfqjA0aQiKg_ji20vdCD",LESSONS=[{"id": "d3-0", "n": 3, "label": "2일차 1교시", "short": "3-1"}, {"id": "d3-1", "n": 5, "label": "2일차 2교시", "short": "3-2"}, {"id": "d3-2", "n": 5, "label": "2일차 3교시", "short": "3-3"}, {"id": "d3-3", "n": 5, "label": "2일차 4교시", "short": "3-4"}, {"id": "d3-4", "n": 4, "label": "2일차 5교시", "short": "3-5"}, {"id": "d3-5", "n": 4, "label": "2일차 6교시", "short": "3-6"}];
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);let tipOn=null;
+let tipAt=0;function tipShow(el){if(tipOn!==el)tipAt=Date.now();tipOn=el;document.querySelectorAll('.term.on').forEach(e=>e.classList.remove('on'));el.classList.add('on');tip.textContent='';const b=document.createElement('b');b.textContent=el.textContent;tip.append(b,el.dataset.tip);tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';}
+function tipHide(){if(tipOn)tipOn.classList.remove('on');tipOn=null;tip.style.display='none';}
+document.querySelectorAll('.term').forEach(el=>{el.addEventListener('mouseenter',()=>tipShow(el));el.addEventListener('mouseleave',tipHide);el.addEventListener('focus',()=>tipShow(el));el.addEventListener('blur',tipHide);el.addEventListener('click',e=>{e.stopPropagation();(tipOn===el&&Date.now()-tipAt>400)?tipHide():tipShow(el);});});
+document.addEventListener('click',tipHide);addEventListener('scroll',tipHide,{passive:true});
+const dlg=document.querySelector('#zoom'),big=dlg.querySelector('img');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.querySelector('img').src;big.alt=b.querySelector('img').alt;dlg.showModal();}));
+dlg.addEventListener('click',()=>dlg.close());
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const x=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(x);}catch(e){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);}));
+const K='notion-guide-check';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const boxes=[...document.querySelectorAll('.check input')];
+function paint(){boxes.forEach(i=>i.checked=!!st[i.dataset.k]);}
+function keep(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+paint();
+const links=[...document.querySelectorAll('nav a')];let cur=LESSONS[0].id;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));draw();}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.lesson').forEach(s=>io.observe(s));
+
+/* 함께 보는 접속 현황 */
+const LIVE=!!API,MK='notion-guide-me';let me=null,people=[];
+try{me=JSON.parse(localStorage.getItem(MK)||'null')}catch(e){}
+const $=id=>document.getElementById(id);
+async function rpc(fn,body){
+  const h={'Content-Type':'application/json',apikey:KEY};if(!KEY.startsWith('sb_'))h.Authorization='Bearer '+KEY;
+  const r=await fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'error');return j;
+}
+function doneOf(p,id){return (p.done&&p.done[id])||0;}
+function draw(){
+  if(!LIVE)return;const L=LESSONS.find(l=>l.id===cur)||LESSONS[0];
+  const n=people.length,ok=people.filter(p=>doneOf(p,L.id)>=L.n).length;
+  $('cnt').textContent=n;$('nowtxt').textContent=L.label+' 다 한 사람 '+ok+' / '+n+'명';
+  $('fill').style.width=(n?Math.round(ok/n*100):0)+'%';$('me').textContent=me?me.nick+' 님':'';
+  if($('board').open)table();
+}
+const opened=new Set();let boardInit=false;
+function table(){
+  const g=$('grid');if(!boardInit){opened.add(cur);boardInit=true;}g.textContent='';const n=people.length;
+  LESSONS.forEach(l=>{const ok=people.filter(p=>doneOf(p,l.id)>=l.n).length;
+    const d=document.createElement('details');d.open=opened.has(l.id);d.className=(l.id===cur?'cur ':'')+(n&&ok===n?'all':'');
+    d.addEventListener('toggle',()=>{d.open?opened.add(l.id):opened.delete(l.id);});
+    const sm=document.createElement('summary'),lt=document.createElement('span'),ct=document.createElement('span'),b=document.createElement('b');
+    lt.className='lt';lt.textContent=l.label;ct.className='ct';b.textContent=ok+'명';ct.append(n+'명 중 ',b,' 완료');sm.append(lt,ct);d.appendChild(sm);
+    const ul=document.createElement('ul');
+    people.forEach(p=>{const c=doneOf(p,l.id),li=document.createElement('li'),nk=document.createElement('span'),st=document.createElement('span');
+      li.className=(c>=l.n?'ok':(c?'mid':'no'))+(me&&p.nick===me.nick?' mine':'');nk.className='nk';nk.textContent=p.nick;
+      st.className='st';st.textContent=c>=l.n?'완료':(c?c+' / '+l.n:'시작 전');li.append(nk,st);ul.appendChild(li);});
+    if(!n){const li=document.createElement('li');li.className='empty';li.textContent='아직 들어온 사람이 없습니다.';ul.appendChild(li);}
+    d.appendChild(ul);g.appendChild(d);});
+  $('sum').textContent='들어온 사람 '+n+'명';
+}
+async function pull(){
+  if(!LIVE||document.hidden)return;
+  try{const s=await rpc('nc_state',{p_token:me?me.token:null});people=s.people||[];
+    if(me&&s.mine){st={};s.mine.forEach(k=>st[k]=true);keep();paint();}
+    if(me&&s.mine===null){me=null;localStorage.removeItem(MK);ask();}
+    draw();}catch(e){}
+}
+function ask(){if(!$('login').open)$('login').showModal();}
+if(LIVE){
+  document.body.classList.add('live');
+  $('form').addEventListener('submit',async ev=>{ev.preventDefault();
+    const nick=$('nick').value.trim(),pin=$('pin').value.trim();
+    if(nick.length<1||nick.length>12){$('err').textContent='닉네임은 1~12자로 입력해 주시기 바랍니다.';return;}
+    if(!/^[0-9]{4}$/.test(pin)){$('err').textContent='비밀번호는 숫자 4자리입니다.';return;}
+    $('err').textContent='';
+    try{const r=await rpc('nc_join',{p_nick:nick,p_pin:pin});me={nick:r.nick,token:r.token};localStorage.setItem(MK,JSON.stringify(me));$('login').close();$('pin').value='';pull();}
+    catch(e){$('err').textContent=e.message==='wrong_pin'?'이미 있는 닉네임입니다. 비밀번호가 다르면 다른 닉네임을 사용해 주시기 바랍니다.':'연결되지 않았습니다. 잠시 뒤 다시 눌러 주시기 바랍니다.';}
+  });
+  $('login').addEventListener('cancel',e=>e.preventDefault());
+  $('open').addEventListener('click',()=>{opened.clear();opened.add(cur);boardInit=true;table();$('board').showModal();});
+  $('close').addEventListener('click',()=>$('board').close());
+  $('out').addEventListener('click',()=>{me=null;localStorage.removeItem(MK);$('board').close();ask();});
+  if(!me)ask();pull();setInterval(pull,5000);document.addEventListener('visibilitychange',pull);
+}
+boxes.forEach(i=>i.addEventListener('change',async()=>{st[i.dataset.k]=i.checked;keep();
+  if(LIVE&&me){try{await rpc('nc_check',{p_token:me.token,p_key:i.dataset.k,p_on:i.checked});pull();}catch(e){}}}));
+</script></body></html>
