@@ -663,6 +663,15 @@ if EXTRA:
     BANK_HTML = ('<section class="intro" id="bank"><p class="eyebrow">2일차 · 빨리 끝낸 사람</p><h2>도전 과제 모음</h2>'
       '<p class="goal"><b>쓰는 방법</b>교시가 일찍 끝나면 여기서 하나를 골라서 합니다. 방법은 알려 드리지 않습니다. 별이 많을수록 어렵습니다.</p>'
       '<div class="bank">' + "".join(f'<div class="bk"><span class="lv">{"★"*lv}</span><b>{esc(t)}</b><p>{esc(d)}</p></div>' for lv, t, d in extra.BANK) + '</div></section>')
+    R = getattr(extra, "READ", None)
+    if R:
+        parts = [f'<section class="intro" id="{R["id"]}"><p class="eyebrow">{esc(R["eyebrow"])}</p><h2>{esc(R["title"])}</h2><p class="goal">{esc(R["lead"])}</p>']
+        for tb in R["tables"]:
+            parts.append(f'<div class="tablewrap"><h3>{esc(tb["title"])}</h3><table><thead><tr>' + "".join(f"<th>{esc(h)}</th>" for h in tb["head"]) + '</tr></thead><tbody>'
+                         + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in tb["rows"]) + '</tbody></table></div>')
+        parts.append('<ul>' + "".join(f"<li>{esc(n)}</li>" for n in R["notes"]) + '</ul></section>')
+        BANK_HTML = "".join(parts) + BANK_HTML
+        nav.append(f'<a href="#{R["id"]}"><span>읽</span>{esc(R["nav"])}</a>')
     nav.append('<a href="#bank"><span>+</span>도전 과제 모음</a>')
     nav.append('<p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a>')
 SUB = "따라 하기 가이드 · 2일차" if EXTRA else "따라 하기 가이드 · 2일 10교시"
