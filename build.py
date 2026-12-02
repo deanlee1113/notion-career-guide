@@ -511,6 +511,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .check input:checked+span{color:var(--sub);text-decoration:line-through}
 .rescue{margin:10px 0 0;color:var(--sub);font-size:15px}
+.teacher{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0 0 14px;font-size:15px;color:#555}.teacher b{color:#222}.teacher a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .mission{background:#f1f6ff;border:2px solid #3b6fd8;border-radius:14px;padding:20px 22px;margin:8px 0 28px}
 .mission .mtag{margin:0;color:#2b55b0;font-weight:700;font-size:14px}.mission h3{font-size:21px;margin:2px 0 8px}.mission .mask{margin:0 0 12px;font-size:18px;max-width:64ch}
 .mission .mh{margin:0 0 4px;font-weight:700;font-size:15px}.mission ul,.mission ol{margin:0 0 6px;padding-left:22px;max-width:68ch}.mission li{margin:4px 0}
@@ -692,7 +693,7 @@ if EXTRA:
         nav.append(f'<a href="#{A["id"]}"><span>부</span>{esc(A["nav"])}</a>')
     nav.append('<p class="navday">1일차</p><a href="./"><span>←</span>어제 내용 다시 보기</a>')
 SUB = "따라 하기 가이드 · 2일차" if EXTRA else "따라 하기 가이드 · 2일 10교시"
-HERO = ('<header class="hero"><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 먼저 내가 쓰는 AI를 고릅니다. 고른 AI에 맞는 순서만 보입니다.</p><div class="aisel" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div></header><div class="aisel float" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div>'
+HERO = ('<header class="hero"><p class="teacher"><b>강사 이승엽</b><a href="tel:01031471113">010 3147 1113</a><a href="mailto:deanlee1113@gmail.com">deanlee1113@gmail.com</a></p><h1>2일차,<br>AI에게 시켜서 만드는 노션</h1><p>오늘은 AI에게 말로 시켜서 노션을 만듭니다. 검은 칸의 프롬프트는 복사 버튼으로 복사해 AI 채팅 칸에 붙여 넣습니다. 먼저 내가 쓰는 AI를 고릅니다. 고른 AI에 맞는 순서만 보입니다.</p><div class="aisel" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div></header><div class="aisel float" role="group" aria-label="내가 쓰는 AI"><span>내가 쓰는 AI</span><button type="button" data-ai="claude">클로드</button><button type="button" data-ai="gpt">챗GPT</button></div>'
         if EXTRA else
         '<header class="hero"><h1>이틀 뒤, 내 손에<br>My Career Dashboard</h1>\n<p>강사 화면을 보고 따라 하다가 놓치면 이 가이드에서 같은 단계를 찾아 이어 갑니다. 사진을 누르면 크게 보입니다.</p></header>')
 
