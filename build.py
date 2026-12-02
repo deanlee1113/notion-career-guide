@@ -392,6 +392,12 @@ def section(s):
         out.append(f'<div class="tablewrap"><h3>{esc(t["title"])}</h3><table><thead><tr>' + "".join(f"<th>{esc(h)}</th>" for h in t["head"]) + '</tr></thead><tbody>')
         for r in t["rows"]: out.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>")
         out.append('</tbody></table></div>')
+    mo = s.get("more")
+    if mo:
+        out.append(f'<div class="mission"><p class="mtag">{esc(mo["tag"])}</p><h3>{esc(mo["title"])}</h3><p class="mask">{esc(mo["ask"])}</p>')
+        out.append('<ol>' + "".join(f"<li>{esc(x)}</li>" for x in mo["steps"]) + '</ol>')
+        if mo.get("notes"): out.append('<p class="mh">알아 둘 것</p><ul>' + "".join(f"<li>{esc(x)}</li>" for x in mo["notes"]) + '</ul>')
+        out.append('</div>')
     m = s.get("mission")
     if m:
         out.append(f'<div class="mission"><p class="mtag">미션 · {esc(m["time"])}</p><h3>{esc(m["title"])}</h3><p class="mask">{esc(m["ask"])}</p>')
